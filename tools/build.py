@@ -8,7 +8,7 @@ import json, os, re, sys
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V_CSS, V_TALKCSS, V_JS, V_TALK = 65, 22, 49, 68
 V_TRACK = 2
-V_PIECE = 51  # bump when anything in /play/ or /3d/ changes
+V_PIECE = 52  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
 
 ICONS = {
@@ -459,7 +459,7 @@ PROJ_MORE = {
     ],
   },
   'hackthenorth': {
-    'award': '1st, Best Use of Solana and Badge Hack ($2,500)',
+    'award': ['1st, Best Use of Solana and Badge Hack ($2,500)', "Demoed at Socratica's F26 showcase"],
     'points': ['The game for real-life Among Us on conference badges: role dealing, the kill, report and meeting state machine, on-badge voting, and NFC tasks with motion minigames',
                "No server, router or phones: game state syncs peer to peer over an ESP-NOW mesh, and signal strength decides if you're close enough to kill"],
     'story': '36 hours, team of three. The first prototype in Lua ran the badge out of memory, and the stock firmware rebooted whenever the radio turned on, so we flashed our own.',

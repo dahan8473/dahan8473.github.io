@@ -72,7 +72,8 @@ const CSS = `
 .pov-head h2 { margin: 0; font: inherit; font-weight: 500; color: var(--t1); }
 .pov-meta { color: var(--t3); }
 .pov-line { margin: 6px 0 0; color: var(--t1); }
-.pov-award { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 4px 12px 4px 10px; border-radius: 999px; background: var(--fill); color: var(--t1); }
+.pov-awards { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pov-award { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 10px; border-radius: 999px; background: var(--fill); color: var(--t1); }
 .pov-award::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #ebcb8b; }
 .pov-sec { margin-top: 22px; }
 .pov-k { margin: 0 0 8px; color: var(--t3); }
@@ -486,7 +487,7 @@ export function mount(el) {
     const head = h('div', 'pov-head');
     head.append(h('h2', '', p.name), h('span', 'pov-meta', p.meta));
     body.append(head, h('p', 'pov-line', p.line));
-    if (p.award) body.appendChild(h('span', 'pov-award', p.award));
+    if (p.award) { const aw = h('div', 'pov-awards'); [].concat(p.award).forEach(a => aw.appendChild(h('span', 'pov-award', a))); body.appendChild(aw); }
     const sec = (k, node) => { const s = h('div', 'pov-sec'); s.append(h('p', 'pov-k', k), node); body.appendChild(s); };
     if (p.points && p.points.length) {
       const ul = h('ul', 'pov-points');

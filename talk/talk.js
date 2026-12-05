@@ -190,6 +190,7 @@
       'this-site': "that's me! well, the site i live on. ask me how i reply so fast",
       tethotchi: 'a tiny tv keychain pet for tethos merch. the board and the case are all code, first five are getting built next',
       biopilot: 'this was the first hackathon i won!',
+      wren: "my startup! everything a small nonprofit runs on, in one place, and you just ask it in plain words. opens january 1",
       kunlun: "my clothing brand. i'm still working on the pieces for the first drop rn",
       'rag-card': 'added a rag service cuz i wanna keep a centralized knowledge base for future years!',
       dejaview: 'this was my proudest hackathon project! it scrapes the media you watch, finds furniture you like and places it in a virtual 3D scan of your room! pretty dystopian i know, but so am i haha',

@@ -139,6 +139,11 @@
     "sel": "[data-t='biopilot']",
     "about": "biopilot, 2nd at TELUS AI"
   },
+  "wren": {
+    "page": "/projects/",
+    "sel": "[data-t='wren']",
+    "about": "Wren, my startup: software that runs a small nonprofit from one place, opens January 1"
+  },
   "kunlun": {
     "page": "/projects/",
     "sel": "[data-t='kunlun']",

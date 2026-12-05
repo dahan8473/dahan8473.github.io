@@ -371,16 +371,16 @@ projects += proj('wren', 'Wren', '2026, my startup', 'Run your whole nonprofit f
   "Software for small nonprofits with zero to five staff: their people, donations, grants and website in one place, and you ask Wren in plain words to do the tedious work. Nothing changes without someone approving it. Every organization's records are walled off from every other's in the database itself. I'm building it with a team of Claude Code agents I run. It opens January 1.",
   'TypeScript · Next.js · PostgreSQL · Supabase · Vercel · Trigger.dev · Zeffy',
   [ext('https://withwren.ca', 'withwren.ca')],
-  img('/media/work/wren-home.webp', 'Wren: the home screen of a made-up food bank, with what needs you, money in this month and Ask Wren', 1200, 502), status='building')
+  img('/media/work/wren-plans.webp', 'Wren pricing at withwren.ca: Peep, Chirp, Song and Chorus, each with its own sound wave', 1440, 900), status='building')
 projects += proj('this-site', 'davidliu.work', '2026, solo', 'This site, and the floating head that talks like me.',
   "An AI version of me floats on every page. It answers in under a second, flies over and points at what it's talking about, pulls from my second brain, and passes messages to my phone. Two models: Jev decides in about 100 ms, DeepSeek V4.1 Flash writes the reply. Everything else is plain HTML, CSS and JavaScript, plus the games and the 3D pieces. I built it solo, with Claude Code.",
   'JavaScript · HTML · CSS · Three.js · Vercel Functions · Supabase · OpenRouter · DeepSeek V4.1 Flash · Jev · Telegram',
   [ext('https://github.com/dahan8473/dahan8473.github.io', 'GitHub')],
   img('/media/work/site/head.webp', 'The floating head on davidliu.work saying hi, with its reply buttons', 1168, 730))
 projects += proj('hackthenorth', 'Among Us IRL', 'Hack the North 2026', 'Real-life Among Us on conference badges.',
-  "36 hours, team of three. The badges sync peer to peer over an ESP-NOW mesh with no server or phones, and signal strength decides if you're close enough to kill. I wrote the game, the voting and the NFC task minigames.",
+  "36 hours, team of three. The badges sync peer to peer over an ESP-NOW mesh with no server or phones, and signal strength decides if you're close enough to kill. I wrote the game, the voting and the NFC task minigames. We demoed it again at Socratica's F26 showcase.",
   'C++ · ESP32-C3 · ESP-NOW · PlatformIO',
-  [ext('https://github.com/dahan8473/htn-amongus', 'GitHub'), ext('https://devpost.com/software/among-us-lbrwjk', 'Devpost')],
+  [ext('https://github.com/dahan8473/htn-amongus', 'GitHub'), ext('https://devpost.com/software/among-us-lbrwjk', 'Devpost'), ext('https://wygo.world/f26-socratica-eot', 'Socratica')],
   img('/media/work/htn-badges.webp', 'Two Hack the North badges running Among Us', 1000, 750))
 projects += proj('tethotchi', 'Tethotchi', '2026, Tethos merch', 'A virtual pet keychain shaped like a tiny CRT TV.',
   "The plan: you feed it, it grows, it visits other Tethotchis over Bluetooth, and it dies if you forget about it. The board and the case are both code: change one layout file and the PCB, the case, the collision check and the factory files all follow. I designed it with a team of Claude Code agents I run. The render is generated from the CAD; the first five units are next.",
@@ -437,6 +437,7 @@ PROJ_MORE = {
                'Donations come in through Zeffy, so Wren takes no cut of them. Grant reminders, monthly board reports and spreadsheet imports that organize a messy donor list for you.'],
     'story': 'I run a nonprofit, and I kept seeing small ones pay too much for tools that each do one thing. So I started a company to give them all of it in one place.',
     'shots': [
+      {'src': '/media/work/wren-plans.webp', 'thumb': '/media/work/wren-plans-s.webp', 'w': 1440, 'h': 900, 'caption': 'The plans, each with its own sound wave'},
       {'src': '/media/work/wren-home.webp', 'thumb': '/media/work/wren-home-s.webp', 'w': 1400, 'h': 875, 'caption': 'Home for a made-up food bank: what needs you, money in, and Ask Wren'},
       {'src': '/media/work/wren-hero.webp', 'thumb': '/media/work/wren-hero-s.webp', 'w': 1440, 'h': 860, 'caption': 'The sales page at withwren.ca'},
     ],

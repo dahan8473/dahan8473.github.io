@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 65, 22, 49, 67
+V_CSS, V_TALKCSS, V_JS, V_TALK = 65, 22, 49, 68
 V_TRACK = 2
 V_PIECE = 51  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -172,7 +172,7 @@ def link(href, text):
 home = '''      <section class="hello" data-t="now">
         <p><em>Hi, I'm David.</em> I'm in my fourth year of Software Engineering at Western.</p>
         <p>I run <em>Tethos</em>, a nonprofit where 100+ student developers and 150+ members have built free software for other nonprofits. I just finished <em>sixteen months at J.D. Power</em> as a software engineering intern, and I'm looking for a software engineering internship for Summer 2027.</p>
-        <p><em>But I'm a lot more than my technical skills.</em> Outside of code I'm kind of goofy. I like weird ideas, and my friends usually ask how I even thought of them.</p>
+        <p><em>But I'm a lot more than my technical skills.</em> Outside of code I'm kind of goofy. I like weird ideas, and my friends usually ask how I even thought of them. I'm a serial builder, so most of those ideas end up getting built.</p>
         <p>Since this is my personal website, I wanted it to feel like me, packed with little bits of fun that reward you the more you explore. Click around, drag things, and talk to the floating head in the corner, an AI version of me wired into <a class="ln" href="/brain/">my second brain</a>. But most of all,</p>
         <p><em>stay curious.</em></p>
       </section>
@@ -367,6 +367,11 @@ projects += proj('tethos-platform', 'Tethos Island', '2026, solo', 'A cozy multi
   'Next.js · React · TypeScript · Three.js · React Three Fiber · Colyseus · Supabase · Blender',
   [ext('https://play.tethos.ca', 'Play it'), link('/dashboard/', 'How it works'), ext('https://tethos.ca', 'tethos.ca')],
   img('/media/work/tethos-island/village.webp', 'Tethos Island: the village main street at golden hour', 1440, 860), status='building')
+projects += proj('wren', 'Wren', '2026, my startup', 'Run your whole nonprofit from one place.',
+  "Software for small nonprofits with zero to five staff: their people, donations, grants and website in one place, and you ask Wren in plain words to do the tedious work. Nothing changes without someone approving it. Every organization's records are walled off from every other's in the database itself. I'm building it with a team of Claude Code agents I run. It opens January 1.",
+  'TypeScript · Next.js · PostgreSQL · Supabase · Vercel · Trigger.dev · Zeffy',
+  [ext('https://withwren.ca', 'withwren.ca')],
+  img('/media/work/wren-home.webp', 'Wren: the home screen of a made-up food bank, with what needs you, money in this month and Ask Wren', 1200, 502), status='building')
 projects += proj('this-site', 'davidliu.work', '2026, solo', 'This site, and the floating head that talks like me.',
   "An AI version of me floats on every page. It answers in under a second, flies over and points at what it's talking about, pulls from my second brain, and passes messages to my phone. Two models: Jev decides in about 100 ms, DeepSeek V4.1 Flash writes the reply. Everything else is plain HTML, CSS and JavaScript, plus the games and the 3D pieces. I built it solo, with Claude Code.",
   'JavaScript · HTML · CSS · Three.js · Vercel Functions · Supabase · OpenRouter · DeepSeek V4.1 Flash · Jev · Telegram',
@@ -424,6 +429,17 @@ PROJ_MORE = {
               ['/media/work/tethos-island/water.webp', 'The water shader at the shoreline', 1280, 720],
               ['/media/work/tethos-island/residents.webp', 'The twelve residents on my rig', 1600, 746],
               ['/media/work/tethos-island/hairstyles.webp', 'My 21 hairstyles in the character creator', 1600, 779]],
+  },
+  'wren': {
+    'points': ['One place for a small nonprofit: people, donations, sign-ups, grants and the website, each with lists you can sort, change in bulk and export.',
+               'Ask in plain words, like "who hasn\'t renewed?", and Wren answers from your own records. Anything it wants to change waits for a person to approve it.',
+               'Multi-tenant on Supabase Postgres: row-level security on every table, and isolation tests that prove one organization can never read another\'s records.',
+               'Donations come in through Zeffy, so Wren takes no cut of them. Grant reminders, monthly board reports and spreadsheet imports that organize a messy donor list for you.'],
+    'story': 'I run a nonprofit, and I kept seeing small ones pay too much for tools that each do one thing. So I started a company to give them all of it in one place.',
+    'shots': [
+      {'src': '/media/work/wren-home.webp', 'thumb': '/media/work/wren-home-s.webp', 'w': 1400, 'h': 875, 'caption': 'Home for a made-up food bank: what needs you, money in, and Ask Wren'},
+      {'src': '/media/work/wren-hero.webp', 'thumb': '/media/work/wren-hero-s.webp', 'w': 1440, 'h': 860, 'caption': 'The sales page at withwren.ca'},
+    ],
   },
   'this-site': {
     'points': ["The first versions felt like texting someone slow: you'd send a message, then watch the head sit there for a few seconds while one model read it, decided what to do and wrote the whole reply. So I split the work. Jev, a small decision model, reads every message first, in about 100 ms: troll or not, what they want, which part of the site it's about, who they seem to be and which of my notes to recall. The head acts on that right away, so it points, flies over or makes a face before the reply has a single word.",

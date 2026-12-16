@@ -6,9 +6,9 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 65, 22, 49, 68
+V_CSS, V_TALKCSS, V_JS, V_TALK = 66, 22, 49, 68
 V_TRACK = 2
-V_PIECE = 52  # bump when anything in /play/ or /3d/ changes
+V_PIECE = 53  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
 
 ICONS = {
@@ -170,7 +170,7 @@ def link(href, text):
 # ---- Home -------------------------------------------------------------------
 
 home = '''      <section class="hello" data-t="now">
-        <p><em>Hi, I'm David.</em> I'm in my fourth year of Software Engineering at Western.</p>
+        <p><em>Hi, I'm David.</em> I'm in my fourth year of Software Engineering at Western. <a class="ln q-link" href="/quick/">Short on time? Here's the 30-second version &#8594;</a></p>
         <p>I run <em>Tethos</em>, a nonprofit where 100+ student developers and 150+ members have built free software for other nonprofits. I just finished <em>sixteen months at J.D. Power</em> as a software engineering intern, and I'm looking for a software engineering internship for Summer 2027.</p>
         <p><em>But I'm a lot more than my technical skills.</em> Outside of code I'm kind of goofy. I like weird ideas, and my friends usually ask how I even thought of them. I'm a serial builder, so most of those ideas end up getting built.</p>
         <p>Since this is my personal website, I wanted it to feel like me, packed with little bits of fun that reward you the more you explore. Click around, drag things, and talk to the floating head in the corner, an AI version of me wired into <a class="ln" href="/brain/">my second brain</a>. But most of all,</p>
@@ -328,6 +328,31 @@ write('resume/index.html', page('/resume/', 'Resume', "David Liu's resume. Softw
 
 # ---- Projects -----------------------------------------------------------------
 
+# Notable achievements, coloured by how far a project went (the idea from
+# Mat Burbano's portfolio: a colour per level, so the wins read at a glance).
+# The same colours are used on the cards, in Details, in the index and on /quick/.
+TIERS = [('won', 'Won'), ('placed', 'Placed'), ('demoed', 'Demoed'), ('live', 'Live')]
+NOTABLE = {
+  'hackthenorth': [('won', '1st, Hack the North'), ('demoed', 'Demoed at Socratica')],
+  'biopilot': [('placed', '2nd, TELUS AI')],
+  'wec': [('placed', 'Finalist, WEC')],
+  'this-site': [('live', 'Live')],
+  'snake': [('live', 'Live GitHub Action')],
+}
+
+
+def tag(kind, text):
+    return f'<span class="tag tag-{kind}">{text}</span>'
+
+
+def tags(t):
+    return ''.join(tag(k, x) for k, x in NOTABLE.get(t, []))
+
+
+def tier_key():
+    return '<p class="tier-key" aria-label="Colour key">' + ''.join(f'<span class="tk tag-{k}">{label}</span>' for k, label in TIERS) + '</p>'
+
+
 PROJ_BASE = {}
 
 
@@ -339,6 +364,7 @@ def proj(t, name, meta, line, desc, stack, links, shot, extra_cls='', status='do
     return f'''      <article class="proj" id="{t}" data-t="{t}" data-status="{status}">
 {shot_html}        <div class="proj-head"><h2>{name}</h2><span class="t3">{meta}</span></div>
         <p class="t1">{line}</p>
+{f'        <p class="tags">{tags(t)}</p>' + chr(10) if t in NOTABLE else ''}
         <p>{desc}</p>
         <p class="stack">{stack}</p>
         <p class="go">{''.join(links)}</p>
@@ -459,7 +485,6 @@ PROJ_MORE = {
     ],
   },
   'hackthenorth': {
-    'award': ['1st, Best Use of Solana and Badge Hack ($2,500)', "Demoed at Socratica's F26 showcase"],
     'points': ['The game for real-life Among Us on conference badges: role dealing, the kill, report and meeting state machine, on-badge voting, and NFC tasks with motion minigames',
                "No server, router or phones: game state syncs peer to peer over an ESP-NOW mesh, and signal strength decides if you're close enough to kill"],
     'story': '36 hours, team of three. The first prototype in Lua ran the badge out of memory, and the stock firmware rebooted whenever the radio turned on, so we flashed our own.',
@@ -491,7 +516,6 @@ PROJ_MORE = {
     ],
   },
   'biopilot': {
-    'award': '2nd, TELUS AI at the Edge of Innovation ($5,000)',
     'points': ['YOLOv8 wheat-head detection on drone footage', 'Per-cell crop-health scores', 'Heatmaps you can compare run to run, on a deck.gl and MapLibre map'],
     'sim': 'compare', 'sim_note': 'Drag to compare: drone footage in, crop-health map out.',
     'compare': ['/media/work/biopilot-drone.webp', '/media/work/biopilot-heatmap.webp', 1200, 750],
@@ -516,18 +540,116 @@ def more(t, name, line, stack, links, meta=''):
     return f'          <li class="row"{attrs}><span class="p">{name}</span><span class="s">{line}<span class="stack">{stack}</span></span><span class="m">{"".join(links)}</span></li>\n'
 
 
-projects += '''      <section class="more-projs" aria-labelledby="more-h">
-        <h2 id="more-h">More</h2>
-        <ul class="list">
+# Everything I've built, newest first. Rows that went somewhere get their
+# colour; the rest stay quiet, and the list fades out so it reads as long.
+INDEX = [
+  (2026, 'wren', 'Wren', 'My startup: a small nonprofit, run from one place', '#wren'),
+  (2026, 'tethos-platform', 'Tethos Island', 'A multiplayer browser game for Tethos members', '#tethos-platform'),
+  (2026, 'hackthenorth', 'Among Us IRL', 'Real-life Among Us on Hack the North badges', '#hackthenorth'),
+  (2026, 'this-site', 'davidliu.work', 'This site, and the head that talks like me', '#this-site'),
+  (2026, 'biopilot', 'biopilot', 'Drone footage in, crop-health maps out', '#biopilot'),
+  (2026, 'tethotchi', 'Tethotchi', 'A virtual pet keychain, board and case as code', '#tethotchi'),
+  (2026, 'kunlun', 'Kunlun', 'A clothing brand built on Chinese mythology', '#kunlun'),
+  (2026, 'snake', 'snake-and-commits', 'Your contribution graph as a game of Snake', '#snake'),
+  (2026, 'dejaview', 'deja-view', 'The media you watch in, furniture in your room out', '#dejaview'),
+  (2026, 'rag-card', 'RAG service', "Cited answers from Tethos's Drive and Notion", '/rag/'),
+  (2026, None, 'BumBot', 'Applies to jobs for you: finds them, scores the fit, writes the letter', None),
+  (2026, None, 'clawdash', 'Terminal mission control for my always-on AI agent', 'https://github.com/dahan8473/clawdash'),
+  (2026, None, 'Merger arbitrage predictor', 'Course project: will an announced takeover close?', 'https://github.com/dahan8473/CS3346-MergerArbitrageDealPredictor'),
+  (2026, None, '3D globe', 'A point-sampled Earth in React Three Fiber, exported as a model', 'https://github.com/dahan8473/3d-globe-demo'),
+  (2024, 'wec', 'WEC 2024', 'Our Western Engineering Competition entry, in Unity', 'https://github.com/dahan8473/WEC_24'),
+  (2024, 'ur5', 'UR5 motion library', 'Six programs for a robot arm, from my Modern Engineering internship', 'https://github.com/dahan8473/ModernEngineering_UR'),
+  (2024, None, 'Unity Pot', 'An RPG about cooking the ultimate hotpot across the Three Kingdoms', 'https://github.com/dahan8473/UnityRPG-UnityPot'),
+  (2024, None, 'Game recommender', 'A database-backed web app that recommends games', 'https://github.com/dahan8473/Database_GameRecommender'),
+  (2024, None, 'Wordle clone', 'Wordle, rebuilt', 'https://github.com/dahan8473/WordleClone'),
+  (2024, None, 'Stock predictor', 'An LSTM on Yahoo Finance prices', 'https://github.com/dahan8473/AIStockMarketPredictor'),
+  (2022, None, 'Zephyr', "Flight and ground-station code for ESA's 2022 CanSat competition", 'https://github.com/dahan8473/Zephyr'),
+]
+
+
+def index_row(year, t, name, line, href):
+    kinds = [k for k, _ in NOTABLE.get(t, [])]
+    cls = 'ix' + (f' hot tier-{kinds[0]}' if kinds else '')
+    attrs = f' data-t="{t}"' if t else ''
+    nm = f'<a href="{href}"' + (' class="out"' if href and href.startswith('http') else '') + f'>{name}</a>' if href else name
+    chips = f'<span class="ix-tags">{tags(t)}</span>' if kinds else ''
+    return f'          <li class="{cls}"{attrs}><span class="ix-y">{year}</span><span class="ix-n">{nm}</span><span class="ix-l">{line}</span>{chips}</li>\n'
+
+
+projects += f'''      <section class="more-projs pindex" aria-labelledby="more-h">
+        <div class="pindex-head">
+          <h2 id="more-h">Everything I've built</h2>
+          {tier_key()}
+        </div>
+        <ol class="ix-list" data-n="{len(INDEX)}">
 '''
-projects += more('rag-card', 'RAG service', "Cited answers from Tethos's Drive and Notion. Never re-embeds what didn't change.", 'FastAPI · pgvector · OpenAI embeddings · Docker · Cloud Run', [link('/rag/', 'Case study')])
-projects += more('ur5', 'UR5 motion library', 'Six programs for a collaborative robot arm, from my Modern Engineering internship.', 'Python · RTDE · OpenCV', [ext('https://github.com/dahan8473/ModernEngineering_UR', 'GitHub')])
-projects += more('wec', 'WEC 2024', 'Our 2024 Western Engineering Competition entry.', 'Unity · C#', [ext('https://github.com/dahan8473/WEC_24', 'GitHub')])
-projects += '        </ul>\n      </section>\n'
-proj_data = {t: {**PROJ_BASE[t], **PROJ_MORE.get(t, {})} for t in PROJ_BASE}
+projects += ''.join(index_row(*r) for r in INDEX)
+projects += f'''        </ol>
+        <button type="button" class="ix-more" hidden>Show all {len(INDEX)}</button>
+      </section>
+'''
+proj_data = {t: {**PROJ_BASE[t], **PROJ_MORE.get(t, {}), **({'award': [{'k': k, 't': x} for k, x in NOTABLE[t]]} if t in NOTABLE else {})} for t in PROJ_BASE}
 projects += '      <script type="application/json" id="proj-data">' + json.dumps(proj_data, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
 projects += f'      <div data-play="projects" data-v="{V_PIECE}" hidden></div>\n'
 write('projects/index.html', page('/projects/', 'Projects', 'What David Liu has built, with the stack and the code: Tethos Island, davidliu.work and its AI head, Among Us IRL, Tethotchi and more.', projects, 'projects', cls='projects', ))
+
+# ---- Quick: the 30-second version, for recruiters -----------------------------
+# After Mat Burbano's portfolio: speak to the reader, give the busy one a
+# short path, number the stops so the eye walks down the page, and colour
+# what went somewhere.
+
+def qrow(a, b, c='', extra=''):
+    return f'          <li class="q-row"><span class="q-a">{a}</span><span class="q-b">{b}</span><span class="q-c">{c}</span>{extra}</li>\n'
+
+
+def qstep(n, title, rows):
+    return f'''      <section class="q-step" aria-labelledby="q{n}">
+        <p class="q-n" aria-hidden="true">0{n}</p>
+        <div>
+          <h2 id="q{n}">{title}</h2>
+          <ul class="q-rows">
+{''.join(rows)}          </ul>
+        </div>
+      </section>
+'''
+
+
+quick = '''      <header class="q-top">
+        <h1 class="q-say">I know you're busy,<br>so here's me<br>in thirty seconds.</h1>
+        <p class="q-if"><a class="ln" href="/">If you have more time, the whole site &#8594;</a></p>
+      </header>
+'''
+quick += qstep(1, 'Who I am', [
+  qrow('Now', 'Fourth-year Software Engineering at Western', 'Graduating April 2028'),
+  qrow('Looking for', '<b>A software engineering internship, Summer 2027</b>'),
+])
+quick += qstep(2, "Where I've worked", [
+  qrow('J.D. Power', 'Software engineering intern, 16 months', 'Java, Spring Boot and Go services behind Build &amp; Price for five Stellantis brands. Fixed 2,000+ security findings across 80+ repos.'),
+  qrow('Tethos', 'Founder and president', '100+ student developers and 150+ members across Western and UBC. 20+ free projects for nonprofits, $500,000+ saved.'),
+])
+quick += qstep(3, "What I've built", [
+  qrow('<a href="/projects/#tethos-platform">Tethos Island</a>', 'A multiplayer 3D island in the browser, built solo', 'Game, multiplayer server, backend, art and shaders'),
+  qrow('<a href="/projects/#wren">Wren</a>', 'My startup: software that runs a small nonprofit from one place', 'Opens January 1'),
+  qrow('<a href="/projects/#hackthenorth">Among Us IRL</a>', 'Real-life Among Us on conference badges, over a peer-to-peer mesh', '', f'<span class="q-tags">{tags("hackthenorth")}</span>'),
+])
+quick += qstep(4, 'What went somewhere', [
+  qrow(tag('won', '1st'), 'Hack the North 2026', 'Best Use of Solana and Badge Hack, $2,500'),
+  qrow(tag('placed', '2nd'), 'TELUS AI at the Edge of Innovation', 'For biopilot, $5,000'),
+  qrow(tag('placed', 'Top 5'), 'UofTHacks', 'Finalist'),
+  qrow(tag('placed', 'Finalist'), 'Western Engineering Competition', '2024'),
+  qrow(tag('demoed', 'Demoed'), "Socratica's F26 showcase", 'Among Us IRL'),
+])
+quick += qstep(5, 'Reach me', [
+  qrow('Resume', '<a class="ln" href="/resume-swe.pdf">PDF</a>'),
+  qrow('Message', '<a class="ln" href="/messages/">Straight to my phone</a>'),
+  qrow('Elsewhere', '<a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves">LinkedIn</a><a class="ln out" href="https://github.com/dahan8473">GitHub</a>'),
+])
+quick += f'''      <footer class="q-foot">
+        <span>davidliu.work / 30s</span>
+        {tier_key()}
+      </footer>
+'''
+write('quick/index.html', page('/quick/', 'The 30-second version', 'David Liu in thirty seconds: fourth-year Software Engineering at Western, 16 months at J.D. Power, founder of Tethos, looking for a Summer 2027 SWE internship.', quick, 'home', cls='quick'))
 
 
 # ---- Hobbies ------------------------------------------------------------------

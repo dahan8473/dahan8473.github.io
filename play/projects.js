@@ -72,9 +72,6 @@ const CSS = `
 .pov-head h2 { margin: 0; font: inherit; font-weight: 500; color: var(--t1); }
 .pov-meta { color: var(--t3); }
 .pov-line { margin: 6px 0 0; color: var(--t1); }
-.pov-awards { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.pov-award { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 10px; border-radius: 999px; background: var(--fill); color: var(--t1); }
-.pov-award::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #ebcb8b; }
 .pov-sec { margin-top: 22px; }
 .pov-k { margin: 0 0 8px; color: var(--t3); }
 .pov-points { margin: 0; padding: 0; list-style: none; }
@@ -340,6 +337,15 @@ export function mount(el) {
     }, { signal: ac.signal });
   }
 
+  // The index starts cut, fading out at the bottom, with Show all under it.
+  const ix = document.querySelector('.ix-list');
+  const ixMore = document.querySelector('.ix-more');
+  if (ix && ixMore) {
+    ix.classList.add('cut');
+    ixMore.hidden = false;
+    ixMore.addEventListener('click', () => { ix.classList.remove('cut'); ixMore.hidden = true; }, { signal: ac.signal });
+  }
+
   // Cards: keyboard reachable, and a quiet "Details" next to the links.
   const cards = [...document.querySelectorAll('.projs .proj')].filter((c) => data[c.id]);
   for (const c of cards) {
@@ -487,7 +493,7 @@ export function mount(el) {
     const head = h('div', 'pov-head');
     head.append(h('h2', '', p.name), h('span', 'pov-meta', p.meta));
     body.append(head, h('p', 'pov-line', p.line));
-    if (p.award) { const aw = h('div', 'pov-awards'); [].concat(p.award).forEach(a => aw.appendChild(h('span', 'pov-award', a))); body.appendChild(aw); }
+    if (p.award) { const aw = h('div', 'tags'); p.award.forEach(a => aw.appendChild(h('span', 'tag tag-' + a.k, a.t))); body.appendChild(aw); }
     const sec = (k, node) => { const s = h('div', 'pov-sec'); s.append(h('p', 'pov-k', k), node); body.appendChild(s); };
     if (p.points && p.points.length) {
       const ul = h('ul', 'pov-points');

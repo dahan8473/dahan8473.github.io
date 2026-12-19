@@ -2,6 +2,74 @@
   "_how": "Photos and clips I took. src under /media/photos/ (or /media/travel/) for a photo, video + poster for a clip. title shows on the card, alt is required, camera is xt200 or a7r2.",
   "photos": [
     {
+      "src": "/media/photos/low-angle-field.webp",
+      "w": 1800,
+      "h": 1200,
+      "title": "From the grass",
+      "alt": "Two friends shot from ground level in a grassy field, one crouching in a grey scarf, one standing with a hand in their hair, blue sky and pine trees behind",
+      "camera": "a7r2",
+      "date": "2026-12-16",
+      "lens": "Tamron 28-75mm"
+    },
+    {
+      "src": "/media/photos/tsi-car.webp",
+      "w": 1800,
+      "h": 1200,
+      "title": "Grand Theatre PMs",
+      "alt": "The two Tethos project managers on the Grand Theatre project, in navy TSI hoodies, sitting in a white car with the door open",
+      "camera": "a7r2",
+      "date": "2026-11-25"
+    },
+    {
+      "src": "/media/photos/tsi-crew-car.webp",
+      "w": 1800,
+      "h": 1200,
+      "title": "Grand Theatre team",
+      "alt": "The Tethos Grand Theatre project team in matching navy TSI hoodies, crouching and posing beside a white car",
+      "camera": "a7r2",
+      "date": "2026-11-25"
+    },
+    {
+      "src": "/media/photos/tsi-railing-group.webp",
+      "w": 1800,
+      "h": 1200,
+      "title": "Marketing team",
+      "alt": "The Tethos marketing team in navy TSI hoodies on a metal railing, shot from below against a blue sky",
+      "camera": "a7r2",
+      "lens": "Tamron 28-75mm",
+      "date": "2026-11-24"
+    },
+    {
+      "src": "/media/photos/tsi-railing-four.webp",
+      "w": 1800,
+      "h": 1200,
+      "title": "Marketing team, on the rail",
+      "alt": "Four members of the Tethos marketing team in navy TSI hoodies leaning on a fenced walkway railing",
+      "camera": "a7r2",
+      "lens": "Tamron 28-75mm",
+      "date": "2026-11-24"
+    },
+    {
+      "src": "/media/photos/tsi-railing-two.webp",
+      "w": 1800,
+      "h": 1201,
+      "title": "Marketing team, hoods up",
+      "alt": "Two members of the Tethos marketing team in navy TSI hoodies perched on a metal railing",
+      "camera": "a7r2",
+      "lens": "Tamron 28-75mm",
+      "date": "2026-11-20"
+    },
+    {
+      "src": "/media/photos/tsi-into-sun.webp",
+      "w": 1800,
+      "h": 1201,
+      "title": "Marketing team, into the sun",
+      "alt": "Two members of the Tethos marketing team shot from below, the sun burning through thin clouds behind them",
+      "camera": "a7r2",
+      "lens": "Tamron 28-75mm",
+      "date": "2026-11-20"
+    },
+    {
       "video": "/media/travel/riviera/nice-sea-friends.mp4",
       "poster": "/media/travel/riviera/nice-sea-friends.webp",
       "w": 1280,
@@ -78,16 +146,6 @@
       "h": 1013,
       "title": "Dusk clouds",
       "alt": "Pink and purple clouds over the water at dusk",
-      "camera": "xt200",
-      "lens": "XC 15-45mm",
-      "date": "2024-06-22"
-    },
-    {
-      "src": "/media/photos/blue-hour-silhouettes.webp",
-      "w": 1800,
-      "h": 1013,
-      "title": "Blue hour",
-      "alt": "Two people in silhouette by the water at blue hour",
       "camera": "xt200",
       "lens": "XC 15-45mm",
       "date": "2024-06-22"

@@ -6,9 +6,9 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 74, 22, 49, 73
+V_CSS, V_TALKCSS, V_JS, V_TALK = 77, 22, 50, 73
 V_TRACK = 2
-V_PIECE = 67  # bump when anything in /play/ or /3d/ changes
+V_PIECE = 68  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
 
 ICONS = {
@@ -338,13 +338,13 @@ def proj(t, name, meta, line, desc, stack, links, shot, extra_cls='', status='do
     hrefs = [dict(zip(('href', 'text'), re.search(r'href="([^"]+)">([^<]+)<', l).groups())) for l in links]
     PROJ_BASE[t] = {'name': name, 'meta': meta, 'line': line, 'desc': desc, 'stack': stack.split(' · '), 'links': hrefs,
                     'shot': (re.search(r'src="([^"]+)"', shot).group(1) if shot else ''), 'ink': 'ink' in extra_cls}
-    shot_html = f'        <div class="shot{extra_cls}">{shot}</div>\n' if shot else ''
-    return f'''      <article class="proj" id="{t}" data-t="{t}" data-status="{status}">
+    shot_cls = extra_cls.replace(' lead', '')
+    shot_html = f'        <div class="shot{shot_cls}">{shot}</div>\n' if shot else ''
+    return f'''      <article class="proj{' lead' if 'lead' in extra_cls else ''}" id="{t}" data-t="{t}" data-status="{status}">
 {shot_html}        <div class="proj-head"><h2>{name}</h2><span class="t3">{meta}</span></div>
         <p class="t1">{line}</p>
 {f'        <p class="tags">{tags(t)}</p>' + chr(10) if t in NOTABLE else ''}
-        <p>{desc}</p>
-        <p class="stack">{stack}</p>
+{f'        <p>{desc}</p>' + chr(10) if 'lead' in extra_cls else ''}        <p class="stack">{stack}</p>
         <p class="go">{''.join(links)}</p>
       </article>
 '''
@@ -382,7 +382,8 @@ projects = '''      <header class="doc-head">
         <p class="go"><a class="ln out" href="https://github.com/dahan8473">All of it on GitHub</a></p>
       </header>
 
-''' + contrib_graph() + '''      <div class="ptabs" role="group" aria-label="Filter projects">
+''' + contrib_graph() + '''      <div class="p-work">
+      <div class="ptabs" role="group" aria-label="Filter projects">
         <button type="button" class="ptab on" data-show="all" aria-pressed="true">All</button>
         <button type="button" class="ptab" data-show="building" aria-pressed="false">Currently building</button>
         <button type="button" class="ptab" data-show="done" aria-pressed="false">Done</button>
@@ -394,7 +395,7 @@ projects += proj('tethos-platform', 'Tethos Island', '2026, solo', 'A cozy multi
   "A 3D island in the browser where Tethos's student members fish, catch bugs, fill a museum, study in a café and hang out together, under the real sky and weather of London, Ontario. I designed and built it on my own: the game, the multiplayer server, the backend, the character rig, animation, models and shaders, with a team of Claude Code agents I run. The title screen is live; the island opens to members soon.",
   'Next.js · React · TypeScript · Three.js · React Three Fiber · Colyseus · Supabase · Blender',
   [ext('https://play.tethos.ca', 'Play it'), link('/dashboard/', 'How it works'), ext('https://tethos.ca', 'tethos.ca')],
-  img('/media/work/tethos-island/village.webp', 'Tethos Island: the village main street at golden hour', 1440, 860), status='building')
+  img('/media/work/tethos-island/village.webp', 'Tethos Island: the village main street at golden hour', 1440, 860), ' lead', status='building')
 projects += proj('wren', 'Wren', '2026, my startup', 'Run your whole nonprofit from one place.',
   "Software for small nonprofits with zero to five staff: their people, donations, grants and website in one place, and you ask Wren in plain words to do the tedious work. Nothing changes without someone approving it. Every organization's records are walled off from every other's in the database itself. I'm building it with a team of Claude Code agents I run. It opens January 1.",
   'TypeScript · Next.js · PostgreSQL · Supabase · Vercel · Trigger.dev · Zeffy',
@@ -435,7 +436,7 @@ projects += proj('snake', 'snake-and-commits', 'Open source', 'Your contribution
   'Python · GitHub Actions · SVG',
   [ext('https://github.com/dahan8473/snake-and-commits', 'GitHub')],
   img('/media/work/snake.svg', 'A contribution graph being eaten by a snake', 880, 192), ' svg')
-projects += '      </div>\n\n'
+projects += '      </div>\n      </div>\n\n'
 
 # What the overlay shows when a project is clicked (play/projects.js). points
 # are what I built, story is one line of how it went, sim is a demo in
@@ -583,11 +584,13 @@ projects += f'''      <section class="more-projs pindex" aria-labelledby="more-h
           <h2 id="more-h">Everything I've built</h2>
           {tier_key()}
         </div>
+        <div class="ix-body">
         <ol class="ix-list" data-n="{len(INDEX)}">
 '''
 projects += ''.join(index_row(*r) for r in INDEX)
 projects += f'''        </ol>
         <button type="button" class="ix-more" hidden>Show all {len(INDEX)}</button>
+        </div>
       </section>
 '''
 proj_data = {t: {**PROJ_BASE[t], **PROJ_MORE.get(t, {}), **({'award': [{'k': k, 't': x} for k, x in NOTABLE[t]]} if t in NOTABLE else {})} for t in PROJ_BASE}
@@ -606,18 +609,15 @@ def qrow(a, b, c='', extra=''):
 
 def qstep(n, title, rows):
     return f'''      <section class="q-step" aria-labelledby="q{n}">
-        <p class="q-n" aria-hidden="true">0{n}</p>
-        <div>
-          <h2 id="q{n}">{title}</h2>
-          <ul class="q-rows">
-{''.join(rows)}          </ul>
-        </div>
+        <h2 id="q{n}">{title}</h2>
+        <ul class="q-rows">
+{''.join(rows)}        </ul>
       </section>
 '''
 
 
 quick = '''      <header class="q-top">
-        <h1 class="q-say">I know you're busy,<br>so here's me<br>in thirty seconds.</h1>
+        <h1 class="q-say">I know you're busy, so here's me in thirty seconds.</h1>
         <p class="q-if"><a class="ln" href="/">If you have more time, the whole site &#8594;</a></p>
       </header>
 '''
@@ -642,15 +642,8 @@ quick += qstep(4, 'What went somewhere', [
   qrow(tag('demoed', 'Demoed'), "Socratica's F26 showcase", 'Among Us IRL'),
 ])
 quick += qstep(5, 'Reach me', [
-  qrow('Resume', '<a class="ln" href="/resume-swe.pdf">PDF</a>'),
-  qrow('Message', '<a class="ln" href="/messages/">Straight to my phone</a>'),
-  qrow('Elsewhere', '<a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves">LinkedIn</a><a class="ln out" href="https://github.com/dahan8473">GitHub</a>'),
+  '          <li class="q-reach"><a class="ln" href="/resume-swe.pdf">Resume (PDF)</a><a class="ln" href="/messages/">Message me</a><a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves">LinkedIn</a><a class="ln out" href="https://github.com/dahan8473">GitHub</a></li>\n',
 ])
-quick += f'''      <footer class="q-foot">
-        <span>davidliu.work / 30s</span>
-        {tier_key()}
-      </footer>
-'''
 SOUL_SEC = '      <section class="hp-sec" id="soul" data-t="soul" aria-labelledby="soul-h">\n        <h2 id="soul-h">Soul</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><div class="hp-row"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Hack Western</span><span class="hp-l">Mentor</span></span><span class="hp-r">Nov 2026</span></div></li>\n          <li><a class="hp-row" href="/soul/#commonground"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Common Ground</span><span class="hp-l">Made sandwiches for people experiencing homelessness, with Tethos</span></span><span class="hp-r">Nov 2026</span></a></li>\n          <li><a class="hp-row" href="/soul/#certificates"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Web Summit</span><span class="hp-l">Volunteer, two years running</span></span><span class="hp-r">2025, 2026</span></a></li>\n          <li><div class="hp-row"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Ignition Hacks</span><span class="hp-l">Judge</span></span><span class="hp-r">Aug 2025</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2023</span><span class="hp-w"><span class="hp-n">Western Founders Network</span><span class="hp-l">Vice President of Education, before that Director of Education</span></span><span class="hp-r">9 months</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2022</span><span class="hp-w"><span class="hp-n">Western Engineering Satellite Team</span><span class="hp-l">Command and Data Handling Developer, cFS and C</span></span><span class="hp-r">1 year</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2020</span><span class="hp-w"><span class="hp-n">Sunshine Band Club</span><span class="hp-l">Founder</span></span><span class="hp-r">3 years</span></div></li>\n        </ol>\n        <p class="hp-more"><a class="ln" href="/soul/">Photos from Common Ground &#8594;</a></p>\n        </div>\n      </section>\n\n'
 # ---- Soul: volunteering ------------------------------------------------------
 soul = ('      <h1 class="sr-only">Soul</h1>\n'
@@ -676,9 +669,9 @@ soul = ('      <h1 class="sr-only">Soul</h1>\n'
         '          </div>\n'
         '        </div>\n'
         '      </section>\n')
-write('soul/index.html', page('/soul/', 'Soul', 'Where David Liu volunteers: Common Ground sandwiches with Tethos, mentoring at Hack Western, Web Summit, judging Ignition Hacks, Western Founders Network and more.', soul, 'home', cls='home soul'))
+write('soul/index.html', page('/soul/', 'Soul', 'Where David Liu volunteers: Common Ground sandwiches with Tethos, mentoring at Hack Western, Web Summit, judging Ignition Hacks, Western Founders Network and more.', soul, '', cls='home soul'))
 
-write('quick/index.html', page('/quick/', 'The 30-second version', 'David Liu in thirty seconds: fourth-year Software Engineering at Western, 16 months at J.D. Power, founder of Tethos, looking for a Summer 2027 SWE internship.', quick, 'home', cls='quick'))
+write('quick/index.html', page('/quick/', 'The 30-second version', 'David Liu in thirty seconds: fourth-year Software Engineering at Western, 16 months at J.D. Power, founder of Tethos, looking for a Summer 2027 SWE internship.', quick, '', cls='quick'))
 
 
 # ---- Hobbies ------------------------------------------------------------------
@@ -776,14 +769,13 @@ def hobby(slug, name, tagline, sections, shot='', kind='Hobby', after=''):
     secs = ''
     for label, entries, t in sections:
         attrs = f' data-t="{t}"' if t else ''
-        secs += f'      <section class="section"{attrs}>\n        <p class="label">{label}</p>\n        <div class="entries">\n'
+        secs += f'      <section class="section"{attrs}>\n        <h2 class="label">{label}</h2>\n        <div class="entries">\n'
         for head, desc in entries:
             secs += f'          <article class="entry">\n            <div class="role"><p class="org">{head}</p></div>\n            <div class="desc">{desc}</div>\n          </article>\n'
         secs += '        </div>\n      </section>\n\n'
     body = f'''      <header class="header" data-t="{DT.get(slug, slug)}">
         <div class="identity">
-          <p class="name">{name}</p>
-          <p class="title">{kind}</p>
+          <h1 class="name">{name}</h1>{f'{chr(10)}          <p class="title">{kind}</p>' if kind != 'Hobby' else ''}
         </div>
         <p class="tagline">{tagline}</p>
       </header>
@@ -862,7 +854,7 @@ hobby('travel', 'Travel', "Eight countries so far, and a list I'm behind on. Spi
 ], shot=piece('3d', 'globe', 'Loading the globe...', 'globe-full'))
 hobby('fashion', 'Fashion', "It started when I made my own merch for my club. Now I'm starting my own clothing brand, Kunlun, built on Chinese mythology. Dropping soon."
       '</p>\n        <p class="tagline">I pattern everything myself and fit it in CLO 3D before anything gets sewn.', [
-], shot='''      <figure class="case-shot ink">
+], shot='''      <figure class="case-shot">
         <img src="/media/work/kunlun-liangfeng.webp" alt="Kunlun storefront: 涼風, Liangfeng, Cool Wind" width="1400" height="876">
         <figcaption>Drop I, Liangfeng</figcaption>
       </figure>
@@ -880,7 +872,7 @@ hobby('fashion', 'Fashion', "It started when I made my own merch for my club. No
           <figure class="fash-card"><img src="/media/fashion/tsi-henley.webp" alt="TSI henley, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">TSI henley</span><span class="fash-l">A vintage buttoned baby tee. Fitted, cropped, unisex, eleven versions.</span></figcaption></figure>
           <figure class="fash-card"><img src="/media/fashion/tsi-hoodie.webp" alt="TSI hoodie, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">TSI hoodie</span><span class="fash-l">A heavy double-layer pullover with a buttoned placket.</span></figcaption></figure>
           <figure class="fash-card"><img src="/media/fashion/tsi-zip-jacket.webp" alt="TSI zip jacket, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">TSI zip jacket</span><span class="fash-l">A fitted track jacket with two-stripe tape down the sleeves.</span></figcaption></figure>
-          <figure class="fash-card"><img src="/media/fashion/tethos-ring.webp" alt="Tethos ring, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Tethos ring</span><span class="fash-l">People holding hands all the way around. Modelled in Blender.</span></figcaption></figure>
+          <figure class="fash-card"><img src="/media/fashion/tethos-ring.webp" alt="Tethos ring, a 3D render of people holding hands in a circle" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Tethos ring</span><span class="fash-l">People holding hands all the way around. Modelled in Blender.</span></figcaption></figure>
         </div>
       </section>
       <section class="fash-group">
@@ -935,7 +927,8 @@ write('notes/index.html', page('/notes/', 'Notes', 'Leave David Liu a note, sign
 
 # ---- Messages -----------------------------------------------------------------
 
-messages = '''      <h1 class="sr">Messages</h1>
+messages = '''      <div class="msg-page">
+      <h1>Messages</h1>
       <section class="imsg" data-t="inbox" aria-label="Messages with the real David">
         <header class="imsg-top">
           <img class="imsg-avatar" src="/media/me.webp" alt="" width="48" height="48">
@@ -952,6 +945,7 @@ messages = '''      <h1 class="sr">Messages</h1>
         </form>
       </section>
       <p class="imsg-note">This goes straight to my phone. When I reply, it shows up here and the head tells you. Rather email? <a class="ln" href="mailto:davidliu8473@gmail.com" aria-label="Email">davidliu8473@gmail.com</a></p>
+      </div>
 '''
 # ---- Privacy -----------------------------------------------------------------
 

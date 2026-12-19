@@ -213,7 +213,7 @@
   // ---- Resume notes -------------------------------------------------------------
   // Hover an entry and its note shows up in the margin; click to keep it there.
   // Narrow screens and touch open it inline on tap instead.
-  var margin = window.matchMedia('(min-width: 1180px) and (hover: hover)');
+  var margin = window.matchMedia('(min-width: 1280px) and (hover: hover)');
   var hovered = null;
   var pinned = null;
   function showNote() {

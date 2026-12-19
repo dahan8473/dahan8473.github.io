@@ -492,10 +492,15 @@ a.row:hover .m { transform: translateX(3px); }
 .legal p + p { margin-top: 12px; }
 .legal code { font: inherit; color: var(--t1); overflow-wrap: anywhere; }
 .legal > .t3 { margin: 72px 0 0 var(--in); color: var(--t3); }
-.hob-more { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 8px; color: var(--t3); }
+.hob-gh { display: flex; flex-direction: column; }
+.hob-more { display: flex; flex-direction: column; gap: 6px; }
+.hob-mini { display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px; background: var(--fill); color: var(--t2); outline: none; transition: color 150ms ease, background-color 150ms ease; }
+span.hob-mini { cursor: pointer; }
+.hob-mini:hover { color: var(--accent); }
+.hob-mini:active { transform: scale(0.98); }
+.hob-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Small hobbies with no page: a card on hover, or on tap (focus). */
-.hob-tip { position: relative; cursor: default; outline: none; transition: color 150ms ease; }
-.hob-tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.hob-tip { position: relative; }
 .hob-tip-card { position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 10px); width: 220px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); color: var(--fg); font-size: 13px; line-height: 1.45; white-space: normal; opacity: 0; transform: translate(-50%, 6px); transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete; pointer-events: none; }
 /* Hidden cards take no room, so they can't widen the page on a phone. */
 .hob-tip-card { display: none; }
@@ -513,17 +518,19 @@ a.row:hover .m { transform: translateX(3px); }
 .hob-tip-card::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
 .hob-tip-card a { color: inherit; text-decoration: underline; text-decoration-color: var(--t3); text-underline-offset: 3px; }
 .hob-tip-card a:hover { color: var(--accent); }
-.hob-tip:hover, .hob-tip:focus { color: var(--t1); }
+/* On a touch screen a linked one just opens its page. */
+@media (hover: none) { .hob-tip.paged .hob-tip-card { display: none !important; } }
 /* Phones: the card sits above the whole Also row, inside the page, not off the name. */
 @media (max-width: 640px) { .hob-more { position: relative; } .hob-tip { position: static; } .hob-tip-card { left: 0; width: min(220px, 100%); transform: translate(0, 6px); } .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { transform: none; } @starting-style { .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { transform: translate(0, 6px); } } }
 @media (prefers-reduced-motion: reduce) { .hob-tip-card { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .hob-pic img { transition: none; } }
-/* In the margin the card opens to the right, so it never covers the next name. */
+/* In the margin they stack up from the bottom edge of the pictures, and the
+   picture card opens to the right, so it never covers the next one. */
 @media (min-width: 861px) {
-  .hob-tip-card, .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { left: calc(100% + 12px); top: -12px; bottom: auto; transform: none; }
-  .hob-group:last-child .hob-tip .hob-tip-card { top: auto; bottom: -4px; }
-  .hob-tip-card::after { left: -13px; right: auto; top: 0; width: 13px; height: 48px; }
-  .hob-group:last-child .hob-tip-card::after { top: auto; bottom: 0; }
+  .hob-gh { padding-bottom: calc(10px + 1.6em); }
+  .hob-more { margin-top: auto; padding-top: 12px; }
+  .hob-tip-card, .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { left: calc(100% + 12px); top: auto; bottom: 0; transform: none; }
+  .hob-tip-card::after { left: -13px; right: auto; top: auto; bottom: 0; width: 13px; height: 48px; }
 }
 .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .cats img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; background: var(--fill); }
@@ -1073,7 +1080,11 @@ body:has(.rl, .mt-over, .climb-wall, .bring) .play-now { visibility: hidden; }
   .ix-tags { justify-content: flex-start; }
   .ix + .ix { margin-top: 18px; }
   .hob-group { row-gap: 14px; }
-  .hob-more { flex-direction: row; flex-wrap: wrap; gap: 0 20px; }
+  /* Under the pictures here, so the pictures come first. */
+  .hob-gh { display: contents; }
+  .hob-cards { order: 1; }
+  .hob-more { order: 2; }
+  .hob-more { flex-direction: row; flex-wrap: wrap; gap: 8px; }
   .hob-group + .hob-group { margin-top: 56px; }
   .legal section + section { margin-top: 64px; }
   .legal section { row-gap: 10px; }
@@ -1090,5 +1101,5 @@ body:has(.rl, .mt-over, .climb-wall, .bring) .play-now { visibility: hidden; }
   .hob-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
   .hob-card:first-child { grid-column: 1 / -1; }
   .hob-card:first-child .hob-pic { aspect-ratio: 16 / 9; }
-  .hob-tip { padding: 10px 0; }
+  .hob-mini { min-height: 44px; padding: 0 14px; }
 }

@@ -789,27 +789,68 @@
   // ---- Head position --------------------------------------------------------
 
   const pos = { x: 0, y: 0 };
-  function setHead(x, y) {
+  // k: its size. 1 everywhere but its spot on the home page, where it fills
+  // the margin (perch()).
+  const headAt = (x, y, k) => `translate3d(${x}px,${y}px,0) scale(${k})`;
+  function setHead(x, y, k = 1) {
     pos.x = x;
     pos.y = y;
+    lentK = k;
     stopTween(actor);
-    actor.style.transform = `translate3d(${x}px,${y}px,0)`;
+    actor.style.transform = headAt(x, y, k);
   }
-  async function moveHead(x, y, duration = 700, easing = EASE) {
+  async function moveHead(x, y, duration = 700, easing = EASE, k = 1) {
     life.lean = clamp((x - pos.x) / 40, -10, 10);
     pos.x = x;
     pos.y = y;
-    await tween(actor, `translate3d(${x}px,${y}px,0)`, { duration, easing });
+    lentK = k;
+    await tween(actor, headAt(x, y, k), { duration, easing });
     life.lean = 0;
   }
+  // On the home page the head lives in the empty margin beside the opening
+  // line, and scrolls with it. Everywhere else, with the chat open, or once
+  // that line has scrolled away, it's in the corner (or where they dropped it).
+  let offPerch = null; // where they dropped it on the home page, until the next page
+  function perch() {
+    if (here !== '/' || innerWidth < 861 || chatOn || offPerch) return null;
+    const hero = document.querySelector('.hp-hero'), say = document.querySelector('.hp-say');
+    if (!hero || !say) return null;
+    const h = hero.getBoundingClientRect(), s = say.getBoundingClientRect();
+    const room = s.left - h.left - 24;
+    if (room < 90) return null;
+    const k = Math.min(room, 150) / HW;
+    const y = (s.top + h.bottom) / 2 - (k * HH) / 2;
+    return y < 4 ? null : { x: h.left, y, k, perch: true };
+  }
   function dockPos() {
-    if (S.home && !chatOn) {
-      return { x: clamp(S.home.x * innerWidth, 8, innerWidth - HW - 8), y: clamp(S.home.y * innerHeight, 8, innerHeight - HH - 8) };
+    const p = perch();
+    if (p) return p;
+    const at = offPerch || S.home;
+    if (at && !chatOn) {
+      return { x: clamp(at.x * innerWidth, 8, innerWidth - HW - 8), y: clamp(at.y * innerHeight, 8, innerHeight - HH - 8), k: 1 };
     }
     const m = innerWidth < 640 ? 14 : 28;
-    return { x: innerWidth - HW - m, y: innerHeight - HH - m + 4 };
+    return { x: innerWidth - HW - m, y: innerHeight - HH - m + 4, k: 1 };
   }
-  const goHome = (duration = 700) => { const d = dockPos(); return moveHead(d.x, d.y, duration); };
+  let perched = false; // resting in its spot on the home page, not on the way
+  async function goHome(duration = 700) {
+    const d = dockPos();
+    perched = false;
+    await moveHead(d.x, d.y, duration, EASE, d.k);
+    const to = dockPos();
+    // Scrolled on the way there: the spot moved.
+    if (d.perch && to.perch && pos.x === d.x && pos.y === d.y && !drag.on) { setHead(to.x, to.y, to.k); perched = true; }
+  }
+  // Home page: go with the opening line, to the corner when it leaves, back
+  // when it returns.
+  function followPage() {
+    if (here !== '/' || chatOn || drag.on || life.flying || dir.busy) return;
+    const d = dockPos();
+    if (perched && d.perch) {
+      setHead(d.x, d.y, d.k);
+      if (!talk.hidden) placeTalk();
+    } else if (perched || (d.perch && !running.has(actor))) goHome(700);
+  }
 
   // ---- Speech bubble --------------------------------------------------------
 
@@ -1174,10 +1215,10 @@
     hand.classList.add('on');
     await play(handIn, [{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'scale(1.15)', offset: 0.7 }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' });
   }
-  const handNearHead = () => (hs.on ? null : handShow(pos.x - 6, pos.y + HH * 0.35, -60));
+  const handNearHead = () => (hs.on ? null : handShow(pos.x - 6, pos.y + HH * lentK * 0.35, -60));
   async function handHome() {
     if (!hs.on || hs.users) return;
-    await handTo(pos.x - 6, pos.y + HH * 0.4, -60, { duration: 420 });
+    await handTo(pos.x - 6, pos.y + HH * lentK * 0.4, -60, { duration: 420 });
     if (hs.users) return;
     await play(handIn, [{ transform: 'scale(1)' }, { transform: 'scale(0) rotate(30deg)' }], { duration: 180, easing: 'ease-in' });
     if (hs.users) return;
@@ -1462,7 +1503,7 @@
   function wave() {
     return useHand(async () => {
       pose('palm');
-      await handShow(pos.x - NW * 0.35, pos.y + HH * 0.4, -80);
+      await handShow(pos.x - NW * 0.35, pos.y + HH * lentK * 0.4, -80);
       await play(handIn, [
         { transform: 'rotate(0)' }, { transform: 'rotate(-22deg)' }, { transform: 'rotate(14deg)' },
         { transform: 'rotate(-18deg)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(0)' }
@@ -1473,7 +1514,7 @@
   function peace() {
     return useHand(async () => {
       pose('peace');
-      await handShow(pos.x - NW * 0.3, pos.y + HH * 0.35, -75);
+      await handShow(pos.x - NW * 0.3, pos.y + HH * lentK * 0.35, -75);
       await play(handIn, [{ transform: 'rotate(0)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], { duration: 600, easing: 'ease-in-out' });
       await wait(900);
     });
@@ -1762,8 +1803,8 @@
     await goHome(300);
     const r = headBtn.getBoundingClientRect();
     for (let i = 0; i < 3; i++) {
-      await moveHead(home.x - 18, home.y - 12, 160);
-      await moveHead(home.x, home.y, 90, 'cubic-bezier(.6,0,1,1)');
+      await moveHead(home.x - 18, home.y - 12, 160, EASE, home.k);
+      await moveHead(home.x, home.y, 90, 'cubic-bezier(.6,0,1,1)', home.k);
       sound.thud();
       shake();
       squish();
@@ -1791,7 +1832,8 @@
     hideNow();
     setFace('sad');
     emote('!');
-    await moveHead(home.x, home.y, 420, 'cubic-bezier(.5,0,.2,1)');
+    await moveHead(home.x, home.y, 420, 'cubic-bezier(.5,0,.2,1)', home.k);
+    perched = Boolean(home.perch);
     sound.thud();
     squish();
     await wait(200);
@@ -2004,7 +2046,12 @@
     form.hidden = true;
     fineEl.hidden = true;
     hush('close');
-    hideTalk().then(() => { if (text) { quip(text, 800, 'sad', { id, pri: PRI.reply, ctx: null }); peace(); } });
+    hideTalk().then(async () => {
+      if (perch() && !perched && !drag.on) await goHome(700);
+      if (!text || chatOn) return;
+      quip(text, 800, 'sad', { id, pri: PRI.reply, ctx: null });
+      if (!perched || pos.x > 140) peace();
+    });
     schedule(40000);
   }
   function shoo() {
@@ -3363,7 +3410,7 @@
     else if (!sameWindow && devicePixelRatio === dt.dpr && outerWidth < dt.ow - 80) react('squish', LINES.squish, 1800, 'angry');
     Object.assign(dt, { iw: innerWidth, ih: innerHeight, ow: outerWidth, oh: outerHeight, dpr: devicePixelRatio });
     measure();
-    if (!dir.busy || chatOn) { const d = dockPos(); setHead(d.x, d.y); }
+    if (!dir.busy || chatOn) { const d = dockPos(); setHead(d.x, d.y, d.k); perched = Boolean(d.perch); }
     if (dt.covering) handSet(pos.x + HW * 0.5, pos.y + HH * 0.62, -90, 1.1);
   }
 
@@ -3548,7 +3595,8 @@
       // Pick the head up from wherever it visibly is, mid-glide or not.
       stopTween(actor);
       const m = new DOMMatrix(getComputedStyle(actor).transform);
-      setHead(m.m41, m.m42);
+      perched = false;
+      setHead(m.m41, m.m42, m.a);
       drag.ox = drag.x0 - pos.x;
       drag.oy = drag.y0 - pos.y;
       root.classList.add('dragging');
@@ -3562,7 +3610,7 @@
     drag.vx = drag.vx * 0.6 + ((x - pos.x) / dt) * 0.4;
     drag.vy = drag.vy * 0.6 + ((y - pos.y) / dt) * 0.4;
     drag.t = t;
-    setHead(x, y);
+    setHead(x, y, lentK);
     life.lean = clamp(drag.vx / 90, -30, 30);
     if (Math.hypot(drag.vx, drag.vy) > 1500) wee();
   }
@@ -3625,7 +3673,7 @@
       life.spin += turn;
       spun += Math.abs(turn);
       life.lean = clamp(vx / 90, -30, 30);
-      setHead(x, y);
+      setHead(x, y, lentK);
       if (Math.hypot(vx, vy) > 1100) wee();
       if (Math.hypot(vx, vy) > 30) { drag.raf = requestAnimationFrame(step); return; }
       land(spun);
@@ -3637,8 +3685,11 @@
     life.lean = 0;
     if (chatOn) setTimeout(() => { if (chatOn && !drag.on) goHome(600); }, 700);
     else {
-      S.home = { x: pos.x / innerWidth, y: pos.y / innerHeight };
-      save();
+      const at = { x: pos.x / innerWidth, y: pos.y / innerHeight };
+      // Dropped on the home page it stays put there, and still goes to its corner on the next one.
+      if (here === '/' && innerWidth >= 861) offPerch = at;
+      else { S.home = at; save(); }
+      if (lentK !== 1) goHome(260);
     }
     if (spun > 540) { emote('@'); quip(pick(LINES.dizzy), 1400, 'sad', { id: 'dizzy', pri: PRI.react, ctx: null }); }
     else if (drag.weed) quip(pick(LINES.landed), 1200, 'happy', { id: 'landed', pri: PRI.react, ctx: null });
@@ -3656,7 +3707,7 @@
       if (held) release();
       else if (chatOn) closeChat();
     });
-    addEventListener('scroll', () => { lastInput = lastScroll = now(); }, { passive: true });
+    addEventListener('scroll', () => { lastInput = lastScroll = now(); followPage(); }, { passive: true });
     addEventListener('resize', onResize);
 
     headBtn.addEventListener('click', () => {
@@ -3798,6 +3849,12 @@
     pageAt = now();
     S.pages = (S.pages || 1) + 1;
     save();
+    // Off its spot on the home page and down to the corner, or back.
+    offPerch = null;
+    if (!chatOn && !drag.on && !life.flying && !dir.busy) {
+      const d = dockPos();
+      if (d.x !== pos.x || d.y !== pos.y || d.k !== lentK) goHome(900);
+    }
     pres.at = '';
     pres.waiting = false;
     hear.leaving = 0;
@@ -3823,51 +3880,34 @@
     if (here === '/notes/') setTimeout(() => { if (tok === hear.tok) react('wall', LINES.wall, 3000, null, ctxNow()); }, after + 1000);
   }
 
-  // Home page on a desktop: the head starts asleep in the empty margin beside
-  // the opening line, opens its eyes, then flies down to its corner.
-  function heroSpot() {
-    if (here !== '/' || innerWidth < 861 || scrollY > 60) return null;
-    const hero = document.querySelector('.hp-hero'), say = document.querySelector('.hp-say');
-    if (!hero || !say) return null;
-    const h = hero.getBoundingClientRect(), s = say.getBoundingClientRect();
-    const room = s.left - h.left - 56;
-    if (room < 110) return null;
-    const w = Math.min(room, 150);
-    const mid = (s.top + h.bottom) / 2;
-    return { x: h.left, mid, w };
-  }
+  // Home page on a desktop: the head starts asleep in its spot beside the
+  // opening line and opens its eyes. It stays there.
   async function heroWake(met) {
-    const spot = heroSpot();
+    const d = perch();
     S.met = true;
     save();
-    lend(true);
     life.doze = true;
     setFace('blink');
-    const r0 = headBtn.getBoundingClientRect();
-    const bx = (r0.left - pos.x) / lentK, by = (r0.top - pos.y) / lentK, bw = r0.width / lentK, bh = r0.height / lentK;
-    const k = spot.w / bw;
-    fly(spot.x - k * bx, spot.mid - (k * bh) / 2 - k * by, k, 0);
+    setHead(d.x, d.y, d.k);
+    perched = true;
     actor.classList.add('on');
     play(headBtn, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
-    // Wakes after a moment, or as soon as they scroll the line away.
+    // Wakes after a moment, or as soon as they scroll, click it or leave.
+    const tok = pageTok;
     await new Promise((done) => {
       const t = setTimeout(go, 1600);
-      function go() { clearTimeout(t); removeEventListener('scroll', go); done(); }
+      function go() { clearTimeout(t); removeEventListener('scroll', go); removeEventListener('pointerdown', go); done(); }
       addEventListener('scroll', go, { passive: true });
+      addEventListener('pointerdown', go, { passive: true });
     });
     life.doze = false;
+    if (chatOn) return;
     setFace('neutral');
     emote('!');
     life.surprise = now() + 350;
     await wait(reduce ? 0 : 600);
-    const d = dockPos();
-    await fly(d.x, d.y, 1, 1000);
-    actor.style.transformOrigin = '';
-    lend(false);
-    lentK = 1;
-    setHead(d.x, d.y);
-    if (met) return;
-    wave();
+    if (met || chatOn || tok !== pageTok) return;
+    if (pos.x > 140) wave(); // the hand would cover the nav
     await wait(350);
     if (!chatOn) hello();
   }
@@ -3906,11 +3946,12 @@
     // A chat the head opened that they never answered doesn't follow them to a new page.
     if (S.open && S.auto) { S.open = false; S.auto = false; save(); }
     if (S.open) { actor.classList.add('on'); restore(); }
-    else if (heroSpot()) heroWake(met).finally(() => { pres.ready = true; });
+    else if (perch()) heroWake(met).finally(() => { pres.ready = true; });
     else if (!met) enter().finally(() => { pres.ready = true; });
     else {
       const d = dockPos();
-      setHead(d.x, d.y);
+      setHead(d.x, d.y, d.k);
+      perched = Boolean(d.perch);
       actor.classList.add('on');
       play(headBtn, [{ transform: 'scale(0)' }, { transform: 'scale(1.1)', offset: 0.7 }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
       if (is404()) setTimeout(lost, 900);
@@ -3947,7 +3988,7 @@
     const x0 = pos.x, y0 = pos.y, k0 = lentK;
     if (flight) { try { flight.commitStyles(); } catch (e) {} flight.cancel(); flight = null; }
     stopTween(actor);
-    actor.style.transformOrigin = '0 0';
+    perched = false;
     pos.x = x; pos.y = y; lentK = k;
     const at = (t) => {
       const u = 1 - t;
@@ -4063,10 +4104,10 @@
       if (over.startsWith('game:')) bus.emit('game_end', { game: over.slice(5) });
       actor.style.visibility = '';
       const d = dockPos();
-      await fly(d.x, d.y, 1, ms);
-      if (lentK !== 1 || pos.x !== d.x || pos.y !== d.y) return;
-      actor.style.transformOrigin = '';
-      setHead(d.x, d.y);
+      await fly(d.x, d.y, d.k, ms);
+      if (lentK !== d.k || pos.x !== d.x || pos.y !== d.y) return;
+      setHead(d.x, d.y, d.k);
+      perched = Boolean(d.perch);
       lend(false);
       schedule(rand(15000, 25000));
     }

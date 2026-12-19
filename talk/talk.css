@@ -35,6 +35,7 @@
   width: var(--hw);
   height: var(--hh);
   opacity: 0;
+  transform-origin: 0 0;
   will-change: transform;
 }
 .dl-actor.on { opacity: 1; }

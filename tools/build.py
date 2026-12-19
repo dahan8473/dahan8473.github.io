@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 77, 22, 50, 73
+V_CSS, V_TALKCSS, V_JS, V_TALK = 79, 22, 50, 73
 V_TRACK = 2
 V_PIECE = 68  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -724,15 +724,14 @@ hob = '''      <header class="doc-head">
 
       <div class="hobs" data-t="life">
 '''
-# Each group: a line under its name, and a picture per hobby. 'photo' fills the
-# card, 'cut' is a cutout or render sitting on the group's tint.
-GROUP_LINE = {'Body': 'What I train.', 'Mind': 'What keeps me curious.', 'Soul': 'What I love.'}
+# Each group is one row: its name and the small hobbies in the margin, three
+# pictures beside them. 'photo' fills the card, 'cut' is a cutout on grey.
 PICS = {
   'hiking': ('/media/hikes/panorama-ridge/07-s.webp', 'photo', 'The trail up to Panorama Ridge'),
   'badminton': ('/media/tiles/badminton-s.webp', 'photo', 'Me jumping for a smash'),
   'muay-thai': ('/media/muaythai/gloves-s.webp', 'photo', 'Me and a training partner in gloves'),
   'travel': ('/media/hikes/eze/02-s.webp', 'photo', 'Èze over the Mediterranean'),
-  'fashion': ('/media/work/kunlun-liangfeng.webp', 'photo', 'The Kunlun storefront'),
+  'fashion': ('/media/fashion/kaiming.webp', 'photo', 'The Kaiming jacket, a render from CLO 3D'),
   'meowmeow': ('/media/life/meowmeow-sleep.webp', 'photo', 'Meowmeow asleep in a beanbag'),
   'guitar': ('/media/tiles/guitar.webp', 'cut', 'A classical guitar'),
   'photography': ('/media/tiles/cameras.webp', 'cut', 'A Fujifilm X-T200 and a Sony A7R II'),
@@ -740,12 +739,6 @@ PICS = {
   'watercolor': ('/media/watercolor/koi-pond-s.webp', 'photo', 'A koi pond in watercolor'),
 }
 for label, rows, more in GROUPS:
-    hob += f'        <section class="hob-group {label.lower()}">\n          <header class="hob-gh"><h2>{label}</h2><p>{GROUP_LINE.get(label, "")}</p></header>\n          <div class="hob-cards">\n'
-    for slug, name, line, photo in rows:
-        src, kind, alt = PICS.get(slug, (photo or '', 'photo', name))
-        pic = f'<span class="hob-pic {kind}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"></span>' if src else f'<span class="hob-pic blank"><span>{name[0]}</span></span>'
-        hob += f'            <a class="hob-card" href="/hobbies/{slug}/" data-t="{DT.get(slug, slug)}">{pic}<span class="hob-name">{name}<span class="hob-go" aria-hidden="true">&#8594;</span></span><span class="hob-line">{line}</span></a>\n'
-    hob += '          </div>\n'
     def also(slug, name):
         if slug not in TIPS:
             return f'<a class="ln" href="/hobbies/{slug}/" data-t="{slug}">{name}</a>'
@@ -758,7 +751,12 @@ for label, rows, more in GROUPS:
             pic = f'<img data-src="{src}" alt="" decoding="async">' if src else ''
         return f'<span class="ln hob-tip" tabindex="0" data-t="{slug}">{name}<span class="hob-tip-card" role="tooltip">{pic}<span>{line}</span></span></span>'
     links = ''.join(also(slug, name) for slug, name in more)
-    hob += f'          <p class="hob-more"><span>Also</span><span class="go">{links}</span></p>\n        </section>\n'
+    hob += f'        <section class="hob-group">\n          <header class="hob-gh"><h2>{label}</h2><p class="hob-more">{links}</p></header>\n          <div class="hob-cards">\n'
+    for slug, name, _, photo in rows:
+        src, kind, alt = PICS[slug]
+        at = ' style="--at: 50% 12%"' if slug == 'fashion' else ''  # keep the collar in frame
+        hob += f'            <a class="hob-card" href="/hobbies/{slug}/" data-t="{DT.get(slug, slug)}"><span class="hob-pic {kind}"><img src="{src}" alt="{alt}"{at} loading="lazy" decoding="async"></span><span class="hob-name">{name}</span></a>\n'
+    hob += '          </div>\n        </section>\n'
 hob += '      </div>\n'
 write('hobbies/index.html', page('/hobbies/', 'Hobbies', 'What David Liu does outside of work: his cat, travel, classical guitar, photography, fashion, Muay Thai, rock climbing and more.', hob, 'hobbies', cls='hobbies'))
 

@@ -468,40 +468,23 @@ a.row:hover .m { transform: translateX(3px); }
 }
 .brain canvas.grabbing { cursor: grabbing; }
 .brain-meta { color: var(--t3); font-variant-numeric: tabular-nums; }
-/* Hobbies: Body, Mind and Soul, each a name and a line on the left and a row
-   of picture cards on its own tint. Photos fill the card; cutouts and renders
-   sit on the tint. */
-.hob-group { --tint: 214, 184, 150; }
-.hob-group.mind { --tint: 136, 192, 208; }
-.hob-group.soul { --tint: 180, 142, 173; }
-.hob-group + .hob-group { margin-top: 112px; }
-.hob-gh h2 { color: var(--t1); font-weight: 500; }
-.hob-gh p { margin-top: 2px; color: var(--t3); }
-/* One large picture and two small ones stacked beside it; Mind is mirrored. */
-.hob-cards { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px var(--gut); }
-.hob-group.mind .hob-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.hob-card:first-child { grid-row: 1 / 3; display: flex; flex-direction: column; }
-.hob-group.mind .hob-card:first-child { grid-column: 2; }
-.hob-card:first-child .hob-pic { flex: 1; aspect-ratio: auto; min-height: 0; }
-.hob-card:first-child .hob-pic img { position: absolute; inset: 0; }
+/* Hobbies: Body, Mind and Soul, one row each. The name and the small hobbies
+   hang in the margin, three equal pictures beside them. */
+.hob-group + .hob-group { margin-top: 56px; }
+.hob-gh h2 { color: var(--t1); }
+.hob-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px var(--gut); }
 .hob-card { display: block; color: inherit; text-decoration: none; }
-.hob-pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: rgba(var(--tint), 0.16); transition: transform 320ms cubic-bezier(.2, .8, .2, 1), box-shadow 320ms ease; }
-[data-theme="dark"] .hob-pic { background: rgba(var(--tint), 0.12); }
-.hob-pic img { display: block; width: 100%; height: 100%; }
-.hob-pic.photo img { object-fit: cover; transition: transform 600ms cubic-bezier(.2, .8, .2, 1); }
-.hob-pic.cut img { object-fit: contain; padding: 12%; transition: transform 420ms cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.16)); }
-.hob-pic.blank { display: grid; place-items: center; color: rgba(var(--tint), 0.9); font-size: 40px; }
-.hob-name { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; color: var(--t1); }
-.hob-go { color: var(--t3); transition: transform 220ms ease, color 220ms ease; }
-.hob-line { display: block; margin-top: 2px; color: var(--t2); }
+.hob-pic { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 12px; background: var(--fill); }
+.hob-pic img { display: block; width: 100%; height: 100%; transition: transform 420ms cubic-bezier(.2, .8, .2, 1); }
+.hob-pic.photo img { object-fit: cover; object-position: var(--at, 50% 50%); }
+.hob-pic.cut img { object-fit: contain; padding: 10%; }
+.hob-name { display: block; margin-top: 10px; color: var(--t1); transition: color 150ms ease; }
 @media (hover: hover) {
-  .hob-card:hover .hob-pic { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(var(--tint), 0.9); }
-  .hob-card:hover .hob-pic.photo img { transform: scale(1.04); }
-  .hob-card:hover .hob-pic.cut img { transform: scale(1.06) rotate(-2deg); }
-  .hob-card:hover .hob-go { transform: translateX(3px); color: var(--accent); }
+  .hob-card:hover img { transform: scale(1.03); }
+  .hob-card:hover .hob-name { color: var(--accent); }
 }
 .hob-card:focus-visible { outline: none; }
-.hob-card:focus-visible .hob-pic { outline: 2px solid rgb(var(--tint)); outline-offset: 3px; }
+.hob-card:focus-visible .hob-pic { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* Privacy: plain sections, one column. */
 .legal section + section { margin-top: 72px; }
 .legal h2 { color: var(--t3); }
@@ -509,10 +492,9 @@ a.row:hover .m { transform: translateX(3px); }
 .legal p + p { margin-top: 12px; }
 .legal code { font: inherit; color: var(--t1); overflow-wrap: anywhere; }
 .legal > .t3 { margin: 72px 0 0 var(--in); color: var(--t3); }
-.hob-more { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 28px; }
-.hob-more > span:first-child { color: var(--t3); }
+.hob-more { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 8px; color: var(--t3); }
 /* Small hobbies with no page: a card on hover, or on tap (focus). */
-.hob-tip { position: relative; cursor: default; text-decoration: underline dotted var(--t3); text-underline-offset: 3px; outline: none; }
+.hob-tip { position: relative; cursor: default; outline: none; transition: color 150ms ease; }
 .hob-tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .hob-tip-card { position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 10px); width: 220px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); color: var(--fg); font-size: 13px; line-height: 1.45; white-space: normal; opacity: 0; transform: translate(-50%, 6px); transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete; pointer-events: none; }
 /* Hidden cards take no room, so they can't widen the page on a phone. */
@@ -535,7 +517,14 @@ a.row:hover .m { transform: translateX(3px); }
 /* Phones: the card sits above the whole Also row, inside the page, not off the name. */
 @media (max-width: 640px) { .hob-more { position: relative; } .hob-tip { position: static; } .hob-tip-card { left: 0; width: min(220px, 100%); transform: translate(0, 6px); } .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { transform: none; } @starting-style { .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { transform: translate(0, 6px); } } }
 @media (prefers-reduced-motion: reduce) { .hob-tip-card { transition: none; } }
-@media (prefers-reduced-motion: reduce) { .hob-pic, .hob-pic img, .hob-go { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hob-pic img { transition: none; } }
+/* In the margin the card opens to the right, so it never covers the next name. */
+@media (min-width: 861px) {
+  .hob-tip-card, .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { left: calc(100% + 12px); top: -12px; bottom: auto; transform: none; }
+  .hob-group:last-child .hob-tip .hob-tip-card { top: auto; bottom: -4px; }
+  .hob-tip-card::after { left: -13px; right: auto; top: 0; width: 13px; height: 48px; }
+  .hob-group:last-child .hob-tip-card::after { top: auto; bottom: 0; }
+}
 .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .cats img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; background: var(--fill); }
 .cats.big { margin-top: 40px; }
@@ -1062,7 +1051,7 @@ body:has(.rl, .mt-over, .climb-wall, .bring) .play-now { visibility: hidden; }
 @media (max-width: 860px) {
   :root { --in: 0px; }
   .doc-head, .case .header, .case .section, .case-shot, .r-sec, .p-work, .pindex, .contrib, .hob-group, .fash-group, .legal section, .q-top, .q-step, .q-row, .msg-page, .proj.lead, .projs, .case .entries > .entry { grid-template-columns: minmax(0, 1fr); }
-  .doc-head > *, .doc-head > div > *, .doc-head > :last-child:not(div), .case .header > *, .case .tagline, .case-shot > *, .r-sec > :not(h2), .contrib > *, .hob-more, .legal p, .q-say, .q-if, .proj.lead > *, .proj.lead > .shot { grid-column: 1; grid-row: auto; }
+  .doc-head > *, .doc-head > div > *, .doc-head > :last-child:not(div), .case .header > *, .case .tagline, .case-shot > *, .r-sec > :not(h2), .contrib > *, .legal p, .q-say, .q-if, .proj.lead > *, .proj.lead > .shot { grid-column: 1; grid-row: auto; }
   .contrib > .play, .case-shot img { grid-column: 1; grid-row: auto; }
   .hp-hero, .hp-sec { grid-template-columns: minmax(0, 1fr); }
   .case-shot figcaption { grid-row: 2; }
@@ -1083,13 +1072,12 @@ body:has(.rl, .mt-over, .climb-wall, .bring) .play-now { visibility: hidden; }
   .ix-l, .ix-tags { grid-column: 2; }
   .ix-tags { justify-content: flex-start; }
   .ix + .ix { margin-top: 18px; }
-  .hob-group { row-gap: 16px; }
-  .hob-group + .hob-group, .legal section + section { margin-top: 64px; }
+  .hob-group { row-gap: 14px; }
+  .hob-more { flex-direction: row; flex-wrap: wrap; gap: 0 20px; }
+  .hob-group + .hob-group { margin-top: 56px; }
+  .legal section + section { margin-top: 64px; }
   .legal section { row-gap: 10px; }
   .legal p + p { margin-top: 0; }
-  .hob-cards, .hob-group.mind .hob-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  .hob-card:first-child, .hob-group.mind .hob-card:first-child { grid-column: 1 / -1; grid-row: auto; }
-  .hob-card:first-child .hob-pic { flex: none; aspect-ratio: 4 / 3; }
   .q-top { row-gap: 8px; }
   .q-step { row-gap: 10px; }
   .q-step + .q-step { margin-top: 44px; }
@@ -1097,4 +1085,10 @@ body:has(.rl, .mt-over, .climb-wall, .bring) .play-now { visibility: hidden; }
   .msg-page { padding-top: 16px; }
   .soul-shots { grid-template-columns: minmax(0, 1fr); }
   .soul-shots img:nth-child(2) { grid-row: auto; order: -1; }
+}
+@media (max-width: 600px) {
+  .hob-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .hob-card:first-child { grid-column: 1 / -1; }
+  .hob-card:first-child .hob-pic { aspect-ratio: 16 / 9; }
+  .hob-tip { padding: 10px 0; }
 }

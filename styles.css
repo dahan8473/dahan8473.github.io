@@ -1018,7 +1018,33 @@ body:has(.rl, .mt-over, .climb-wall, .bring) .play-now { visibility: hidden; }
 
 /* Projects: GitHub contributions as a 3D city, one box per day */
 .contrib { margin: 0 0 40px; }
-.contrib svg { display: block; width: 100%; height: auto; }
-.contrib g:hover path { filter: brightness(1.3); }
 .contrib figcaption { margin-top: 12px; color: var(--t3); }
 .contrib figcaption .n { color: #39d353; }
+
+/* Soul page */
+.soul-say { max-width: 36em; margin: 0 0 32px; color: var(--t2); }
+.soul-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.soul-shots img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.soul #commonground { margin-top: clamp(48px, 12vh, 120px); }
+@media (max-width: 860px) { .soul-shots { grid-template-columns: 1fr; } }
+.soul-body > .soul-say, .soul-body > .soul-shots { grid-column: 1 / -1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Fashion: CLO renders */
+.fash-group { margin-top: 64px; }
+.fash-group > h2 { margin: 0 0 20px; font: inherit; color: var(--t3); }
+.fash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; }
+.fash-card { margin: 0; }
+.fash-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; background: #000; transition: transform 300ms ease; }
+.fash-card:hover img { transform: scale(1.02); }
+.fash-card figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+.fash-n { color: var(--t1); }
+.fash-l { color: var(--t2); }
+@media (max-width: 860px) { .fash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.soul-certs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.soul-cert { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+.soul-cert img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 10px; transition: transform 300ms ease; }
+.soul-cert:hover img { transform: translateY(-2px); }
+.soul-cert .hp-n { color: var(--t1); }
+.soul-cert .hp-l { color: var(--t3); }
+@media (max-width: 860px) { .soul-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -6,9 +6,9 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 69, 22, 49, 69
+V_CSS, V_TALKCSS, V_JS, V_TALK = 74, 22, 49, 73
 V_TRACK = 2
-V_PIECE = 53  # bump when anything in /play/ or /3d/ changes
+V_PIECE = 67  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
 
 ICONS = {
@@ -169,7 +169,7 @@ def link(href, text):
 
 # ---- Home -------------------------------------------------------------------
 
-home = '      <section class="hp-hero" data-t="now" aria-labelledby="hp-h">\n        <h1 id="hp-h" class="hp-say">Software engineer at Western. Sixteen months at J.D.&nbsp;Power, founder of Tethos, first place at Hack the North.</h1>\n        <div class="hp-sub">\n          <p>I\'m looking for a <em>software engineering internship for Summer 2027</em>. I\'m a serial builder, so most of my weird ideas end up shipped. The head in the corner is an AI version of me; ask it anything.</p>\n          <p class="hp-acts"><a class="ln" href="/resume-swe.pdf">Resume (PDF)</a><a class="ln" href="mailto:davidliu8473@gmail.com">Email</a><a class="ln out" href="https://github.com/dahan8473">GitHub</a><a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves">LinkedIn</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec" id="work" data-t="work" aria-labelledby="work-h">\n        <h2 id="work-h">Work</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><a class="hp-row" href="/projects/#hackthenorth"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Among Us IRL</span><span class="hp-l">Real-life Among Us on Hack the North badges</span></span><span class="hp-r"><span class="hp-t tag-won">1st, Hack the North</span></span></a></li>\n          <li><a class="hp-row" href="/projects/#biopilot"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">biopilot</span><span class="hp-l">Drone footage in, crop-health maps out</span></span><span class="hp-r"><span class="hp-t tag-placed">2nd, TELUS AI</span></span></a></li>\n          <li><a class="hp-row" href="/projects/#tethos-platform"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Tethos Island</span><span class="hp-l">A multiplayer browser game for Tethos members, built solo</span></span><span class="hp-r">Game, server, art</span></a></li>\n          <li><a class="hp-row" href="/projects/#wren"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Wren</span><span class="hp-l">My startup: a small nonprofit, run from one place</span></span><span class="hp-r">Opens January</span></a></li>\n          <li><a class="hp-row" href="/projects/#this-site"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">davidliu.work</span><span class="hp-l">This site, and the AI head that talks like me</span></span><span class="hp-r">Live</span></a></li>\n          <li><a class="hp-row" href="/projects/#wec"><span class="hp-y">2024</span><span class="hp-w"><span class="hp-n">WEC 2024</span><span class="hp-l">Our Western Engineering Competition entry, in Unity</span></span><span class="hp-r"><span class="hp-t tag-placed">Finalist</span></span></a></li>\n        </ol>\n        <p class="hp-more"><a class="ln" href="/projects/">All 21 projects &#8594;</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec" id="experience" data-t="experience" aria-labelledby="experience-h">\n        <h2 id="experience-h">Experience</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><a class="hp-row" href="/resume/"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">J.D. Power</span><span class="hp-l">Software Engineering Intern. Java, Spring Boot and Kubernetes across five Stellantis brands</span></span><span class="hp-r">16 months</span></a></li>\n          <li><a class="hp-row" href="/tethos/"><span class="hp-y">2024</span><span class="hp-w"><span class="hp-n">Tethos</span><span class="hp-l">Founder and President. 100+ student developers building free software for nonprofits</span></span><span class="hp-r">$500k+ saved</span></a></li>\n        </ol>\n        <p class="hp-more">Also top 5 at UofTHacks. <a class="ln" href="/resume/">Full resume &#8594;</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec hp-else" data-t="contact" aria-labelledby="else-h">\n        <h2 id="else-h">Elsewhere</h2>\n        <div class="hp-body">\n          <p class="hp-links"><a class="ln" href="/hobbies/">Hobbies</a><a class="ln" href="/brain/">Second brain</a><a class="ln" href="/notes/">Notes wall</a><a class="ln" href="/messages/">Message me</a><a class="ln out" href="https://x.com/davidliu8473">X</a></p>\n        </div>\n      </section>\n'
+home = '      <section class="hp-hero" data-t="now" aria-labelledby="hp-h">\n        <h1 id="hp-h" class="hp-say">Software engineer at Western. Sixteen months at J.D.&nbsp;Power, founder of Tethos, first place at Hack the North.</h1>\n        <div class="hp-sub">\n          <p>I\'m looking for a <em>software engineering internship for Summer 2027</em>. I\'m a serial builder, so most of my weird ideas end up shipped. The head in the corner is an AI version of me; ask it anything.</p>\n          <p class="hp-acts"><a class="ln" href="/resume-swe.pdf">Resume (PDF)</a><a class="ln" href="mailto:davidliu8473@gmail.com">Email</a><a class="ln out" href="https://github.com/dahan8473">GitHub</a><a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves">LinkedIn</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec" id="work" data-t="work" aria-labelledby="work-h">\n        <h2 id="work-h">Work</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><a class="hp-row" href="/projects/#hackthenorth"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Among Us IRL</span><span class="hp-l">Real-life Among Us on Hack the North badges</span></span><span class="hp-r"><span class="hp-t tag-won">1st, Hack the North</span></span></a></li>\n          <li><a class="hp-row" href="/projects/#biopilot"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">biopilot</span><span class="hp-l">Drone footage in, crop-health maps out</span></span><span class="hp-r"><span class="hp-t tag-placed">2nd, TELUS AI</span></span></a></li>\n          <li><a class="hp-row" href="/projects/#tethos-platform"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Tethos Island</span><span class="hp-l">A multiplayer browser game for Tethos members, built solo</span></span><span class="hp-r">Game, server, art</span></a></li>\n          <li><a class="hp-row" href="/projects/#wren"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Wren</span><span class="hp-l">My startup: a small nonprofit, run from one place</span></span><span class="hp-r">Opens January</span></a></li>\n          <li><a class="hp-row" href="/projects/#this-site"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">davidliu.work</span><span class="hp-l">This site, and the AI head that talks like me</span></span><span class="hp-r">Live</span></a></li>\n          <li><a class="hp-row" href="/projects/#wec"><span class="hp-y">2024</span><span class="hp-w"><span class="hp-n">WEC 2024</span><span class="hp-l">Our Western Engineering Competition entry, in Unity</span></span><span class="hp-r"><span class="hp-t tag-placed">Finalist</span></span></a></li>\n        </ol>\n        <p class="hp-more"><a class="ln" href="/projects/">All 21 projects &#8594;</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec" id="experience" data-t="experience" aria-labelledby="experience-h">\n        <h2 id="experience-h">Experience</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><a class="hp-row" href="/resume/"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">J.D. Power</span><span class="hp-l">Software Engineering Intern. Java, Spring Boot and Kubernetes across five Stellantis brands</span></span><span class="hp-r">16 months</span></a></li>\n          <li><a class="hp-row" href="/tethos/"><span class="hp-y">2024</span><span class="hp-w"><span class="hp-n">Tethos</span><span class="hp-l">Founder and President. 100+ student developers building free software for nonprofits</span></span><span class="hp-r">$500k+ saved</span></a></li>\n        </ol>\n        <p class="hp-more">Also top 5 at UofTHacks. <a class="ln" href="/resume/">Full resume &#8594;</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec" id="soul" data-t="soul" aria-labelledby="soul-h">\n        <h2 id="soul-h">Soul</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><div class="hp-row"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Hack Western</span><span class="hp-l">Mentor</span></span><span class="hp-r">Nov 2026</span></div></li>\n          <li><a class="hp-row" href="/soul/#commonground"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Common Ground</span><span class="hp-l">Made sandwiches for people experiencing homelessness, with Tethos</span></span><span class="hp-r">Nov 2026</span></a></li>\n          <li><a class="hp-row" href="/soul/#certificates"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Web Summit</span><span class="hp-l">Volunteer, two years running</span></span><span class="hp-r">2025, 2026</span></a></li>\n          <li><div class="hp-row"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Ignition Hacks</span><span class="hp-l">Judge</span></span><span class="hp-r">Aug 2025</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2023</span><span class="hp-w"><span class="hp-n">Western Founders Network</span><span class="hp-l">Vice President of Education, before that Director of Education</span></span><span class="hp-r">9 months</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2022</span><span class="hp-w"><span class="hp-n">Western Engineering Satellite Team</span><span class="hp-l">Command and Data Handling Developer, cFS and C</span></span><span class="hp-r">1 year</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2020</span><span class="hp-w"><span class="hp-n">Sunshine Band Club</span><span class="hp-l">Founder</span></span><span class="hp-r">3 years</span></div></li>\n        </ol>\n        <p class="hp-more"><a class="ln" href="/soul/">Photos from Common Ground &#8594;</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec hp-else" data-t="contact" aria-labelledby="else-h">\n        <h2 id="else-h">Elsewhere</h2>\n        <div class="hp-body">\n          <p class="hp-links"><a class="ln" href="/hobbies/">Hobbies</a><a class="ln" href="/brain/">Second brain</a><a class="ln" href="/notes/">Notes wall</a><a class="ln" href="/messages/">Message me</a><a class="ln out" href="https://x.com/davidliu8473">X</a></p>\n        </div>\n      </section>\n'
 write('index.html', page('/', 'David Liu', 'Software engineering at Western. Founder of Tethos, a nonprofit where 100+ student developers have built free software for nonprofits. 16 months as a software engineering intern at J.D. Power.', home, 'home', cls='home', ld=True))
 
 
@@ -366,40 +366,12 @@ def contrib_graph():
         with open(cache) as f: cc = json.load(f)
         if 'contributionCalendar' not in cc: return ''
     cal = cc['contributionCalendar']
-    busy = sorted(d['contributionCount'] for w in cal['weeks'] for d in w['contributionDays'] if d['contributionCount'])
-    top = busy[int(len(busy) * 0.97)] if busy else 1
-    greens = ['#0e4429', '#006d32', '#26a641', '#39d353']
-    def shade(hexc, k):
-        r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
-        return '#%02x%02x%02x' % tuple(max(0, min(255, round(v * k))) for v in (r, g, b))
-    step, bw, dv, rowk, maxh = 16, 13, 5, 6, 72
-    nweeks = len(cal['weeks'])
-    base = 6 * rowk + dv + maxh + 4
-    boxes = []
-    for d in range(7):
-        for x, w in enumerate(cal['weeks']):
-            day = next((z for z in w['contributionDays'] if z['weekday'] == d), None)
-            if not day: continue
-            c = day['contributionCount']
-            r = 6 - d
-            px, py = 2 + x * step + r * rowk, base - r * rowk
-            if c:
-                t = min(1, c / top)
-                h = 3 + maxh * math.sqrt(t)
-                col = greens[min(3, int(t * 4))]
-            else:
-                h, col = 1.5, '#1d2a22'
-            boxes.append(
-                f'<g><path fill="{col}" d="M{px:.1f} {py - h:.1f}h{bw}v{h:.1f}h-{bw}z"/>'
-                f'<path fill="{shade(col, 1.35)}" d="M{px:.1f} {py - h:.1f}h{bw}l{dv} -{dv}h-{bw}z"/>'
-                f'<path fill="{shade(col, 0.7)}" d="M{px + bw:.1f} {py:.1f}l{dv} -{dv}v-{h:.1f}l-{dv} {dv}z"/>'
-                f'<title>{c} on {day["date"]}</title></g>')
-    W = 2 + (nweeks - 1) * step + 6 * rowk + bw + dv + 2
-    H = base + 2
+    days = [d for w in cal['weeks'] for d in w['contributionDays']]
+    data = json.dumps({'start': days[0]['date'], 'c': [d['contributionCount'] for d in days]}, separators=(',', ':'))
     total = cal['totalContributions']
     return ('      <figure class="contrib">\n'
-            f'        <svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="{total:,} GitHub contributions in the last year">{"".join(boxes)}</svg>\n'
-            f'        <figcaption><span class="n">{total:,}</span> contributions on GitHub in the last year</figcaption>\n'
+            f'        <div class="play" data-play="city" data-v="{V_PIECE}" role="img" aria-label="{total:,} GitHub contributions in the last year, one tower per day"><p class="piece-note">Building the city...</p><script type="application/json">{data}</script></div>\n'
+            f'        <figcaption><span class="n">{total:,}</span> contributions on GitHub in the last year. <span class="city-hint">Click it to see the city.</span></figcaption>\n'
             '      </figure>\n\n')
 
 projects = '''      <header class="doc-head">
@@ -679,6 +651,33 @@ quick += f'''      <footer class="q-foot">
         {tier_key()}
       </footer>
 '''
+SOUL_SEC = '      <section class="hp-sec" id="soul" data-t="soul" aria-labelledby="soul-h">\n        <h2 id="soul-h">Soul</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><div class="hp-row"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Hack Western</span><span class="hp-l">Mentor</span></span><span class="hp-r">Nov 2026</span></div></li>\n          <li><a class="hp-row" href="/soul/#commonground"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Common Ground</span><span class="hp-l">Made sandwiches for people experiencing homelessness, with Tethos</span></span><span class="hp-r">Nov 2026</span></a></li>\n          <li><a class="hp-row" href="/soul/#certificates"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Web Summit</span><span class="hp-l">Volunteer, two years running</span></span><span class="hp-r">2025, 2026</span></a></li>\n          <li><div class="hp-row"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Ignition Hacks</span><span class="hp-l">Judge</span></span><span class="hp-r">Aug 2025</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2023</span><span class="hp-w"><span class="hp-n">Western Founders Network</span><span class="hp-l">Vice President of Education, before that Director of Education</span></span><span class="hp-r">9 months</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2022</span><span class="hp-w"><span class="hp-n">Western Engineering Satellite Team</span><span class="hp-l">Command and Data Handling Developer, cFS and C</span></span><span class="hp-r">1 year</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2020</span><span class="hp-w"><span class="hp-n">Sunshine Band Club</span><span class="hp-l">Founder</span></span><span class="hp-r">3 years</span></div></li>\n        </ol>\n        <p class="hp-more"><a class="ln" href="/soul/">Photos from Common Ground &#8594;</a></p>\n        </div>\n      </section>\n\n'
+# ---- Soul: volunteering ------------------------------------------------------
+soul = ('      <h1 class="sr-only">Soul</h1>\n'
+        '      <section class="hp-sec" id="commonground" data-t="soul" aria-labelledby="cg-h">\n'
+        '        <h2 id="cg-h">Common Ground</h2>\n'
+        '        <div class="hp-body soul-body">\n'
+        '          <p class="soul-say">In November 2026 a group of us from Tethos spent a Sunday morning making sandwiches in a kitchen, packing them into bins, and handing them out with Common Ground to people experiencing homelessness in London.</p>\n'
+        '          <div class="soul-shots">\n'
+        '            <img src="/media/soul/commonground-sandwiches.webp" alt="Bins full of wrapped sandwiches on a kitchen floor" width="1600" height="1067" loading="lazy">\n'
+        '            <img src="/media/soul/commonground-team.webp" alt="About twenty Tethos members in navy hoodies in a kitchen behind bins of sandwiches" width="1600" height="1067" loading="lazy">\n'
+        '            <img src="/media/soul/commonground-handing-out.webp" alt="Tethos members beside a Common Ground volunteer handing sandwiches out of a bin in a parking lot" width="1600" height="1067" loading="lazy">\n'
+        '          </div>\n'
+        '          <p class="hp-more"><a class="ln out" href="https://www.instagram.com/p/DgBILT1yeDi/">Watch the reel</a></p>\n'
+        '        </div>\n'
+        '      </section>\n\n'
+        + SOUL_SEC.replace('id="soul"', 'id="volunteering"').replace('>Soul</h2>', '>Volunteering</h2>').replace('soul-h', 'vol-h').split('        <p class="hp-more">')[0] + '        </div>\n      </section>\n'
+        + '\n      <section class="hp-sec" id="certificates" data-t="soul" aria-labelledby="cert-h">\n'
+        '        <h2 id="cert-h">Certificates</h2>\n'
+        '        <div class="hp-body soul-body">\n'
+        '          <div class="soul-certs">\n'
+        '            <a class="soul-cert" href="/media/soul/websummit-2025-certificate.webp"><img src="/media/soul/websummit-2025-certificate.webp" alt="Web Summit Vancouver 2025 certificate of appreciation for volunteering, presented to David Liu" width="849" height="1200" loading="lazy"><span class="hp-n">Web Summit Vancouver 2025</span><span class="hp-l">May 27 to 30</span></a>\n'
+        '            <a class="soul-cert" href="/media/soul/websummit-2026-certificate.webp"><img src="/media/soul/websummit-2026-certificate.webp" alt="Web Summit Vancouver 2026 certificate of appreciation for volunteering, presented to David Liu" width="849" height="1200" loading="lazy"><span class="hp-n">Web Summit Vancouver 2026</span><span class="hp-l">May 11 to 14</span></a>\n'
+        '          </div>\n'
+        '        </div>\n'
+        '      </section>\n')
+write('soul/index.html', page('/soul/', 'Soul', 'Where David Liu volunteers: Common Ground sandwiches with Tethos, mentoring at Hack Western, Web Summit, judging Ignition Hacks, Western Founders Network and more.', soul, 'home', cls='home soul'))
+
 write('quick/index.html', page('/quick/', 'The 30-second version', 'David Liu in thirty seconds: fourth-year Software Engineering at Western, 16 months at J.D. Power, founder of Tethos, looking for a Summer 2027 SWE internship.', quick, 'home', cls='quick'))
 
 
@@ -862,11 +861,35 @@ hobby('photography', 'Photography', 'My kit: two cameras, a lens, a drone and a 
 hobby('travel', 'Travel', "Eight countries so far, and a list I'm behind on. Spin the globe, hover a place. More places on the way.", [
 ], shot=piece('3d', 'globe', 'Loading the globe...', 'globe-full'))
 hobby('fashion', 'Fashion', "It started when I made my own merch for my club. Now I'm starting my own clothing brand, Kunlun, built on Chinese mythology. Dropping soon."
-      '</p>\n        <p class="tagline">Traditional Chinese and English run side by side as two voices.', [
+      '</p>\n        <p class="tagline">I pattern everything myself and fit it in CLO 3D before anything gets sewn.', [
 ], shot='''      <figure class="case-shot ink">
         <img src="/media/work/kunlun-liangfeng.webp" alt="Kunlun storefront: 涼風, Liangfeng, Cool Wind" width="1400" height="876">
         <figcaption>Drop I, Liangfeng</figcaption>
       </figure>
+      <section class="fash-group">
+        <h2>Kunlun</h2>
+        <div class="fash-grid">
+          <figure class="fash-card"><img src="/media/fashion/kaiming.webp" alt="Kaiming 開明 jacket, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Kaiming 開明 jacket</span><span class="fash-l">Nine knotted closures for the nine-headed guardian of Kunlun&#39;s gates. Drop I.</span></figcaption></figure>
+          <figure class="fash-card"><img src="/media/fashion/zhulong.webp" alt="Zhulong 燭龍 zip, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Zhulong 燭龍 zip</span><span class="fash-l">Black rib knit with a red lining behind the zip: open it and the Torch Dragon opens its eyes.</span></figcaption></figure>
+          <figure class="fash-card"><img src="/media/fashion/kunlun-shirt.webp" alt="Knit shirt, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Knit shirt</span><span class="fash-l">A button-front knit shirt, fitted over five rounds of notes.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="fash-group">
+        <h2>Tethos merch</h2>
+        <div class="fash-grid">
+          <figure class="fash-card"><img src="/media/fashion/tsi-henley.webp" alt="TSI henley, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">TSI henley</span><span class="fash-l">A vintage buttoned baby tee. Fitted, cropped, unisex, eleven versions.</span></figcaption></figure>
+          <figure class="fash-card"><img src="/media/fashion/tsi-hoodie.webp" alt="TSI hoodie, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">TSI hoodie</span><span class="fash-l">A heavy double-layer pullover with a buttoned placket.</span></figcaption></figure>
+          <figure class="fash-card"><img src="/media/fashion/tsi-zip-jacket.webp" alt="TSI zip jacket, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">TSI zip jacket</span><span class="fash-l">A fitted track jacket with two-stripe tape down the sleeves.</span></figcaption></figure>
+          <figure class="fash-card"><img src="/media/fashion/tethos-ring.webp" alt="Tethos ring, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Tethos ring</span><span class="fash-l">People holding hands all the way around. Modelled in Blender.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="fash-group">
+        <h2>Patterns</h2>
+        <div class="fash-grid">
+          <figure class="fash-card"><img src="/media/fashion/zip-top.webp" alt="Wetsuit zip top, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Wetsuit zip top</span><span class="fash-l">A fitted short-sleeve top with a centre-front zip and black binding.</span></figcaption></figure>
+          <figure class="fash-card"><img src="/media/fashion/zip-top-asym.webp" alt="Asymmetric zip top, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Asymmetric zip top</span><span class="fash-l">The same top with the zip curving off-centre, after a qipao blouse.</span></figcaption></figure>
+        </div>
+      </section>
 ''')
 
 

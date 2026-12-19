@@ -60,6 +60,14 @@
       "oh! a visitor. hi, i'm david. mostly. what's your name?"
     ],
     introBack: (name) => `${name.toUpperCase()} YOU CAME BACK! it's been so boring. david didn't code anything for me to do while you were gone`,
+    hello: [
+      "hi! i'm david's head. click me if you want to talk",
+      "oh hey. i'm a floating david. click me anytime",
+      "hello! i'll be down here. click me if you want to chat"
+    ],
+    helloBack: (name) => `oh hey ${name}, welcome back`,
+    playHint: "there's a game on this page. click me when you want to play",
+    guitarHint: "i brought my guitar. click me and i'll get it out",
     introIgnored: "okay, i'll let you look around. just lmk if you have any questions!",
     again: 'welcome back!',
     // Quick replies under the intro: [label, what it does]
@@ -71,8 +79,6 @@
     close: "okay. i'll be right here",
     shoo: "fine. i'll be quiet. i'll just be here 😭",
     poke: ['ow', 'hey', "that's my face", 'okay you can stop now', "i'm telling david"],
-    knock: ['hellloooo?', 'am i muted 😭', 'i can see u scrolling..', 'yea ok just ignore me'],
-    bonk: ['oops', 'ow. who put that there', 'my bad'],
     letgo: ['fine', "okay i'll put it back", 'no? cool. cool cool'],
     landed: ['again! no wait'],
     dizzy: ["ok i'm gonna be sick", 'hold on i might throw up'],
@@ -81,7 +87,6 @@
     fedPlain: ['tastes like html. 7/10', 'crunchy. no notes', 'hm. needed more css'],
     carry: ['look what i found'],
     putBack: 'okay okay, putting it back',
-    mischief: { take: 'you can have this back when you talk to me', give: 'fine. i was bored' },
     // After the chat bar is ripped off (a second slur).
     yoink: ['what are you gonna say now with that big mouth of yours', 'stinky ahh breath finally im getting some fresh air'],
     // The way out (private/escape/PLAN.md). odd: now and then, unprompted, until they've got it out.
@@ -1442,53 +1447,6 @@
     await quip(LINES.yoink[1], 2800, 'happy', { id: 'bit:yoink2', pri: PRI.reply });
   }
 
-  // Ignored for a long time: the hand walks off with the page bar, and gives
-  // it back when they talk to the head, change pages, or after a while.
-  let giveBack = null;
-  async function mischief() {
-    const bar = document.querySelector('.rail');
-    if (!bar || S.once.includes('mischief')) return;
-    S.once.push('mischief');
-    save();
-    await useHand(async () => {
-      const r = bar.getBoundingClientRect();
-      pose('pinch');
-      await handNearHead();
-      await handTo(r.left + r.width / 2, r.top + 14, 90, { duration: 620 });
-      sound.tick();
-      const narrow = innerWidth < 721;
-      bar.style.translate = narrow ? '0 -130%' : '-150% 0';
-      await handTo(narrow ? r.left + r.width / 2 : -60, narrow ? -60 : r.top + 14, 90, { duration: 600 });
-    });
-    quip(LINES.mischief.take, 2600, 'happy', { id: 'bit:mess' });
-    let back = false;
-    giveBack = () => {
-      if (back) return;
-      back = true;
-      giveBack = null;
-      bar.style.translate = '';
-      quip(LINES.mischief.give, 1400, null, { id: 'bit:mess-give', ctx: null });
-    };
-    setTimeout(() => giveBack && giveBack(), 25000);
-  }
-
-  function knock() {
-    return useHand(async () => {
-      const x = innerWidth * rand(0.4, 0.6);
-      const y = innerHeight * rand(0.38, 0.5);
-      pose('fist');
-      await handShow(x, y, -90, HANDS ? 2.2 : 2.6);
-      for (let i = 0; i < 3; i++) {
-        await play(handIn, [{ transform: 'none' }, { transform: 'scale(.9) translateY(3px)' }], { duration: 110, easing: 'ease-in' });
-        sound.thud();
-        shake();
-        ripple(x, y);
-        await play(handIn, [{ transform: 'scale(.9) translateY(3px)' }, { transform: 'none' }], { duration: 140, easing: 'ease-out' });
-        await wait(90);
-      }
-      await wait(900);
-    });
-  }
   function shake() {
     const m = document.querySelector('main');
     if (m) play(m, [{ transform: 'none' }, { transform: 'translate(3px,1px)' }, { transform: 'translate(-3px,-1px)' }, { transform: 'translate(2px,0)' }, { transform: 'none' }], { duration: 180 });
@@ -1521,25 +1479,6 @@
     });
   }
 
-  async function bonk(el) {
-    const ep = epoch;
-    const c = contentRect(el);
-    const tx = clamp(c.right + 6, 12, innerWidth - HW - 12);
-    const ty = clamp(c.top + Math.min(c.height, 160) / 2 - HH / 2, 12, innerHeight - HH - 12);
-    await moveHead(tx + 70, ty - 30, 800);
-    if (ep !== epoch) return;
-    await moveHead(tx, ty, 240, 'cubic-bezier(.6,0,1,1)');
-    if (ep !== epoch) return;
-    sound.thud();
-    emote('!');
-    squish();
-    setFace('angry', 1500);
-    el.style.transformOrigin = '0 100%';
-    play(el, [
-      { transform: 'none' }, { transform: 'rotate(-1.4deg) translateX(-6px)' }, { transform: 'rotate(.9deg)' }, { transform: 'rotate(-.4deg)' }, { transform: 'none' }
-    ], { duration: 700, easing: 'ease-out' }).then(() => { el.style.transformOrigin = ''; });
-    await moveHead(Math.min(tx + 34, innerWidth - HW - 8), Math.max(8, ty - 14), 320, SPRING);
-  }
   async function roam(el) {
     const c = contentRect(el);
     const right = c.right + 40;
@@ -1960,7 +1899,6 @@
   async function openChat() {
     compactOff();
     interrupt();
-    if (giveBack) giveBack();
     wake();
     emote('!');
     life.surprise = now() + 450;
@@ -2044,10 +1982,6 @@
     // The hello (or the question) still waiting to be said goes too, so it can't come back as a loose bubble.
     hear.q = hear.q.filter((u) => { if (u.pri <= PRI.page) { discard(u, 'fold'); return false; } return true; });
     if (chatOn) closeChat(null, 'fold');
-  }
-  async function intro() {
-    openFor();
-    await greet();
   }
   // Phones: typing into the page (Messages, the note pad) tucks the chat away
   // so it isn't sitting on top of the box they're typing in.
@@ -2241,7 +2175,6 @@
       touring = false;
       life.read = false;
       perked.clear();
-      if (giveBack) giveBack();
       choicesEl.hidden = true;
       input.value = '';
       pres.streak = 0;
@@ -2453,11 +2386,6 @@
     if (move === 'comment' && el && LINES.notice[id] && !S.noticed.includes(id) && here !== '/hobbies/') return { kind: 'comment', run: () => chime(LINES.notice[id], { id: 'notice:' + id, pri: PRI.page, budget: false, onStart: () => noticed(id) }) };
     if (move === 'comment' && el && LINES.roam[id] && inView(el)) return roamBit(el, LINES.roam[id]);
     if (move === 'point' && el && LINES.point[id]) return pointBit(el, LINES.point[id]);
-    if (move === 'fetch' && el && S.who === 'recruiter' && fine && cursor.seen && LINES.yank[id]) {
-      return { kind: 'fetch', run: async () => { await Promise.all([quip(LINES.yank[id], 1500, null, { id: 'bit:fetch' }), yank(el, { hold: 5200 })]); await quip(pick(LINES.letgo), 600, 'sad', { id: 'bit:letgo' }); } };
-    }
-    if (move === 'carry' && el && carryable(el)) return { kind: 'carry', run: () => carry(el) };
-    if (move === 'mess' && !talked() && !S.once.includes('mischief')) return { kind: 'mess', run: mischief };
     if (move === 'nap' && now() - lastInput > 30000) return { kind: 'nap', run: async () => { life.sleep = true; setFace('blink'); emote('z', { sticky: true }); } };
     return null;
   }
@@ -2467,21 +2395,18 @@
     const each = (map, fn) => Object.keys(map).forEach((id) => { const el = find(id); if (el && inView(el)) fn(el, map[id]); });
     each(LINES.roam, (el, line) => out.push(roamBit(el, line)));
     each(LINES.point, (el, line) => out.push(pointBit(el, line)));
-    const pic = [...document.querySelectorAll('main .shot img, main .cats img')].find(inView);
-    if (pic && !S.once.includes('carried')) out.push({ kind: 'carry', run: () => { S.once.push('carried'); save(); return carry(pic.closest('.proj') || pic); } });
-    const bonkable = ['build', 'lead', 'play'].map(find).find((el) => el && inView(el));
-    if (bonkable) out.push({ kind: 'bonk', run: async () => { const ep = epoch; await bonk(bonkable); if (ep === epoch) await quip(pick(LINES.bonk), 1200, null, { id: 'bit:bonk' }); } });
-    if (!talked() && dir.count > 0 && !S.once.includes('knock')) {
-      out.push({ kind: 'knock', run: () => { S.once.push('knock'); save(); return Promise.all([knock(), wait(400).then(() => quip(pick(LINES.knock), 1800, null, { id: 'bit:knock' }))]); } });
-    }
+    const own = (kind, run) => out.push({ kind, run: () => { setFace('happy', 1600); return run(); } });
+    own('wave', wave);
+    own('peace', peace);
     return out;
   }
   // Bits are unprompted too: they wait for the same gap lines do, and nothing goes on over an overlay or a game.
-  const idleNow = () => chatOn || held || carried || touring || dir.busy || document.hidden || life.sleep || life.shy || over || speaking() || !budgetOk();
+  const still = () => now() - lastScroll > 4000 && now() - lastMove > 1500;
+  const idleNow = () => !still() || chatOn || held || carried || touring || dir.busy || document.hidden || life.sleep || life.shy || over || speaking() || !budgetOk();
   async function nextBit() {
     if (S.quiet || reduce) return;
     if (idleNow()) return schedule(9000);
-    if (dir.count >= 4 || S.antics >= 12) return;
+    if (dir.count >= 2 || S.antics >= 6) return;
     const odd = oddBit();
     dir.busy = true;
     const d = odd ? null : await decideMove();
@@ -2492,7 +2417,7 @@
       const all = localBits().filter((b) => b.kind !== S.lastKind);
       bit = all.length ? pick(all) : null;
     }
-    if (!bit) return schedule(rand(15000, 25000));
+    if (!bit) return schedule(rand(30000, 45000));
     dir.busy = true;
     dir.count++;
     dir.moves.push(bit.kind);
@@ -2504,7 +2429,7 @@
     try { await bit.run(); } catch (e) {}
     dir.busy = false;
     if (ep === epoch && !chatOn && !life.sleep) await goHome(900);
-    schedule(rand(20000, 32000));
+    schedule(rand(50000, 80000));
   }
 
   // ---- Tour -------------------------------------------------------------------
@@ -2672,10 +2597,8 @@
   }
   function smallDue(t, quiet) {
     if (S.quiet || (S.small || []).length >= SMALL_MAX || speaking() || !budgetOk()) return false;
-    if (chatOn) return !pres.waiting && quiet > 40000 && t - pres.smallAt > 60000;
-    // Browsing with the chat tucked away: only while they're actually around,
-    // and once at most for someone who never answered the hello.
-    return quiet > 60000 && t - pres.smallAt > 100000 && t - lastInput < 20000 && (talked() || !(S.small || []).length);
+    // Only in an open chat: someone just browsing is left alone.
+    return chatOn && !pres.waiting && quiet > 40000 && t - pres.smallAt > 60000;
   }
   // The deep one: asked word for word, since David wrote them. The scale one
   // gets 1 to 10 buttons under the bubble.
@@ -2727,7 +2650,7 @@
     const quiet = t - pres.said;
     // Stopped to read something it hasn't said anything about: a few seconds
     // on it, then one line. Not on top of a question it's waiting on.
-    if (at && t - pres.atSince > 5000 && t - lastScroll > 1200 && !S.noticed.includes(at) && !(pres.waiting && quiet < 14000) && budgetOk()) {
+    if (at && t - pres.atSince > 8000 && t - lastScroll > 3000 && !S.noticed.includes(at) && !(pres.waiting && quiet < 14000) && budgetOk()) {
       chime(LINES.notice[at], { id: 'notice:' + at, pri: PRI.page, ttl: 2000, onStart: () => noticed(at) });
       return;
     }
@@ -2838,6 +2761,7 @@
     if (here !== '/hobbies/guitar/' || S.quiet || tok !== pageTok || folded === tok || pageDone.guitar === tok || seenPage('guitar')) return;
     if (!document.querySelector('main [data-later="guitar"]:not([data-out])')) return;
     if (busyForPage()) { setTimeout(() => askGuitar(tok, tries), 250); return; }
+    if (!chatOn) { setTimeout(() => hint(LINES.guitarHint, tok), 2500); return; }
     interrupt(true);
     wake();
     openFor();
@@ -2876,10 +2800,25 @@
   const showOn = (sel) => { const el = pageEl(sel); if (el) setTimeout(() => point(el, { hold: 2600 }), 400); };
   let travelPick = false;
   let places = null;
+  // A one-line hint by the head, once per landing. It waits for the hello to
+  // finish, and clicking the head only does what the hint says once it's shown.
+  let hinted = -1;
+  function hint(text, tok, arm) {
+    if (hinted === tok) return;
+    if (tok !== pageTok || chatOn || S.quiet) return;
+    if (speaking() || busyForPage()) { setTimeout(() => hint(text, tok, arm), 500); return; }
+    quip(text, 3200, 'happy', { id: 'hint', pri: PRI.page, onStart: () => { hinted = tok; if (arm) arm(); } });
+  }
+  const playHint = (g, tok = pageTok) => hint(LINES.playHint, tok, () => { S.pitchLater = g; S.pitchSoft = true; save(); });
   async function askPage(tok = pageTok, tries = 0) {
     const id = ASK_PAGES[here];
     if (!id || S.quiet || tok !== pageTok || folded === tok || pageDone[id] === tok || seenPage(id)) return;
     if (busyForPage()) { setTimeout(() => askPage(tok, tries), 250); return; }
+    if (!chatOn) {
+      const g = PITCH_OF[id];
+      if (g && !seenPage('pitch:' + g)) setTimeout(() => playHint(g, tok), 2500);
+      return;
+    }
     const L = LINES.ask[id];
     const mark = () => { noticed(id); markSeen(id); };
     // Cut off before the question was out: go again once they're free.
@@ -2988,13 +2927,11 @@
     else quip(L.lose, 3000, 'happy', Object.assign({ id: 'lumo:lose' }, o));
   }
 
-  // On /hobbies/ the head won't let them just browse the list: a nudge at a
-  // hobby they haven't opened, then two more, a few seconds apart, then it
-  // lets it go. Stops as soon as they open one or start talking.
+  // On /hobbies/ the head points out one hobby they haven't opened, once.
   let pickTimer = 0;
   async function nudgeHobbies(step = 0, tok = pageTok) {
     clearTimeout(pickTimer);
-    if (here !== '/hobbies/' || S.quiet || step >= LINES.pick.open.length || tok !== pageTok || (step === 0 && seenPage('hobbies'))) return;
+    if (here !== '/hobbies/' || S.quiet || step >= 1 || tok !== pageTok || (step === 0 && seenPage('hobbies'))) return;
     // Not over the top of a question it just asked.
     if (busyForPage() || speaking() || (chatOn && pres.waiting && now() - pres.said < 8000)) {
       pickTimer = setTimeout(() => nudgeHobbies(step, tok), 500);
@@ -3037,6 +2974,7 @@
   async function pitch(id, { force = false, again = false, line = '', tries = 0 } = {}) {
     const P = PITCHES[id];
     if (!P || here !== P.page || pitching || lent || S.quiet) return;
+    if (!force && !chatOn) { playHint(id); return; }
     if (!force && (pitched[id] === pageTok || seenPage('pitch:' + id))) return;
     const piece = document.querySelector('main ' + P.el);
     if (!piece) return;
@@ -3080,6 +3018,7 @@
       await hideTalk();
       if (!yes) {
         S.pitchLater = id;
+        S.pitchSoft = false;
         save();
         await window.dlHead.home(reduce ? 0 : 650);
         return;
@@ -3268,6 +3207,7 @@
   async function petsAsk(tok, tries = 0) {
     if (tok !== pageTok || S.quiet || S.pets || folded === tok) return;
     if (busyForPage()) { setTimeout(() => petsAsk(tok, tries), 250); return; }
+    if (!chatOn) return;
     openFor();
     const ok = await say(LINES.catPage.ask, { id: 'ask:pets', onStart: () => { S.small = [...new Set([...(S.small || []), 'pets'])]; save(); } });
     if (tok !== pageTok) return;
@@ -3722,7 +3662,8 @@
     headBtn.addEventListener('click', () => {
       if (drag.moved) { drag.moved = false; return; }
       const later = S.pitchLater && PITCHES[S.pitchLater] && PITCHES[S.pitchLater].page === here;
-      if (!chatOn && later && !pitching) { pitch(S.pitchLater, { force: true, again: true }); return; }
+      if (!chatOn && later && !pitching) { pitch(S.pitchLater, { force: true, again: !S.pitchSoft }); return; }
+      if (!chatOn && hinted === pageTok && here === '/hobbies/guitar/' && document.querySelector('main [data-later="guitar"]:not([data-out])')) { bring('guitar'); return; }
       if (chatOn && compact()) { compactOff(); if (fine) input.focus({ preventScroll: true }); }
       else if (chatOn) poke();
       else openChat();
@@ -3861,7 +3802,6 @@
     pres.waiting = false;
     hear.leaving = 0;
     setContext('', 'page');
-    if (giveBack) giveBack();
     if (visitor && navigator.sendBeacon && !NO_TRACK) navigator.sendBeacon(API + '/visit', JSON.stringify({ visitor, path: here, referrer: '', tz: TZ }));
     setTimeout(watchRackets);
     pageLines(here === '/hobbies/' ? 1200 : /^\/hobbies\/./.test(here) ? 500 : 1500);
@@ -3929,7 +3869,7 @@
     if (met) return;
     wave();
     await wait(350);
-    if (!chatOn) intro();
+    if (!chatOn) hello();
   }
 
   async function enter() {
@@ -3946,7 +3886,15 @@
     if (is404()) return lost();
     await wait(350);
     // Phones on the Messages page: the composer sits where the chat would open.
-    if (!chatOn && !(innerWidth < 641 && here === '/messages/')) intro();
+    if (!chatOn && !(innerWidth < 641 && here === '/messages/')) hello();
+  }
+  // Hello on a first visit: one line beside the head that goes away on its
+  // own. The chat only opens when they click the head.
+  function hello() {
+    if (S.quiet) return;
+    const name = knownName();
+    setFace('happy', 2500);
+    quip(name ? LINES.helloBack(name) : pick(LINES.hello), 3600, 'happy', { id: 'hello', pri: PRI.page, ctx: null });
   }
 
   function start() {
@@ -3967,7 +3915,7 @@
       play(headBtn, [{ transform: 'scale(0)' }, { transform: 'scale(1.1)', offset: 0.7 }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
       if (is404()) setTimeout(lost, 900);
     }
-    schedule(met ? rand(9000, 14000) : 13000);
+    schedule(met ? rand(30000, 45000) : 45000);
     if (met) pres.ready = true;
     pageLines(here === '/hobbies/' ? 1200 : /^\/hobbies\/./.test(here) ? 500 : 1500);
     document.documentElement.classList.toggle('dl-pitch', !S.quiet);

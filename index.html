@@ -28,7 +28,7 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=66">
+  <link rel="stylesheet" href="/styles.css?v=69">
   <link rel="stylesheet" href="/talk/talk.css?v=22">
   <script type="application/ld+json">
   {
@@ -80,28 +80,46 @@
     </header>
 
     <main id="main">
-      <section class="hello" data-t="now">
-        <p><em>Hi, I'm David.</em> I'm in my fourth year of Software Engineering at Western. <a class="ln q-link" href="/quick/">Short on time? Here's the 30-second version &#8594;</a></p>
-        <p>I run <em>Tethos</em>, a nonprofit where 100+ student developers and 150+ members have built free software for other nonprofits. I just finished <em>sixteen months at J.D. Power</em> as a software engineering intern, and I'm looking for a software engineering internship for Summer 2027.</p>
-        <p><em>But I'm a lot more than my technical skills.</em> Outside of code I'm kind of goofy. I like weird ideas, and my friends usually ask how I even thought of them. I'm a serial builder, so most of those ideas end up getting built.</p>
-        <p>Since this is my personal website, I wanted it to feel like me, packed with little bits of fun that reward you the more you explore. Click around, drag things, and talk to the floating head in the corner, an AI version of me wired into <a class="ln" href="/brain/">my second brain</a>. But most of all,</p>
-        <p><em>stay curious.</em></p>
+      <section class="hp-hero" data-t="now" aria-labelledby="hp-h">
+        <h1 id="hp-h" class="hp-say">Software engineer at Western. Sixteen months at J.D.&nbsp;Power, founder of Tethos, first place at Hack the North.</h1>
+        <div class="hp-sub">
+          <p>I'm looking for a <em>software engineering internship for Summer 2027</em>. I'm a serial builder, so most of my weird ideas end up shipped. The head in the corner is an AI version of me; ask it anything.</p>
+          <p class="hp-acts"><a class="ln" href="/resume-swe.pdf">Resume (PDF)</a><a class="ln" href="mailto:davidliu8473@gmail.com">Email</a><a class="ln out" href="https://github.com/dahan8473">GitHub</a><a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves">LinkedIn</a></p>
+        </div>
       </section>
 
-      <ul class="list doors">
-        <li><a class="row" href="/resume/"><span class="p">Resume</span><span class="s">Everything I've done on one page, with the story behind each line.</span><span class="m">&#8594;</span></a></li>
-        <li><a class="row" href="/projects/"><span class="p">Projects</span><span class="s">What I've built. Click one for the story, and a few you can play with.</span><span class="m">&#8594;</span></a></li>
-        <li><a class="row" href="/hobbies/"><span class="p">Hobbies</span><span class="s">Spar the head, climb the page, spin the globe, call my cat. Most of it is playable.</span><span class="m">&#8594;</span></a></li>
-        <li><a class="row" href="/brain/"><span class="p">Brain</span><span class="s">The notes the head thinks with, from my Obsidian vault.</span><span class="m">&#8594;</span></a></li>
-        <li><a class="row" href="/notes/"><span class="p">Notes</span><span class="s">Leave me a note on the wall, signed or anonymous.</span><span class="m">&#8594;</span></a></li>
-      </ul>
+      <section class="hp-sec" id="work" data-t="work" aria-labelledby="work-h">
+        <h2 id="work-h">Work</h2>
+        <div class="hp-body">
+        <ol class="hp-list">
+          <li><a class="hp-row" href="/projects/#hackthenorth"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Among Us IRL</span><span class="hp-l">Real-life Among Us on Hack the North badges</span></span><span class="hp-r"><span class="hp-t tag-won">1st, Hack the North</span></span></a></li>
+          <li><a class="hp-row" href="/projects/#biopilot"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">biopilot</span><span class="hp-l">Drone footage in, crop-health maps out</span></span><span class="hp-r"><span class="hp-t tag-placed">2nd, TELUS AI</span></span></a></li>
+          <li><a class="hp-row" href="/projects/#tethos-platform"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Tethos Island</span><span class="hp-l">A multiplayer browser game for Tethos members, built solo</span></span><span class="hp-r">Game, server, art</span></a></li>
+          <li><a class="hp-row" href="/projects/#wren"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Wren</span><span class="hp-l">My startup: a small nonprofit, run from one place</span></span><span class="hp-r">Opens January</span></a></li>
+          <li><a class="hp-row" href="/projects/#this-site"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">davidliu.work</span><span class="hp-l">This site, and the AI head that talks like me</span></span><span class="hp-r">Live</span></a></li>
+          <li><a class="hp-row" href="/projects/#wec"><span class="hp-y">2024</span><span class="hp-w"><span class="hp-n">WEC 2024</span><span class="hp-l">Our Western Engineering Competition entry, in Unity</span></span><span class="hp-r"><span class="hp-t tag-placed">Finalist</span></span></a></li>
+        </ol>
+        <p class="hp-more"><a class="ln" href="/projects/">All 21 projects &#8594;</a></p>
+        </div>
+      </section>
 
-      <p class="reach" data-t="contact">
-        <a class="ln" href="mailto:davidliu8473@gmail.com" aria-label="Email">davidliu8473@gmail.com</a>
-        <a class="ln out" href="https://github.com/dahan8473" aria-label="GitHub">GitHub</a>
-        <a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves" aria-label="LinkedIn">LinkedIn</a>
-        <a class="ln out" href="https://x.com/davidliu8473" aria-label="X">X</a>
-      </p>
+      <section class="hp-sec" id="experience" data-t="experience" aria-labelledby="experience-h">
+        <h2 id="experience-h">Experience</h2>
+        <div class="hp-body">
+        <ol class="hp-list">
+          <li><a class="hp-row" href="/resume/"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">J.D. Power</span><span class="hp-l">Software Engineering Intern. Java, Spring Boot and Kubernetes across five Stellantis brands</span></span><span class="hp-r">16 months</span></a></li>
+          <li><a class="hp-row" href="/tethos/"><span class="hp-y">2024</span><span class="hp-w"><span class="hp-n">Tethos</span><span class="hp-l">Founder and President. 100+ student developers building free software for nonprofits</span></span><span class="hp-r">$500k+ saved</span></a></li>
+        </ol>
+        <p class="hp-more">Also top 5 at UofTHacks. <a class="ln" href="/resume/">Full resume &#8594;</a></p>
+        </div>
+      </section>
+
+      <section class="hp-sec hp-else" data-t="contact" aria-labelledby="else-h">
+        <h2 id="else-h">Elsewhere</h2>
+        <div class="hp-body">
+          <p class="hp-links"><a class="ln" href="/hobbies/">Hobbies</a><a class="ln" href="/brain/">Second brain</a><a class="ln" href="/notes/">Notes wall</a><a class="ln" href="/messages/">Message me</a><a class="ln out" href="https://x.com/davidliu8473">X</a></p>
+        </div>
+      </section>
     </main>
 
     <footer class="foot">
@@ -111,7 +129,7 @@
   </div>
 
   <script src="/site.js?v=49"></script>
-  <script src="/talk/talk.js?v=68"></script>
+  <script src="/talk/talk.js?v=69"></script>
   <script type="module" src="/track.js?v=2"></script>
 </body>
 </html>

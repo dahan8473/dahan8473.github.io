@@ -706,7 +706,7 @@
   // Expressions swap whole morphed photos. Temporary ones fall back to rest.
   let face = 'neutral';
   let faceTimer = 0;
-  const restFace = () => (life.sleep || life.shy ? 'blink' : 'neutral');
+  const restFace = () => (life.sleep || life.shy || life.doze ? 'blink' : 'neutral');
   function setFace(name, ms) {
     if (!FACES[name]) name = 'neutral';
     clearTimeout(faceTimer);
@@ -735,6 +735,7 @@
       ty = (talking ? -Math.abs(Math.sin(s * 8.5)) * 2.5 : 0) + clamp(dy / 300, -1, 1) * 1.5;
       if (life.shy) { rot = 13 + Math.sin(s * 40) * 0.8; tx = 5; }
       if (life.sleep) { rot = 15 + Math.sin(s * 1.4) * 2; ty = 3; }
+      if (life.doze) { rot = 6 + Math.sin(s * 1.4) * 1.5; tx = 0; ty = 2; }
       if (life.listen) { rot = -9 + Math.sin(s * 2.2) * 1.5; ty = -2; }
       else if (life.read && !talking) { rot = rot * 0.5 + 5 + Math.sin(s * 3) * 0.8; ty += 2; }
       // Thrown heads spin; once it lands the spin unwinds to the nearest upright.
@@ -3882,6 +3883,55 @@
     if (here === '/notes/') setTimeout(() => { if (tok === hear.tok) react('wall', LINES.wall, 3000, null, ctxNow()); }, after + 1000);
   }
 
+  // Home page on a desktop: the head starts asleep in the empty margin beside
+  // the opening line, opens its eyes, then flies down to its corner.
+  function heroSpot() {
+    if (here !== '/' || innerWidth < 861 || scrollY > 60) return null;
+    const hero = document.querySelector('.hp-hero'), say = document.querySelector('.hp-say');
+    if (!hero || !say) return null;
+    const h = hero.getBoundingClientRect(), s = say.getBoundingClientRect();
+    const room = s.left - h.left - 56;
+    if (room < 110) return null;
+    const w = Math.min(room, 150);
+    const mid = (s.top + h.bottom) / 2;
+    return { x: h.left, mid, w };
+  }
+  async function heroWake(met) {
+    const spot = heroSpot();
+    S.met = true;
+    save();
+    lend(true);
+    life.doze = true;
+    setFace('blink');
+    const r0 = headBtn.getBoundingClientRect();
+    const bx = (r0.left - pos.x) / lentK, by = (r0.top - pos.y) / lentK, bw = r0.width / lentK, bh = r0.height / lentK;
+    const k = spot.w / bw;
+    fly(spot.x - k * bx, spot.mid - (k * bh) / 2 - k * by, k, 0);
+    actor.classList.add('on');
+    play(headBtn, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
+    // Wakes after a moment, or as soon as they scroll the line away.
+    await new Promise((done) => {
+      const t = setTimeout(go, 1600);
+      function go() { clearTimeout(t); removeEventListener('scroll', go); done(); }
+      addEventListener('scroll', go, { passive: true });
+    });
+    life.doze = false;
+    setFace('neutral');
+    emote('!');
+    life.surprise = now() + 350;
+    await wait(reduce ? 0 : 600);
+    const d = dockPos();
+    await fly(d.x, d.y, 1, 1000);
+    actor.style.transformOrigin = '';
+    lend(false);
+    lentK = 1;
+    setHead(d.x, d.y);
+    if (met) return;
+    wave();
+    await wait(350);
+    if (!chatOn) intro();
+  }
+
   async function enter() {
     S.met = true;
     save();
@@ -3908,6 +3958,7 @@
     // A chat the head opened that they never answered doesn't follow them to a new page.
     if (S.open && S.auto) { S.open = false; S.auto = false; save(); }
     if (S.open) { actor.classList.add('on'); restore(); }
+    else if (heroSpot()) heroWake(met).finally(() => { pres.ready = true; });
     else if (!met) enter().finally(() => { pres.ready = true; });
     else {
       const d = dockPos();

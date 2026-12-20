@@ -733,7 +733,7 @@ PICS = {
   'fashion': ('/media/fashion/kaiming.webp', 'photo', 'The Kaiming jacket, a render from CLO 3D'),
   'meowmeow': ('/media/life/meowmeow-sleep.webp', 'photo', 'Meowmeow asleep in a beanbag'),
   'guitar': ('/media/tiles/guitar.webp', 'cut', 'A classical guitar'),
-  'photography': ('/media/tiles/cameras.webp', 'cut', 'A Fujifilm X-T200 and a Sony A7R II'),
+  'photography': ('/media/photos/low-angle-field-s.webp', 'photo', 'Two friends in a field, shot from the grass against a blue sky'),
   'lumosity': ('/media/tiles/lumosity.svg', 'cut', 'A Pinball Recall board'),
   'watercolor': ('/media/watercolor/koi-pond-s.webp', 'photo', 'A koi pond in watercolor'),
 }

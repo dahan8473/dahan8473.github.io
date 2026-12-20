@@ -213,7 +213,7 @@
   // ---- Resume notes -------------------------------------------------------------
   // Hover an entry and its note shows up in the margin; click to keep it there.
   // Narrow screens and touch open it inline on tap instead.
-  var margin = window.matchMedia('(min-width: 1180px) and (hover: hover)');
+  var margin = window.matchMedia('(min-width: 1280px) and (hover: hover)');
   var hovered = null;
   var pinned = null;
   function showNote() {
@@ -1518,9 +1518,31 @@
     if (v) v.pause();
   }
   document.addEventListener('mouseover', tipOn);
-  document.addEventListener('focusin', tipOn);
   document.addEventListener('mouseout', tipOff);
-  document.addEventListener('focusout', tipOff);
+
+  // A click on one opens its pop-up over the page. A new-tab click still gets
+  // the page. Outside, the cross and Escape all close it.
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var mini = t.closest('[data-pop]');
+    if (mini) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var box = document.getElementById('pop-' + mini.getAttribute('data-pop'));
+      if (!box || !box.showModal) return;
+      e.preventDefault();
+      box.showModal();
+      var v = box.querySelector('video');
+      if (v) {
+        box.addEventListener('close', function () { v.pause(); }, { once: true });
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls = true;
+        else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      }
+      return;
+    }
+    var open = t.closest('.hob-pop');
+    if (open && (t === open || t.closest('.pop-x'))) open.close();
+  });
 
   // ---- The way out ------------------------------------------------------------------
   // The 404 page is outside the site. Three words in its URL are a guess at the

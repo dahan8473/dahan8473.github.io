@@ -18,15 +18,14 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 const CSS = `
 .pgal { scroll-margin-top: 24px; }
-.pgal-bar { display: flex; justify-content: center; margin-bottom: 18px; }
+.pgal-bar { display: flex; margin-bottom: 10px; }
 .pgal-bar:empty { display: none; }
-.pgal-tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 5px; border-radius: 999px; background: var(--fill); }
-.pgal-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--t3); font: inherit; cursor: pointer; transition: color 140ms ease, background 140ms ease; }
+.pgal-tabs { display: inline-flex; flex-wrap: wrap; gap: 0 20px; }
+.pgal-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--t3); font: inherit; cursor: pointer; transition: color 140ms ease; }
 .pgal-tab:hover { color: var(--t1); }
-.pgal-tab.on { color: var(--accent); background: var(--fill); }
-.pgal-tab svg { display: none; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
-.pgal-tab.on svg { display: block; }
-.pgal-tab:focus-visible { border-radius: 999px; }
+.pgal-tab.on { color: var(--t1); }
+.pgal-tab svg { display: none; }
+.pgal-tab:focus-visible { border-radius: 4px; }
 .pgal-grid { display: flex; flex-wrap: wrap; gap: 10px; }
 /* Takes up the slack in the last row, so it isn't stretched. */
 .pgal-grid::after { content: ''; flex-grow: 1000000; }

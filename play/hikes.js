@@ -37,6 +37,16 @@ const CSS = `
 .phk-mark { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(0, 0, 0, 0.48); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; pointer-events: none; }
 .phk-mark svg { width: 17px; height: 17px; margin-left: 3px; fill: currentColor; }
 @media (hover: hover) { .phk-item:hover img.in { opacity: 0.9; } }
+/* Wide: the hike's name, place and date hang in the page's margin column. */
+@media (min-width: 861px) {
+  .phk { gap: 72px; }
+  .phk-hike { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); column-gap: var(--gut); }
+  .phk-hike > :not(.phk-head) { grid-column: 2; }
+  .phk-head { grid-column: 1; grid-row: 1; flex-direction: column; flex-wrap: nowrap; align-self: start; margin: 0; }
+  .phk-date { margin: 0; }
+  .phk-item { height: 300px; }
+  .phk-go { top: 150px; }
+}
 @media (hover: hover) and (pointer: fine) {
   .phk-go { display: grid; }
   .phk-rail:hover .phk-go.can { opacity: 1; }

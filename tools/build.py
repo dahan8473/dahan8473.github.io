@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 84, 23, 50, 76
+V_CSS, V_TALKCSS, V_JS, V_TALK = 86, 23, 52, 76
 V_TRACK = 2
 V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -707,7 +707,22 @@ TIPS = {
   'video': ({'video': '/media/video/reels-teaser.mp4', 'poster': '/media/video/reels-teaser.webp'}, "Reels I make for Tethos."),
   'meowmeow': (['/media/life/meowmeow-sleep.webp', '/media/life/meowmeow-belly.webp', '/media/life/meowmeow-stairs.webp'], "My cat. Always chudding around. Here she comes."),
 }
-# No page at all, just the hover card. The rest keep their pages (the head
+CYCLING = [
+  "I only recently got into cycling. It started with a $20 bike from Facebook Marketplace, because transit in London, Ontario is just too horrible. The bus takes 40 minutes, and it's always 20 minutes late.",
+  'Since getting that $20 bike I became obsessed. Then, doomscrolling Marketplace again, I saw a really nice bike. Like, reaalllyy nice. The only problem: it was in Detroit, a 2-hour drive away.',
+  "I kept thinking about it for a week. After trying to lowball the guy and going back and forth, I locked in the offer, rented a car and drove over to buy it. It's one of the best decisions I've made. That bike is so fun to ride, and I've been biking to school every day and going on long rides ever since.",
+]
+# A click on a small hobby opens this over the page: pictures, text (the hover
+# card's line unless it has more to say), and a link for what needs a page.
+CAT = [('/media/life/meowmeow-sleep.webp', 'Meowmeow, a black cat, asleep in a beanbag'), ('/media/life/meowmeow-belly.webp', 'Meowmeow on her back with her paws in the air'), ('/media/life/meowmeow-stairs.webp', 'Meowmeow stretched out on the floor by the stairs')]
+POPS = {
+  'climbing': {'go': 'Climb with me'},
+  'cycling': {'pics': [('/media/cycling/me-and-the-bike.webp', 'David standing with his matte black track bike at night, outside Alumni Hall at Western')], 'text': CYCLING, 'go': 'See it in 3D'},
+  'chess': {'pics': [('/media/chess/with-friends.webp', 'A friend thinking over a wooden chess board'), ('/media/chess/outside.webp', "An outdoor game on a green roll-up board, seen from David's side")], 'text': ['2nd at BC provincials in my youth group. I still play for fun with friends, and I\'m <a class="ln" href="https://www.chess.com/member/davidl8473" target="_blank" rel="noopener">1727 rapid on chess.com</a>.'], 'go': 'Play me'},
+  'video': {'go': 'Watch the reels'},
+  'meowmeow': {'pics': CAT, 'text': ['My cat. She/her, black, and always chudding around.']},
+}
+# No page at all, just the hover card and the pop-up. The rest keep their pages (the head
 # and the previous / next links still go there).
 NOPAGE = {'swimming', 'speed-skating'}
 # Page order, for previous and next.
@@ -737,6 +752,7 @@ PICS = {
   'lumosity': ('/media/tiles/lumosity.svg', 'cut', 'A Pinball Recall board'),
   'watercolor': ('/media/watercolor/koi-pond-s.webp', 'photo', 'A koi pond in watercolor'),
 }
+pops = ''
 for label, rows, more in GROUPS:
     def also(slug, name):
         src, line = TIPS[slug]
@@ -746,18 +762,32 @@ for label, rows, more in GROUPS:
             pic = '<span class="tip-slides">' + ''.join(f'<img data-src="{s}" alt="" decoding="async" style="--i:{i}">' for i, s in enumerate(src)) + '</span>'
         else:
             pic = f'<img data-src="{src}" alt="" decoding="async">' if src else ''
-        # A page: the card is a link. No page: a click pins its picture card open.
-        mini = (f'<span class="hob-mini" tabindex="0">{name}</span>' if slug in NOPAGE
-                else f'<a class="hob-mini" href="/hobbies/{slug}/">{name}</a>')
-        return f'<span class="hob-tip{"" if slug in NOPAGE else " paged"}" data-t="{slug}">{mini}<span class="hob-tip-card" role="tooltip">{pic}<span>{line}</span></span></span>'
+        # Both open the pop-up. With a page it's a link, for a new tab.
+        mini = (f'<button class="hob-mini" type="button" data-pop="{slug}">{name}</button>' if slug in NOPAGE
+                else f'<a class="hob-mini" href="/hobbies/{slug}/" data-pop="{slug}">{name}</a>')
+        return f'<span class="hob-tip" data-t="{slug}">{mini}<span class="hob-tip-card" role="tooltip">{pic}<span>{line}</span></span></span>'
+    def pop(slug, name):
+        o = POPS.get(slug, {})
+        src, line = TIPS[slug]
+        media = ''
+        if slug == 'video':
+            media = f'<video class="pop-clip" src="{src["video"]}" poster="{src["poster"]}" muted loop playsinline preload="none"></video>'
+        elif o.get('pics'):
+            media = f'<div class="pop-pics n{len(o["pics"])}">' + ''.join(f'<img src="{s}" alt="{a}" loading="lazy" decoding="async">' for s, a in o['pics']) + '</div>'
+        text = ''.join(f'<p>{t}</p>' for t in o.get('text', [line]))
+        go = f'<p><a class="ln" href="/hobbies/{slug}/">{o["go"]}</a></p>' if o.get('go') else ''
+        return (f'        <dialog class="hob-pop{"" if media else " short"}" id="pop-{slug}" aria-labelledby="pop-{slug}-h"><div class="pop-in">'
+                f'<header><h2 id="pop-{slug}-h">{name}</h2><button class="pop-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>'
+                f'{media}<div class="pop-text">{text}{go}</div></div></dialog>\n')
     links = ''.join(also(slug, name) for slug, name in more)
+    pops += ''.join(pop(slug, name) for slug, name in more)
     hob += f'        <section class="hob-group">\n          <header class="hob-gh"><h2>{label}</h2><div class="hob-more"><span class="hob-also">Also</span>{links}</div></header>\n          <div class="hob-cards">\n'
     for slug, name, _, photo in rows:
         src, kind, alt = PICS[slug]
         at = ' style="--at: 50% 12%"' if slug == 'fashion' else ''  # keep the collar in frame
         hob += f'            <a class="hob-card" href="/hobbies/{slug}/" data-t="{DT.get(slug, slug)}"><span class="hob-pic {kind}"><img src="{src}" alt="{alt}"{at} loading="lazy" decoding="async"></span><span class="hob-name">{name}</span></a>\n'
     hob += '          </div>\n        </section>\n'
-hob += '      </div>\n'
+hob += '      </div>\n' + pops
 write('hobbies/index.html', page('/hobbies/', 'Hobbies', 'What David Liu does outside of work: his cat, travel, classical guitar, photography, fashion, Muay Thai, rock climbing and more.', hob, 'hobbies', cls='hobbies'))
 
 
@@ -827,9 +857,7 @@ hobby('badminton', 'Badminton', "Badminton was my main sport all through high sc
       '</p>\n        <p class="tagline">My school had a very competitive team, and I played doubles at regional and provincial school competitions. Over the years I\'ve hoarded various expensive rackets. These four are my favourites.'
       '</p>\n        <p class="tagline">Click one for a closer look, and give me a rally!', [
 ], shot=piece('3d', 'racket', 'Loading the rackets...'))
-hobby('cycling', 'Cycling', "I only recently got into cycling. It started with a $20 bike from Facebook Marketplace, because transit in London, Ontario is just too horrible. The bus takes 40 minutes, and it's always 20 minutes late."
-      '</p>\n        <p class="tagline">Since getting that $20 bike I became obsessed. Then, doomscrolling Marketplace again, I saw a really nice bike. Like, reaalllyy nice. The only problem: it was in Detroit, a 2-hour drive away.'
-      "</p>\n        <p class=\"tagline\">I kept thinking about it for a week. After trying to lowball the guy and going back and forth, I locked in the offer, rented a car and drove over to buy it. It's one of the best decisions I've made. That bike is so fun to ride, and I've been biking to school every day and going on long rides ever since.", [
+hobby('cycling', 'Cycling', '</p>\n        <p class="tagline">'.join(CYCLING), [
 ], shot='''      <figure class="case-shot natural">
         <img src="/media/cycling/me-and-the-bike.webp" alt="David standing with his matte black track bike at night, outside Alumni Hall at Western" width="1500" height="1265">
         <figcaption>Outside Alumni Hall at Western</figcaption>

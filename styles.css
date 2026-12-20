@@ -494,13 +494,12 @@ a.row:hover .m { transform: translateX(3px); }
 .legal > .t3 { margin: 72px 0 0 var(--in); color: var(--t3); }
 .hob-gh { display: flex; flex-direction: column; }
 .hob-more { display: flex; flex-direction: column; }
-.hob-mini { display: block; padding: 2px 0; color: var(--t2); outline: none; transition: color 150ms ease; }
-span.hob-mini { cursor: pointer; }
+.hob-mini { display: block; width: fit-content; margin: 0; padding: 2px 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--t2); outline: none; transition: color 150ms ease; }
 /* Says what the list is: the smaller ones, next to the three with pictures. */
 .hob-also { padding: 2px 0; color: var(--t3); }
 .hob-mini:hover { color: var(--accent); }
 .hob-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-/* Small hobbies with no page: a card on hover, or on tap (focus). */
+/* Small hobbies: a card on hover, a pop-up on click. */
 .hob-tip { position: relative; }
 .hob-tip-card { position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 10px); width: 220px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); color: var(--fg); font-size: 13px; line-height: 1.45; white-space: normal; opacity: 0; transform: translate(-50%, 6px); transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete; pointer-events: none; }
 /* Hidden cards take no room, so they can't widen the page on a phone. */
@@ -513,23 +512,50 @@ span.hob-mini { cursor: pointer; }
 .tip-slides img { position: absolute; inset: 0; height: 100%; margin: 0; border-radius: 0; opacity: 0; animation: tip-slide 9s infinite; animation-delay: calc(var(--i) * 3s); }
 @keyframes tip-slide { 0%, 30% { opacity: 1; } 36%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tip-slides img { animation: none; } .tip-slides img:first-child { opacity: 1; } }
-.hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { display: block; opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-@starting-style { .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { opacity: 0; transform: translate(-50%, 6px); } }
+.hob-tip:hover .hob-tip-card { display: block; opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+@starting-style { .hob-tip:hover .hob-tip-card { opacity: 0; transform: translate(-50%, 6px); } }
 /* A bridge over the gap, so the pointer can reach a link in the card. */
 .hob-tip-card::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
 .hob-tip-card a { color: inherit; text-decoration: underline; text-decoration-color: var(--t3); text-underline-offset: 3px; }
 .hob-tip-card a:hover { color: var(--accent); }
-/* On a touch screen a linked one just opens its page. */
-@media (hover: none) { .hob-tip.paged .hob-tip-card { display: none !important; } }
+/* A touch screen goes straight to the pop-up. */
+@media (hover: none) { .hob-tip .hob-tip-card { display: none !important; } }
 /* Phones: the card sits above the whole Also row, inside the page, not off the name. */
-@media (max-width: 640px) { .hob-more { position: relative; } .hob-tip { position: static; } .hob-tip-card { left: 0; width: min(220px, 100%); transform: translate(0, 6px); } .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { transform: none; } @starting-style { .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { transform: translate(0, 6px); } } }
+@media (max-width: 640px) { .hob-more { position: relative; } .hob-tip { position: static; } .hob-tip-card { left: 0; width: min(220px, 100%); transform: translate(0, 6px); } .hob-tip:hover .hob-tip-card { transform: none; } @starting-style { .hob-tip:hover .hob-tip-card { transform: translate(0, 6px); } } }
 @media (prefers-reduced-motion: reduce) { .hob-tip-card { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .hob-pic img { transition: none; } }
+/* The pop-up for a small hobby. */
+.hob-pop { width: min(680px, calc(100vw - 32px)); max-width: none; max-height: min(calc(100dvh - 32px), 900px); margin: auto; padding: 0; border: 0; border-radius: 18px; background: var(--bg); color: var(--t2); box-shadow: 0 0 0 1px var(--rule), 0 30px 80px -20px rgba(0, 0, 0, 0.5); overflow-y: auto; overscroll-behavior: contain; }
+.hob-pop.short { width: min(460px, calc(100vw - 32px)); }
+.hob-pop::backdrop { background: rgba(0, 0, 0, 0.5); }
+html:has(.hob-pop[open]) { overflow: hidden; }
+.pop-in { display: grid; gap: 16px; padding: 12px 24px 24px; }
+.pop-in header { display: flex; align-items: center; justify-content: space-between; }
+.pop-in h2 { color: var(--t1); }
+.pop-x { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -14px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--t3); cursor: pointer; transition: color 150ms ease; }
+.pop-x:hover { color: var(--t1); }
+.pop-x:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.pop-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.pop-pics { display: grid; gap: 12px; }
+.pop-pics.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pop-pics.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pop-pics img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: var(--fill); }
+.pop-pics.n1 img { aspect-ratio: 3 / 2; }
+.pop-clip { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #000; }
+.pop-text p + p { margin-top: 12px; }
+.pop-text .ln { color: var(--accent); }
+.hob-pop.short .pop-in { gap: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hob-pop[open] { animation: pop-in 200ms cubic-bezier(.2, .8, .2, 1); }
+  .hob-pop[open]::backdrop { animation: pop-dim 200ms ease; }
+}
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+@keyframes pop-dim { from { opacity: 0; } }
 /* In the margin they stack up from the line the captions sit on, and the
    picture card opens to the right, so it never covers the next one. */
 @media (min-width: 861px) {
   .hob-more { margin: auto 0 -2px; padding-top: 4px; }
-  .hob-tip-card, .hob-tip:hover .hob-tip-card, .hob-tip:focus .hob-tip-card, .hob-tip:focus-within .hob-tip-card { left: calc(100% + 12px); top: auto; bottom: 0; transform: none; }
+  .hob-tip-card, .hob-tip:hover .hob-tip-card { left: calc(100% + 12px); top: auto; bottom: 0; transform: none; }
   .hob-tip-card::after { left: -13px; right: auto; top: auto; bottom: 0; width: 13px; height: 48px; }
 }
 .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

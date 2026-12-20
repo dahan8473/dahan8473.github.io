@@ -705,7 +705,7 @@ TIPS = {
   'speed-skating': (None, "My main sport growing up. 1st at BC provincials in my youth group, in the 100m, 200m, 400m and 1000m."),
   'chess': ('/media/chess/with-friends.webp', '<b class="tip-stat"><a href="https://www.chess.com/member/davidl8473" target="_blank" rel="noopener">1727 rapid on chess.com</a></b>2nd at BC provincials in my youth group. I still play for fun with friends.'),
   'video': ({'video': '/media/video/reels-teaser.mp4', 'poster': '/media/video/reels-teaser.webp'}, "Reels I make for Tethos."),
-  'meowmeow': (['/media/life/meowmeow-sleep.webp', '/media/life/meowmeow-belly.webp', '/media/life/meowmeow-stairs.webp'], "My cat. Always chudding around. Here she comes."),
+  'meowmeow': (['/media/life/meowmeow-sleep.webp', '/media/life/meowmeow-belly.webp', '/media/life/meowmeow-stairs.webp'], "My cat. She's always chudding around. Here she comes."),
 }
 CYCLING = [
   "I only recently got into cycling. It started with a $20 bike from Facebook Marketplace, because transit in London, Ontario is just too horrible. The bus takes 40 minutes, and it's always 20 minutes late.",
@@ -720,7 +720,7 @@ POPS = {
   'cycling': {'pics': [('/media/cycling/me-and-the-bike.webp', 'David standing with his matte black track bike at night, outside Alumni Hall at Western')], 'text': CYCLING, 'go': 'See it in 3D'},
   'chess': {'pics': [('/media/chess/with-friends.webp', 'A friend thinking over a wooden chess board'), ('/media/chess/outside.webp', "An outdoor game on a green roll-up board, seen from David's side")], 'text': ['2nd at BC provincials in my youth group. I still play for fun with friends, and I\'m <a class="ln" href="https://www.chess.com/member/davidl8473" target="_blank" rel="noopener">1727 rapid on chess.com</a>.'], 'go': 'Play me'},
   'video': {'go': 'Watch the reels'},
-  'meowmeow': {'pics': CAT, 'text': ['My cat. She/her, black, and always chudding around.']},
+  'meowmeow': {'pics': CAT, 'text': ["My cat. She's always chudding around."]},
 }
 # No page at all, just the hover card and the pop-up. The rest keep their pages (the head
 # and the previous / next links still go there).
@@ -834,7 +834,7 @@ def piece(kind, name, note, cls='', src=''):
     return f'      <div class="{classes}" {attr}="{name}" data-v="{V_PIECE}"{data}><p class="piece-note">{note}</p></div>\n'
 
 
-hobby('meowmeow', 'Meowmeow', 'My cat. She/her, black, and always chudding around.', [
+hobby('meowmeow', 'Meowmeow', "My cat. She's always chudding around.", [
 ], shot='''      <div class="cats big">
         <img src="/media/life/meowmeow-sleep.webp" alt="Meowmeow, a black cat, asleep in a beanbag" width="750" height="1000">
         <img src="/media/life/meowmeow-belly.webp" alt="Meowmeow on her back with her paws in the air" width="750" height="1000">

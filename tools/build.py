@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 83, 23, 50, 76
+V_CSS, V_TALKCSS, V_JS, V_TALK = 84, 23, 50, 76
 V_TRACK = 2
 V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -751,7 +751,7 @@ for label, rows, more in GROUPS:
                 else f'<a class="hob-mini" href="/hobbies/{slug}/">{name}</a>')
         return f'<span class="hob-tip{"" if slug in NOPAGE else " paged"}" data-t="{slug}">{mini}<span class="hob-tip-card" role="tooltip">{pic}<span>{line}</span></span></span>'
     links = ''.join(also(slug, name) for slug, name in more)
-    hob += f'        <section class="hob-group">\n          <header class="hob-gh"><h2>{label}</h2><div class="hob-more">{links}</div></header>\n          <div class="hob-cards">\n'
+    hob += f'        <section class="hob-group">\n          <header class="hob-gh"><h2>{label}</h2><div class="hob-more"><span class="hob-also">Also</span>{links}</div></header>\n          <div class="hob-cards">\n'
     for slug, name, _, photo in rows:
         src, kind, alt = PICS[slug]
         at = ' style="--at: 50% 12%"' if slug == 'fashion' else ''  # keep the collar in frame

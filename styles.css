@@ -541,6 +541,10 @@ html:has(.hob-pop[open]) { overflow: hidden; }
 .pop-pics.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pop-pics img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: var(--fill); }
 .pop-pics.n1 img { aspect-ratio: 3 / 2; }
+/* One big, two under it. */
+.pop-pics.lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pop-pics.lead img { aspect-ratio: 3 / 2; }
+.pop-pics.lead img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .pop-clip { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #000; }
 .pop-text p + p { margin-top: 12px; }
 .pop-text .ln { color: var(--accent); }

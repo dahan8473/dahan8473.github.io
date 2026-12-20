@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 86, 23, 52, 76
+V_CSS, V_TALKCSS, V_JS, V_TALK = 87, 23, 52, 76
 V_TRACK = 2
 V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -425,7 +425,7 @@ projects += proj('kunlun', 'Kunlun', '2026', 'A clothing brand built on Chinese 
   'Traditional Chinese and English run side by side as two voices. I built the bilingual design system and the storefront. Pre-launch.',
   'Next.js · React · Tailwind · Stripe · Supabase · Resend',
   [link('/kunlun/', 'Case study')],
-  img('/media/work/kunlun-liangfeng.webp', 'Kunlun storefront: 涼風, Liangfeng, Cool Wind', 1400, 876), ' ink')
+  img('/media/work/kunlun-pieces.webp', 'Two Kunlun pieces in CLO 3D: the Kaiming jacket and the Zhulong zip', 1600, 1000), ' ink')
 projects += proj('dejaview', 'deja-view', 'Hackathon, 2026', 'The media you watch in, furniture in a 3D scan of your room out.',
   'It scrapes the media you watch, finds furniture you like, and places it in a virtual 3D scan of your room. Pretty dystopian, I know. Team of four.',
   'Next.js · FastAPI · OpenAI · Gemini · Replicate Trellis · Cloudflare R2',
@@ -685,14 +685,14 @@ GROUPS = [
   ], [('climbing', 'Rock climbing'), ('swimming', 'Swimming'), ('cycling', 'Cycling'), ('speed-skating', 'Speed skating')]),
   ('Mind', [
     ('travel', 'Travel', 'China, Korea, Europe, the US, and Canada coast to coast.', None),
-    ('fashion', 'Fashion', 'Kunlun, my clothing brand built on Chinese mythology. Dropping soon.', '/media/work/kunlun-liangfeng.webp'),
+    ('fashion', 'Fashion', 'Kunlun, my clothing brand built on Chinese mythology. Dropping soon.', None),
     ('lumosity', 'Lumosity', 'Every morning, religiously. Play my three favourites and try to beat me.', None),
   ], [('chess', 'Chess'), ('video', 'Video production')]),
   ('Soul', [
     ('guitar', 'Classical guitar', 'Competed nationally, played Carnegie Hall. Four recordings.', None),
     ('photography', 'Photography', 'Fujifilm X-T200 and Sony A7R II.', None),
     ('watercolor', 'Watercolor', 'A koi pond in watercolor. Tilt the paper.', None),
-  ], [('meowmeow', 'Meowmeow')]),
+  ], [('volunteering', 'Volunteering'), ('meowmeow', 'Meowmeow')]),
 ]
 # The small hobbies: hovering one shows a picture, when there is one, and a
 # line. (src or None, line) The pictures load the
@@ -705,6 +705,7 @@ TIPS = {
   'speed-skating': (None, "My main sport growing up. 1st at BC provincials in my youth group, in the 100m, 200m, 400m and 1000m."),
   'chess': ('/media/chess/with-friends.webp', '<b class="tip-stat"><a href="https://www.chess.com/member/davidl8473" target="_blank" rel="noopener">1727 rapid on chess.com</a></b>2nd at BC provincials in my youth group. I still play for fun with friends.'),
   'video': ({'video': '/media/video/reels-teaser.mp4', 'poster': '/media/video/reels-teaser.webp'}, "Reels I make for Tethos."),
+  'volunteering': ('/media/soul/commonground-team.webp', "Making sandwiches with Common Ground, mentoring at Hack Western, and two years at Web Summit."),
   'meowmeow': (['/media/life/meowmeow-sleep.webp', '/media/life/meowmeow-belly.webp', '/media/life/meowmeow-stairs.webp'], "My cat. She's always chudding around. Here she comes."),
 }
 CYCLING = [
@@ -720,13 +721,17 @@ POPS = {
   'cycling': {'pics': [('/media/cycling/me-and-the-bike.webp', 'David standing with his matte black track bike at night, outside Alumni Hall at Western')], 'text': CYCLING, 'go': 'See it in 3D'},
   'chess': {'pics': [('/media/chess/with-friends.webp', 'A friend thinking over a wooden chess board'), ('/media/chess/outside.webp', "An outdoor game on a green roll-up board, seen from David's side")], 'text': ['2nd at BC provincials in my youth group. I still play for fun with friends, and I\'m <a class="ln" href="https://www.chess.com/member/davidl8473" target="_blank" rel="noopener">1727 rapid on chess.com</a>.'], 'go': 'Play me'},
   'video': {'go': 'Watch the reels'},
+  'volunteering': {'pics': [('/media/soul/commonground-team.webp', 'About twenty Tethos members in navy hoodies in a kitchen behind bins of sandwiches'), ('/media/soul/commonground-sandwiches.webp', 'Bins full of wrapped sandwiches on a kitchen floor'), ('/media/soul/commonground-handing-out.webp', 'Tethos members beside a Common Ground volunteer handing sandwiches out of a bin in a parking lot')], 'lead': True,
+    'text': ['In November a group of us from Tethos made sandwiches and handed them out with Common Ground to people experiencing homelessness in London.', 'I also mentored at Hack Western, judged Ignition Hacks and volunteered at Web Summit two years running.'], 'go': 'See all of it'},
   'meowmeow': {'pics': CAT, 'text': ["My cat. She's always chudding around."]},
 }
 # No page at all, just the hover card and the pop-up. The rest keep their pages (the head
 # and the previous / next links still go there).
 NOPAGE = {'swimming', 'speed-skating'}
+# Its page isn't a hobby page.
+PAGE_AT = {'volunteering': '/soul/'}
 # Page order, for previous and next.
-HOBBIES = [h[:2] for _, rows, more in GROUPS for h in rows + more if h[0] not in NOPAGE]
+HOBBIES = [h[:2] for _, rows, more in GROUPS for h in rows + more if h[0] not in NOPAGE and h[0] not in PAGE_AT]
 DT = {'muay-thai': 'muaythai'}
 
 hob = '''      <header class="doc-head">
@@ -756,6 +761,7 @@ pops = ''
 for label, rows, more in GROUPS:
     def also(slug, name):
         src, line = TIPS[slug]
+        page_url = PAGE_AT.get(slug, f'/hobbies/{slug}/')
         if isinstance(src, dict):
             pic = f'<video class="tip-video" data-src="{src["video"]}" data-poster="{src["poster"]}" muted loop playsinline preload="none"></video>'
         elif isinstance(src, list):
@@ -764,18 +770,19 @@ for label, rows, more in GROUPS:
             pic = f'<img data-src="{src}" alt="" decoding="async">' if src else ''
         # Both open the pop-up. With a page it's a link, for a new tab.
         mini = (f'<button class="hob-mini" type="button" data-pop="{slug}">{name}</button>' if slug in NOPAGE
-                else f'<a class="hob-mini" href="/hobbies/{slug}/" data-pop="{slug}">{name}</a>')
+                else f'<a class="hob-mini" href="{page_url}" data-pop="{slug}">{name}</a>')
         return f'<span class="hob-tip" data-t="{slug}">{mini}<span class="hob-tip-card" role="tooltip">{pic}<span>{line}</span></span></span>'
     def pop(slug, name):
         o = POPS.get(slug, {})
         src, line = TIPS[slug]
+        page_url = PAGE_AT.get(slug, f'/hobbies/{slug}/')
         media = ''
         if slug == 'video':
             media = f'<video class="pop-clip" src="{src["video"]}" poster="{src["poster"]}" muted loop playsinline preload="none"></video>'
         elif o.get('pics'):
-            media = f'<div class="pop-pics n{len(o["pics"])}">' + ''.join(f'<img src="{s}" alt="{a}" loading="lazy" decoding="async">' for s, a in o['pics']) + '</div>'
+            media = f'<div class="pop-pics {"lead" if o.get("lead") else "n" + str(len(o["pics"]))}">' + ''.join(f'<img src="{s}" alt="{a}" loading="lazy" decoding="async">' for s, a in o['pics']) + '</div>'
         text = ''.join(f'<p>{t}</p>' for t in o.get('text', [line]))
-        go = f'<p><a class="ln" href="/hobbies/{slug}/">{o["go"]}</a></p>' if o.get('go') else ''
+        go = f'<p><a class="ln" href="{page_url}">{o["go"]}</a></p>' if o.get('go') else ''
         return (f'        <dialog class="hob-pop{"" if media else " short"}" id="pop-{slug}" aria-labelledby="pop-{slug}-h"><div class="pop-in">'
                 f'<header><h2 id="pop-{slug}-h">{name}</h2><button class="pop-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>'
                 f'{media}<div class="pop-text">{text}{go}</div></div></dialog>\n')

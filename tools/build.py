@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 82, 23, 50, 76
+V_CSS, V_TALKCSS, V_JS, V_TALK = 83, 23, 50, 76
 V_TRACK = 2
 V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -852,11 +852,7 @@ hobby('travel', 'Travel', "Eight countries so far, and a list I'm behind on. Spi
 ], shot=piece('3d', 'globe', 'Loading the globe...', 'globe-full'))
 hobby('fashion', 'Fashion', "It started when I made my own merch for my club. Now I'm starting my own clothing brand, Kunlun, built on Chinese mythology. Dropping soon."
       '</p>\n        <p class="tagline">I pattern everything myself and fit it in CLO 3D before anything gets sewn.', [
-], shot='''      <figure class="case-shot">
-        <img src="/media/work/kunlun-liangfeng.webp" alt="Kunlun storefront: 涼風, Liangfeng, Cool Wind" width="1400" height="876">
-        <figcaption>Drop I, Liangfeng</figcaption>
-      </figure>
-      <section class="fash-group">
+], shot='''      <section class="fash-group">
         <h2>Kunlun</h2>
         <div class="fash-grid">
           <figure class="fash-card"><img src="/media/fashion/kaiming.webp" alt="Kaiming 開明 jacket, a 3D render from CLO" width="800" height="1000" loading="lazy"><figcaption><span class="fash-n">Kaiming 開明 jacket</span><span class="fash-l">Nine knotted closures for the nine-headed guardian of Kunlun&#39;s gates. Drop I.</span></figcaption></figure>

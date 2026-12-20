@@ -1043,6 +1043,7 @@ body:has(.rl, .mt-over, .climb-wall, .bring) .play-now { visibility: hidden; }
 .case main > .header + :is(.play, .stage3d, .recordings, .cats, .lumo-games) { margin-top: 0; }
 .case main > .play[data-play="hikes"] { margin-left: 0; }
 .case main > .header + .section { padding-top: 32px; }
+.case main > .header + .fash-group { margin-top: 0; }
 @media (min-width: 861px) { .board-wrap, .board-status { margin-left: var(--in); margin-right: 0; } }
 .case main > .stage3d:not(.globe-full) { max-height: min(78vh, 760px); }
 @media (min-width: 1341px) { .page:has(.play-now, .spar-glove) main { padding-right: 160px; } }

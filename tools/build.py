@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 90, 23, 53, 77
+V_CSS, V_TALKCSS, V_JS, V_TALK = 91, 23, 53, 77
 V_TRACK = 2
 V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -182,17 +182,17 @@ def hp_rows(rows):
     return out
 WON = lambda k, t: f'<span class="hp-t tag-{k}">{t}</span>'
 NOW_ROWS = [
-  (2027, 'NUS', 'Exchange in Singapore, studying computer science', 'Winter term', None, None),
-  (2026, 'Tethos Island', 'A multiplayer browser game for Tethos members, built solo', 'Game, server, art', '/projects/#tethos-platform', 'tethos-platform'),
+  (2027, 'NUS', 'Exchange in Singapore, studying computer science', 'Starts January', None, None),
+  (2026, 'Tethos Island', 'A multiplayer browser game for Tethos members, built solo', 'Building', '/projects/#tethos-platform', 'tethos-platform'),
   (2026, 'Wren', 'My startup: a small nonprofit, run from one place', 'Opens January', '/projects/#wren', 'wren'),
   (2026, 'Kunlun', 'My clothing brand, built on Chinese mythology', 'Pre-launch', '/projects/#kunlun', 'kunlun'),
 ]
 WORK_ROWS = [
   (2026, 'Among Us IRL', 'Real-life Among Us on Hack the North badges', WON('won', '1st, Hack the North'), '/projects/#hackthenorth', 'hackthenorth'),
   (2026, 'biopilot', 'Drone footage in, crop-health maps out', WON('placed', '2nd, TELUS AI'), '/projects/#biopilot', 'biopilot'),
-  (2026, 'davidliu.work', 'This site, and the AI head that talks like me', 'Live', '/projects/#this-site', 'this-site'),
-  (2026, 'snake-and-commits', 'Your contribution graph as a game of Snake', 'Open source', '/projects/#snake', None),
-  (2024, 'WEC 2024', 'Our Western Engineering Competition entry, in Unity', WON('placed', 'Finalist'), '/projects/#wec', None),
+  (2026, 'davidliu.work', 'This site, and the AI head that talks like me', '', '/projects/#this-site', 'this-site'),
+  (2026, 'snake-and-commits', 'Your contribution graph as a game of Snake', '', '/projects/#snake', None),
+  (2024, 'WEC 2024', 'Our Western Engineering Competition entry, in Unity', WON('placed', 'Finalist, WEC'), '/projects/#wec', None),
 ]
 NOW_SEC = ('      <section class="hp-sec" id="now" data-t="current" aria-labelledby="now-h">\n        <h2 id="now-h">Now</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n'
            + hp_rows(NOW_ROWS) + '        </ol>\n        </div>\n      </section>\n\n')
@@ -209,10 +209,10 @@ def _cut(h, sid):
 home, _work, _at = _cut(home, 'work')
 home, _exp, _ = _cut(home, 'experience')
 _work = _work.replace('<h2 id="work-h">Work</h2>', '<h2 id="work-h">Projects</h2>')
-_exp = _exp.replace('<p class="hp-more">Also top 5 at UofTHacks. <a', '<p class="hp-more"><a')
+_exp = _exp.replace('<p class="hp-more">Also top 5 at UofTHacks. <a', '<p class="hp-more"><a').replace('<span class="hp-r">$500k+ saved</span>', '<span class="hp-r">2+ years</span>')
 _exp = _exp.replace('        </ol>', hp_rows([
   (2024, 'Modern Engineering', 'Software and Robotics Engineering Intern. Programmed a UR5 robot arm in Python, with OpenCV for camera-guided stacking', '5 months', '/resume/', None),
-  (2023, 'Tsinghua University', 'AI Research Assistant. Lip-sync research on Wav2Lip', 'Summer 2023', '/resume/', None),
+  (2023, 'Tsinghua University', 'AI Research Assistant. Lip-sync research on Wav2Lip', '1 summer', '/resume/', None),
 ]) + '        </ol>', 1)
 home = home[:_at] + _exp + _work + NOW_SEC + home[_at:]
 home = home.replace('<a class="hp-row" href="/tethos/">', '<a class="hp-row" href="/tethos/" data-peek="/media/work/peek/tethos.webp">')

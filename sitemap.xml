@@ -17,10 +17,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://davidliu.work/quick/</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://davidliu.work/hobbies/</loc>
     <priority>0.8</priority>
   </url>

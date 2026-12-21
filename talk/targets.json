@@ -11,7 +11,7 @@
   },
   "email": {
     "page": "/",
-    "sel": "a[aria-label='Email']",
+    "sel": "a[href^='mailto:']",
     "about": "my email, on the home page and at the bottom of the messages page"
   },
   "current": {
@@ -26,22 +26,22 @@
   },
   "resume-door": {
     "page": "/",
-    "sel": ".doors a[href='/resume/']",
-    "about": "the Resume link on the home page"
+    "sel": ".hp-acts a[href='/resume-swe.pdf']",
+    "about": "the resume PDF link on the home page"
   },
   "github": {
     "page": "/",
-    "sel": "a[aria-label='GitHub']",
+    "sel": ".hp-acts a[href='https://github.com/dahan8473']",
     "about": "my GitHub, on the home page"
   },
   "linkedin": {
     "page": "/",
-    "sel": "a[aria-label='LinkedIn']",
+    "sel": ".hp-acts a[href*='linkedin.com']",
     "about": "my LinkedIn, on the home page"
   },
   "x": {
     "page": "/",
-    "sel": "a[aria-label='X']",
+    "sel": ".hp-links a[href='https://x.com/davidliu8473']",
     "about": "my X account, on the home page"
   },
   "contact": {
@@ -292,12 +292,7 @@
   "tethos-clients": {
     "page": "/tethos/",
     "sel": "[data-t='tethos-clients']",
-    "about": "Tethos page, client work entry"
-  },
-  "tethos-stack": {
-    "page": "/tethos/",
-    "sel": "[data-t='tethos-stack']",
-    "about": "Tethos page, tech stack section"
+    "about": "Tethos page, client work section"
   },
   "tethos-site": {
     "page": "/tethos/",

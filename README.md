@@ -203,7 +203,7 @@ The admin portal is a private page on the Vercel domain at `/admin` (davidliu.wo
 
 | Path | What's in it |
 |---|---|
-| `index.html`, `resume/`, `projects/`, `hobbies/`, `brain/`, `notes/` | The pages |
+| `index.html`, `resume/`, `projects/`, `hobbies/`, `soul/` (volunteering), `brain/`, `notes/`, `messages/`, `privacy/` | The pages |
 | `tethos/`, `dashboard/`, `rag/`, `kunlun/` | Case studies |
 | `styles.css` | The whole site's styles. One typeface, hierarchy by opacity. |
 | `site.js` | Page swaps, the guitar player, resume notes, hover photos, the note wall, the brain map, the things to do (`FINDS`) |
@@ -211,7 +211,7 @@ The admin portal is a private page on the Vercel domain at `/admin` (davidliu.wo
 | `LINES` in `talk/talk.js` | Every line the head says on its own |
 | `talk/targets.json` | Everything the head can point at |
 | `brain/` | The second brain page. `map.json` is the graph, `graph.json` the synced notes |
-| `tools/build.py` | Writes the pages (home, resume, projects, every hobby, brain, notes). Edit it, then `python3 tools/build.py` |
+| `tools/build.py` | Writes every page except the case studies, and keeps their nav, footer and asset versions in step. Edit it, then `python3 tools/build.py` |
 | `tools/brain/sync.mjs` | Condenses my Obsidian notes into the second brain |
 | `api/chat.js` | The conversation: Jev and the brain together, streamed; drafts and warm-ups |
 | `api/decide.js` | Jev picks the head's next move |

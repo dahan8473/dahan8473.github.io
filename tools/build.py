@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 88, 23, 53, 76
+V_CSS, V_TALKCSS, V_JS, V_TALK = 88, 23, 53, 77
 V_TRACK = 2
 V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -184,7 +184,6 @@ WON = lambda k, t: f'<span class="hp-t tag-{k}">{t}</span>'
 NOW_ROWS = [
   (2026, 'Tethos Island', 'A multiplayer browser game for Tethos members, built solo', 'Game, server, art', '/projects/#tethos-platform', 'tethos-platform'),
   (2026, 'Wren', 'My startup: a small nonprofit, run from one place', 'Opens January', '/projects/#wren', 'wren'),
-  (2026, 'Tethotchi', 'A virtual pet keychain shaped like a tiny CRT TV', 'First five units next', '/projects/#tethotchi', 'tethotchi'),
   (2026, 'Kunlun', 'My clothing brand, built on Chinese mythology', 'Pre-launch', '/projects/#kunlun', 'kunlun'),
 ]
 WORK_ROWS = [
@@ -445,10 +444,10 @@ projects += proj('hackthenorth', 'Among Us IRL', 'Hack the North 2026', 'Real-li
   [ext('https://github.com/dahan8473/htn-amongus', 'GitHub'), ext('https://devpost.com/software/among-us-lbrwjk', 'Devpost'), ext('https://wygo.world/f26-socratica-eot', 'Socratica')],
   img('/media/work/htn-badges.webp', 'Two Hack the North badges running Among Us', 1000, 750))
 projects += proj('tethotchi', 'Tethotchi', '2026, Tethos merch', 'A virtual pet keychain shaped like a tiny CRT TV.',
-  "The plan: you feed it, it grows, it visits other Tethotchis over Bluetooth, and it dies if you forget about it. The board and the case are both code: change one layout file and the PCB, the case, the collision check and the factory files all follow. I designed it with a team of Claude Code agents I run. The render is generated from the CAD; the first five units are next.",
+  "The plan: you feed it, it grows, it visits other Tethotchis over Bluetooth, and it dies if you forget about it. The board and the case are both code: change one layout file and the PCB, the case, the collision check and the factory files all follow. I designed it with a team of Claude Code agents I run. The render is generated from the CAD. I stopped before any units were made.",
   'Python · KiCad · build123d · Zephyr · nRF52832 · Web Bluetooth',
   [ext('https://github.com/dahan8473/tethos-port', 'GitHub')],
-  img('/media/work/tethotchi/hero.webp', 'Render of the Tethotchi, a clear CRT TV keychain with a pixel smiley on its screen', 1024, 1024), status='building')
+  img('/media/work/tethotchi/hero.webp', 'Render of the Tethotchi, a clear CRT TV keychain with a pixel smiley on its screen', 1024, 1024))
 projects += proj('biopilot', 'biopilot', '2nd, TELUS AI', 'Drone footage in, crop-health maps out.',
   'YOLOv8 wheat-head detection, per-cell health scores, and heatmaps you can compare run to run. Won $5,000 at TELUS AI at the Edge of Innovation.',
   'React · TypeScript · Vite · FastAPI · YOLOv8 · deck.gl · MapLibre',
@@ -543,12 +542,12 @@ PROJ_MORE = {
                'Next: the firmware on Zephyr (the pet loop, visits between pets, sync and updates from a web page over Web Bluetooth). It is an early scaffold for now.'],
     'story': 'Tethos merch you have to keep alive. The first run is five, with numbered backs, from 1/5 to 5/5.',
     'shots': [
-      {'src': '/media/work/tethotchi/hero.webp', 'thumb': '/media/work/tethotchi/hero-s.webp', 'w': 1024, 'h': 1024, 'caption': 'Render generated from the CAD (GPT Image 2). Real units are still being built.'},
+      {'src': '/media/work/tethotchi/hero.webp', 'thumb': '/media/work/tethotchi/hero-s.webp', 'w': 1024, 'h': 1024, 'caption': 'Render generated from the CAD (GPT Image 2). No real units were made.'},
       {'src': '/media/work/tethotchi/pcb-top.webp', 'thumb': '/media/work/tethotchi/pcb-top-s.webp', 'w': 1400, 'h': 1129, 'caption': 'The screen side of the board, with its art'},
       {'src': '/media/work/tethotchi/pcb-bottom.webp', 'thumb': '/media/work/tethotchi/pcb-bottom-s.webp', 'w': 1400, 'h': 1129, 'caption': 'The battery side: the Bluetooth module, the coin cell and the rest'},
       {'src': '/media/work/tethotchi/case.webp', 'thumb': '/media/work/tethotchi/case-s.webp', 'w': 1800, 'h': 615, 'caption': 'The case assembled, exploded, and cut through the battery'},
       {'src': '/media/work/tethotchi/cad.webp', 'thumb': '/media/work/tethotchi/cad-s.webp', 'w': 1800, 'h': 615, 'caption': 'The CAD from the front, back and side'},
-      {'src': '/media/work/tethotchi/backs.webp', 'thumb': '/media/work/tethotchi/backs-s.webp', 'w': 1600, 'h': 729, 'caption': 'Numbered backs for the first run of five'},
+      {'src': '/media/work/tethotchi/backs.webp', 'thumb': '/media/work/tethotchi/backs-s.webp', 'w': 1600, 'h': 729, 'caption': 'Numbered backs, planned for a first run of five'},
     ],
   },
   'biopilot': {

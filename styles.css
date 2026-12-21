@@ -995,6 +995,11 @@ body:has(.rl, .mt-over, .climb-wall, .bring) .play-now { visibility: hidden; }
 .hp-t { color: var(--t2); }
 .hp-t::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--c); vertical-align: 0.12em; }
 @media (hover: hover) { a.hp-row:hover .hp-n { color: var(--accent); } }
+/* Point at a row and its picture floats beside the cursor. */
+.hp-peek { position: fixed; left: 0; top: 0; z-index: 40; width: 280px; border-radius: 10px; overflow: hidden; background: var(--fill); box-shadow: 0 0 0 1px var(--rule), 0 18px 48px -12px rgba(0, 0, 0, 0.45); pointer-events: none; opacity: 0; transform: translate3d(var(--px, 0), var(--py, 0), 0) scale(.96); transition: opacity 160ms ease, transform 160ms ease; will-change: transform; }
+.hp-peek.on { opacity: 1; transform: translate3d(var(--px, 0), var(--py, 0), 0); }
+.hp-peek img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .hp-peek, .hp-peek.on { transition: opacity 120ms ease; } }
 .hp-more { margin-top: 24px; color: var(--t3); }
 .hp-more .ln { color: var(--t3); } .hp-more .ln:hover { color: var(--accent); }
 .hp-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }

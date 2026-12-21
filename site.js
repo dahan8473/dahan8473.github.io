@@ -1520,6 +1520,67 @@
   document.addEventListener('mouseover', tipOn);
   document.addEventListener('mouseout', tipOff);
 
+  // ---- Home rows: a picture beside the cursor --------------------------------------
+  // Only with a real mouse. It trails the pointer a little, sits to the right of
+  // it and flips left near the edge.
+  var peek = null, peekRow = null, peekX = 0, peekY = 0, peekRaf = 0, peekAt = null;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  function peekBox() {
+    if (peek && document.body.contains(peek)) return peek;
+    peek = document.createElement('div');
+    peek.className = 'hp-peek';
+    peek.setAttribute('aria-hidden', 'true');
+    peek.appendChild(document.createElement('img'));
+    document.body.appendChild(peek);
+    return peek;
+  }
+  function peekMove() {
+    peekRaf = 0;
+    if (!peek || !peekAt) return;
+    var w = peek.offsetWidth, h = peek.offsetHeight || 180;
+    var tx = peekX + 28 + w > innerWidth - 12 ? peekX - 28 - w : peekX + 28;
+    var ty = Math.min(Math.max(peekY - h / 2, 12), innerHeight - h - 12);
+    var k = still.matches ? 1 : 0.22;
+    peekAt.x += (tx - peekAt.x) * k;
+    peekAt.y += (ty - peekAt.y) * k;
+    peek.style.setProperty('--px', peekAt.x.toFixed(1) + 'px');
+    peek.style.setProperty('--py', peekAt.y.toFixed(1) + 'px');
+    if (Math.abs(tx - peekAt.x) > 0.5 || Math.abs(ty - peekAt.y) > 0.5) peekRaf = requestAnimationFrame(peekMove);
+  }
+  function peekOff() {
+    peekRow = null;
+    if (peek) peek.classList.remove('on');
+  }
+  document.addEventListener('pointerover', function (e) {
+    if (!fine.matches || e.pointerType !== 'mouse') return;
+    var row = e.target.closest && e.target.closest('[data-peek]');
+    if (row === peekRow) return;
+    if (!row) { peekOff(); return; }
+    // The first row pointed at warms every picture in the list.
+    var list = row.closest('main');
+    if (list && !list.dataset.peeked) {
+      list.dataset.peeked = '1';
+      list.querySelectorAll('[data-peek]').forEach(function (r) { new Image().src = r.getAttribute('data-peek'); });
+    }
+    var box = peekBox(), img = box.firstChild, src = row.getAttribute('data-peek');
+    if (img.getAttribute('src') !== src) img.src = src;
+    var fresh = !peekRow;
+    peekRow = row;
+    peekX = e.clientX; peekY = e.clientY;
+    if (fresh || !peekAt) { peekAt = { x: peekX + 28, y: peekY - 90 }; }
+    box.classList.add('on');
+    if (!peekRaf) peekRaf = requestAnimationFrame(peekMove);
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!peekRow) return;
+    peekX = e.clientX; peekY = e.clientY;
+    if (!peekRaf) peekRaf = requestAnimationFrame(peekMove);
+  }, { passive: true });
+  addEventListener('scroll', peekOff, { passive: true });
+  document.addEventListener('dl:page', peekOff);
+  document.addEventListener('pointerdown', peekOff);
+
   // A click on one opens its pop-up over the page. A new-tab click still gets
   // the page. Outside, the cross and Escape all close it.
   document.addEventListener('click', function (e) {

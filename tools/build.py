@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 86, 23, 52, 76
+V_CSS, V_TALKCSS, V_JS, V_TALK = 91, 23, 53, 77
 V_TRACK = 2
 V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -170,6 +170,52 @@ def link(href, text):
 # ---- Home -------------------------------------------------------------------
 
 home = '      <section class="hp-hero" data-t="now" aria-labelledby="hp-h">\n        <h1 id="hp-h" class="hp-say">Software engineer at Western. Sixteen months at J.D.&nbsp;Power, founder of Tethos, first place at Hack the North.</h1>\n        <div class="hp-sub">\n          <p>I\'m looking for a <em>software engineering internship for Summer 2027</em>. I\'m a serial builder, so most of my weird ideas end up shipped. The floating head is an AI version of me; ask it anything.</p>\n          <p class="hp-acts"><a class="ln" href="/resume-swe.pdf">Resume (PDF)</a><a class="ln" href="mailto:davidliu8473@gmail.com">Email</a><a class="ln out" href="https://github.com/dahan8473">GitHub</a><a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves">LinkedIn</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec" id="work" data-t="work" aria-labelledby="work-h">\n        <h2 id="work-h">Work</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><a class="hp-row" href="/projects/#hackthenorth"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Among Us IRL</span><span class="hp-l">Real-life Among Us on Hack the North badges</span></span><span class="hp-r"><span class="hp-t tag-won">1st, Hack the North</span></span></a></li>\n          <li><a class="hp-row" href="/projects/#biopilot"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">biopilot</span><span class="hp-l">Drone footage in, crop-health maps out</span></span><span class="hp-r"><span class="hp-t tag-placed">2nd, TELUS AI</span></span></a></li>\n          <li><a class="hp-row" href="/projects/#tethos-platform"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Tethos Island</span><span class="hp-l">A multiplayer browser game for Tethos members, built solo</span></span><span class="hp-r">Game, server, art</span></a></li>\n          <li><a class="hp-row" href="/projects/#wren"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Wren</span><span class="hp-l">My startup: a small nonprofit, run from one place</span></span><span class="hp-r">Opens January</span></a></li>\n          <li><a class="hp-row" href="/projects/#this-site"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">davidliu.work</span><span class="hp-l">This site, and the AI head that talks like me</span></span><span class="hp-r">Live</span></a></li>\n          <li><a class="hp-row" href="/projects/#wec"><span class="hp-y">2024</span><span class="hp-w"><span class="hp-n">WEC 2024</span><span class="hp-l">Our Western Engineering Competition entry, in Unity</span></span><span class="hp-r"><span class="hp-t tag-placed">Finalist</span></span></a></li>\n        </ol>\n        <p class="hp-more"><a class="ln" href="/projects/">All 20 projects &#8594;</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec" id="experience" data-t="experience" aria-labelledby="experience-h">\n        <h2 id="experience-h">Experience</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><a class="hp-row" href="/resume/"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">J.D. Power</span><span class="hp-l">Software Engineering Intern. Java, Spring Boot and Kubernetes across five Stellantis brands</span></span><span class="hp-r">16 months</span></a></li>\n          <li><a class="hp-row" href="/tethos/"><span class="hp-y">2024</span><span class="hp-w"><span class="hp-n">Tethos</span><span class="hp-l">Founder and President. 100+ student developers building free software for nonprofits</span></span><span class="hp-r">$500k+ saved</span></a></li>\n        </ol>\n        <p class="hp-more">Also top 5 at UofTHacks. <a class="ln" href="/resume/">Full resume &#8594;</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec" id="soul" data-t="soul" aria-labelledby="soul-h">\n        <h2 id="soul-h">Soul</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><div class="hp-row"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Hack Western</span><span class="hp-l">Mentor</span></span><span class="hp-r">Nov 2026</span></div></li>\n          <li><a class="hp-row" href="/soul/#commonground"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Common Ground</span><span class="hp-l">Made sandwiches for people experiencing homelessness, with Tethos</span></span><span class="hp-r">Nov 2026</span></a></li>\n          <li><a class="hp-row" href="/soul/#certificates"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Web Summit</span><span class="hp-l">Volunteer, two years running</span></span><span class="hp-r">2025, 2026</span></a></li>\n          <li><div class="hp-row"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Ignition Hacks</span><span class="hp-l">Judge</span></span><span class="hp-r">Aug 2025</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2023</span><span class="hp-w"><span class="hp-n">Western Founders Network</span><span class="hp-l">Vice President of Education, before that Director of Education</span></span><span class="hp-r">9 months</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2022</span><span class="hp-w"><span class="hp-n">Western Engineering Satellite Team</span><span class="hp-l">Command and Data Handling Developer, cFS and C</span></span><span class="hp-r">1 year</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2020</span><span class="hp-w"><span class="hp-n">Sunshine Band Club</span><span class="hp-l">Founder</span></span><span class="hp-r">3 years</span></div></li>\n        </ol>\n        <p class="hp-more"><a class="ln" href="/soul/">Photos from Common Ground &#8594;</a></p>\n        </div>\n      </section>\n\n      <section class="hp-sec hp-else" data-t="contact" aria-labelledby="else-h">\n        <h2 id="else-h">Elsewhere</h2>\n        <div class="hp-body">\n          <p class="hp-links"><a class="ln" href="/hobbies/">Hobbies</a><a class="ln" href="/brain/">Second brain</a><a class="ln" href="/notes/">Notes wall</a><a class="ln" href="/messages/">Message me</a><a class="ln out" href="https://x.com/davidliu8473">X</a></p>\n        </div>\n      </section>\n'
+
+# Home rows: (year, name, line, right, link, peek picture). Pointing at a row
+# floats its picture beside the cursor (site.js, peek).
+def hp_rows(rows):
+    out = ''
+    for y, n, l, r, href, peek in rows:
+        tag = 'a' if href else 'div'
+        attrs = (f' href="{href}"' if href else '') + (f' data-peek="/media/work/peek/{peek}.webp"' if peek else '')
+        out += f'          <li><{tag} class="hp-row"{attrs}><span class="hp-y">{y}</span><span class="hp-w"><span class="hp-n">{n}</span><span class="hp-l">{l}</span></span><span class="hp-r">{r}</span></{tag}></li>\n'
+    return out
+WON = lambda k, t: f'<span class="hp-t tag-{k}">{t}</span>'
+NOW_ROWS = [
+  (2027, 'NUS', 'Exchange in Singapore, studying computer science', 'Starts January', None, None),
+  (2026, 'Tethos Island', 'A multiplayer browser game for Tethos members, built solo', 'Building', '/projects/#tethos-platform', 'tethos-platform'),
+  (2026, 'Wren', 'My startup: a small nonprofit, run from one place', 'Opens January', '/projects/#wren', 'wren'),
+  (2026, 'Kunlun', 'My clothing brand, built on Chinese mythology', 'Pre-launch', '/projects/#kunlun', 'kunlun'),
+]
+WORK_ROWS = [
+  (2026, 'Among Us IRL', 'Real-life Among Us on Hack the North badges', WON('won', '1st, Hack the North'), '/projects/#hackthenorth', 'hackthenorth'),
+  (2026, 'biopilot', 'Drone footage in, crop-health maps out', WON('placed', '2nd, TELUS AI'), '/projects/#biopilot', 'biopilot'),
+  (2026, 'davidliu.work', 'This site, and the AI head that talks like me', '', '/projects/#this-site', 'this-site'),
+  (2026, 'snake-and-commits', 'Your contribution graph as a game of Snake', '', '/projects/#snake', None),
+  (2024, 'WEC 2024', 'Our Western Engineering Competition entry, in Unity', WON('placed', 'Finalist, WEC'), '/projects/#wec', None),
+]
+NOW_SEC = ('      <section class="hp-sec" id="now" data-t="current" aria-labelledby="now-h">\n        <h2 id="now-h">Now</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n'
+           + hp_rows(NOW_ROWS) + '        </ol>\n        </div>\n      </section>\n\n')
+_w0 = home.index('<section class="hp-sec" id="work"')
+_l0, _l1 = home.index('<ol class="hp-list">', _w0), home.index('</ol>', _w0)
+home = home[:_l0] + '<ol class="hp-list">\n' + hp_rows(WORK_ROWS) + '        ' + home[_l1:]
+_s0 = home.index('      <section class="hp-sec" id="soul"')
+home = home[:_s0] + home[home.index('</section>\n\n', _s0) + len('</section>\n\n'):]
+# Order: Experience (jobs), Projects, then Now.
+def _cut(h, sid):
+    i = h.index(f'      <section class="hp-sec" id="{sid}"')
+    j = h.index('</section>\n\n', i) + len('</section>\n\n')
+    return h[:i] + h[j:], h[i:j], i
+home, _work, _at = _cut(home, 'work')
+home, _exp, _ = _cut(home, 'experience')
+_work = _work.replace('<h2 id="work-h">Work</h2>', '<h2 id="work-h">Projects</h2>')
+_exp = _exp.replace('<p class="hp-more">Also top 5 at UofTHacks. <a', '<p class="hp-more"><a').replace('<span class="hp-r">$500k+ saved</span>', '<span class="hp-r">2+ years</span>')
+_exp = _exp.replace('        </ol>', hp_rows([
+  (2024, 'Modern Engineering', 'Software and Robotics Engineering Intern. Programmed a UR5 robot arm in Python, with OpenCV for camera-guided stacking', '5 months', '/resume/', None),
+  (2023, 'Tsinghua University', 'AI Research Assistant. Lip-sync research on Wav2Lip', '1 summer', '/resume/', None),
+]) + '        </ol>', 1)
+home = home[:_at] + _exp + _work + NOW_SEC + home[_at:]
+home = home.replace('<a class="hp-row" href="/tethos/">', '<a class="hp-row" href="/tethos/" data-peek="/media/work/peek/tethos.webp">')
 write('index.html', page('/', 'David Liu', 'Software engineering at Western. Founder of Tethos, a nonprofit where 100+ student developers have built free software for nonprofits. 16 months as a software engineering intern at J.D. Power.', home, 'home', cls='home', ld=True))
 
 
@@ -412,10 +458,10 @@ projects += proj('hackthenorth', 'Among Us IRL', 'Hack the North 2026', 'Real-li
   [ext('https://github.com/dahan8473/htn-amongus', 'GitHub'), ext('https://devpost.com/software/among-us-lbrwjk', 'Devpost'), ext('https://wygo.world/f26-socratica-eot', 'Socratica')],
   img('/media/work/htn-badges.webp', 'Two Hack the North badges running Among Us', 1000, 750))
 projects += proj('tethotchi', 'Tethotchi', '2026, Tethos merch', 'A virtual pet keychain shaped like a tiny CRT TV.',
-  "The plan: you feed it, it grows, it visits other Tethotchis over Bluetooth, and it dies if you forget about it. The board and the case are both code: change one layout file and the PCB, the case, the collision check and the factory files all follow. I designed it with a team of Claude Code agents I run. The render is generated from the CAD; the first five units are next.",
+  "The plan: you feed it, it grows, it visits other Tethotchis over Bluetooth, and it dies if you forget about it. The board and the case are both code: change one layout file and the PCB, the case, the collision check and the factory files all follow. I designed it with a team of Claude Code agents I run. The render is generated from the CAD. I stopped before any units were made.",
   'Python · KiCad · build123d · Zephyr · nRF52832 · Web Bluetooth',
   [ext('https://github.com/dahan8473/tethos-port', 'GitHub')],
-  img('/media/work/tethotchi/hero.webp', 'Render of the Tethotchi, a clear CRT TV keychain with a pixel smiley on its screen', 1024, 1024), status='building')
+  img('/media/work/tethotchi/hero.webp', 'Render of the Tethotchi, a clear CRT TV keychain with a pixel smiley on its screen', 1024, 1024))
 projects += proj('biopilot', 'biopilot', '2nd, TELUS AI', 'Drone footage in, crop-health maps out.',
   'YOLOv8 wheat-head detection, per-cell health scores, and heatmaps you can compare run to run. Won $5,000 at TELUS AI at the Edge of Innovation.',
   'React · TypeScript · Vite · FastAPI · YOLOv8 · deck.gl · MapLibre',
@@ -425,7 +471,7 @@ projects += proj('kunlun', 'Kunlun', '2026', 'A clothing brand built on Chinese 
   'Traditional Chinese and English run side by side as two voices. I built the bilingual design system and the storefront. Pre-launch.',
   'Next.js · React · Tailwind · Stripe · Supabase · Resend',
   [link('/kunlun/', 'Case study')],
-  img('/media/work/kunlun-liangfeng.webp', 'Kunlun storefront: 涼風, Liangfeng, Cool Wind', 1400, 876), ' ink')
+  img('/media/work/kunlun-pieces.webp', 'Two Kunlun pieces in CLO 3D: the Kaiming jacket and the Zhulong zip', 1600, 1000), ' ink')
 projects += proj('dejaview', 'deja-view', 'Hackathon, 2026', 'The media you watch in, furniture in a 3D scan of your room out.',
   'It scrapes the media you watch, finds furniture you like, and places it in a virtual 3D scan of your room. Pretty dystopian, I know. Team of four.',
   'Next.js · FastAPI · OpenAI · Gemini · Replicate Trellis · Cloudflare R2',
@@ -510,12 +556,12 @@ PROJ_MORE = {
                'Next: the firmware on Zephyr (the pet loop, visits between pets, sync and updates from a web page over Web Bluetooth). It is an early scaffold for now.'],
     'story': 'Tethos merch you have to keep alive. The first run is five, with numbered backs, from 1/5 to 5/5.',
     'shots': [
-      {'src': '/media/work/tethotchi/hero.webp', 'thumb': '/media/work/tethotchi/hero-s.webp', 'w': 1024, 'h': 1024, 'caption': 'Render generated from the CAD (GPT Image 2). Real units are still being built.'},
+      {'src': '/media/work/tethotchi/hero.webp', 'thumb': '/media/work/tethotchi/hero-s.webp', 'w': 1024, 'h': 1024, 'caption': 'Render generated from the CAD (GPT Image 2). No real units were made.'},
       {'src': '/media/work/tethotchi/pcb-top.webp', 'thumb': '/media/work/tethotchi/pcb-top-s.webp', 'w': 1400, 'h': 1129, 'caption': 'The screen side of the board, with its art'},
       {'src': '/media/work/tethotchi/pcb-bottom.webp', 'thumb': '/media/work/tethotchi/pcb-bottom-s.webp', 'w': 1400, 'h': 1129, 'caption': 'The battery side: the Bluetooth module, the coin cell and the rest'},
       {'src': '/media/work/tethotchi/case.webp', 'thumb': '/media/work/tethotchi/case-s.webp', 'w': 1800, 'h': 615, 'caption': 'The case assembled, exploded, and cut through the battery'},
       {'src': '/media/work/tethotchi/cad.webp', 'thumb': '/media/work/tethotchi/cad-s.webp', 'w': 1800, 'h': 615, 'caption': 'The CAD from the front, back and side'},
-      {'src': '/media/work/tethotchi/backs.webp', 'thumb': '/media/work/tethotchi/backs-s.webp', 'w': 1600, 'h': 729, 'caption': 'Numbered backs for the first run of five'},
+      {'src': '/media/work/tethotchi/backs.webp', 'thumb': '/media/work/tethotchi/backs-s.webp', 'w': 1600, 'h': 729, 'caption': 'Numbered backs, planned for a first run of five'},
     ],
   },
   'biopilot': {
@@ -685,14 +731,14 @@ GROUPS = [
   ], [('climbing', 'Rock climbing'), ('swimming', 'Swimming'), ('cycling', 'Cycling'), ('speed-skating', 'Speed skating')]),
   ('Mind', [
     ('travel', 'Travel', 'China, Korea, Europe, the US, and Canada coast to coast.', None),
-    ('fashion', 'Fashion', 'Kunlun, my clothing brand built on Chinese mythology. Dropping soon.', '/media/work/kunlun-liangfeng.webp'),
+    ('fashion', 'Fashion', 'Kunlun, my clothing brand built on Chinese mythology. Dropping soon.', None),
     ('lumosity', 'Lumosity', 'Every morning, religiously. Play my three favourites and try to beat me.', None),
   ], [('chess', 'Chess'), ('video', 'Video production')]),
   ('Soul', [
     ('guitar', 'Classical guitar', 'Competed nationally, played Carnegie Hall. Four recordings.', None),
     ('photography', 'Photography', 'Fujifilm X-T200 and Sony A7R II.', None),
     ('watercolor', 'Watercolor', 'A koi pond in watercolor. Tilt the paper.', None),
-  ], [('meowmeow', 'Meowmeow')]),
+  ], [('volunteering', 'Volunteering'), ('meowmeow', 'Meowmeow')]),
 ]
 # The small hobbies: hovering one shows a picture, when there is one, and a
 # line. (src or None, line) The pictures load the
@@ -705,6 +751,7 @@ TIPS = {
   'speed-skating': (None, "My main sport growing up. 1st at BC provincials in my youth group, in the 100m, 200m, 400m and 1000m."),
   'chess': ('/media/chess/with-friends.webp', '<b class="tip-stat"><a href="https://www.chess.com/member/davidl8473" target="_blank" rel="noopener">1727 rapid on chess.com</a></b>2nd at BC provincials in my youth group. I still play for fun with friends.'),
   'video': ({'video': '/media/video/reels-teaser.mp4', 'poster': '/media/video/reels-teaser.webp'}, "Reels I make for Tethos."),
+  'volunteering': ('/media/soul/commonground-team.webp', "Making sandwiches with Common Ground, mentoring at Hack Western, and two years at Web Summit."),
   'meowmeow': (['/media/life/meowmeow-sleep.webp', '/media/life/meowmeow-belly.webp', '/media/life/meowmeow-stairs.webp'], "My cat. She's always chudding around. Here she comes."),
 }
 CYCLING = [
@@ -720,13 +767,17 @@ POPS = {
   'cycling': {'pics': [('/media/cycling/me-and-the-bike.webp', 'David standing with his matte black track bike at night, outside Alumni Hall at Western')], 'text': CYCLING, 'go': 'See it in 3D'},
   'chess': {'pics': [('/media/chess/with-friends.webp', 'A friend thinking over a wooden chess board'), ('/media/chess/outside.webp', "An outdoor game on a green roll-up board, seen from David's side")], 'text': ['2nd at BC provincials in my youth group. I still play for fun with friends, and I\'m <a class="ln" href="https://www.chess.com/member/davidl8473" target="_blank" rel="noopener">1727 rapid on chess.com</a>.'], 'go': 'Play me'},
   'video': {'go': 'Watch the reels'},
+  'volunteering': {'pics': [('/media/soul/commonground-team.webp', 'About twenty Tethos members in navy hoodies in a kitchen behind bins of sandwiches'), ('/media/soul/commonground-sandwiches.webp', 'Bins full of wrapped sandwiches on a kitchen floor'), ('/media/soul/commonground-handing-out.webp', 'Tethos members beside a Common Ground volunteer handing sandwiches out of a bin in a parking lot')], 'lead': True,
+    'text': ['In November a group of us from Tethos made sandwiches and handed them out with Common Ground to people experiencing homelessness in London.', 'I also mentored at Hack Western, judged Ignition Hacks and volunteered at Web Summit two years running.'], 'go': 'See all of it'},
   'meowmeow': {'pics': CAT, 'text': ["My cat. She's always chudding around."]},
 }
 # No page at all, just the hover card and the pop-up. The rest keep their pages (the head
 # and the previous / next links still go there).
 NOPAGE = {'swimming', 'speed-skating'}
+# Its page isn't a hobby page.
+PAGE_AT = {'volunteering': '/soul/'}
 # Page order, for previous and next.
-HOBBIES = [h[:2] for _, rows, more in GROUPS for h in rows + more if h[0] not in NOPAGE]
+HOBBIES = [h[:2] for _, rows, more in GROUPS for h in rows + more if h[0] not in NOPAGE and h[0] not in PAGE_AT]
 DT = {'muay-thai': 'muaythai'}
 
 hob = '''      <header class="doc-head">
@@ -756,6 +807,7 @@ pops = ''
 for label, rows, more in GROUPS:
     def also(slug, name):
         src, line = TIPS[slug]
+        page_url = PAGE_AT.get(slug, f'/hobbies/{slug}/')
         if isinstance(src, dict):
             pic = f'<video class="tip-video" data-src="{src["video"]}" data-poster="{src["poster"]}" muted loop playsinline preload="none"></video>'
         elif isinstance(src, list):
@@ -764,18 +816,19 @@ for label, rows, more in GROUPS:
             pic = f'<img data-src="{src}" alt="" decoding="async">' if src else ''
         # Both open the pop-up. With a page it's a link, for a new tab.
         mini = (f'<button class="hob-mini" type="button" data-pop="{slug}">{name}</button>' if slug in NOPAGE
-                else f'<a class="hob-mini" href="/hobbies/{slug}/" data-pop="{slug}">{name}</a>')
+                else f'<a class="hob-mini" href="{page_url}" data-pop="{slug}">{name}</a>')
         return f'<span class="hob-tip" data-t="{slug}">{mini}<span class="hob-tip-card" role="tooltip">{pic}<span>{line}</span></span></span>'
     def pop(slug, name):
         o = POPS.get(slug, {})
         src, line = TIPS[slug]
+        page_url = PAGE_AT.get(slug, f'/hobbies/{slug}/')
         media = ''
         if slug == 'video':
             media = f'<video class="pop-clip" src="{src["video"]}" poster="{src["poster"]}" muted loop playsinline preload="none"></video>'
         elif o.get('pics'):
-            media = f'<div class="pop-pics n{len(o["pics"])}">' + ''.join(f'<img src="{s}" alt="{a}" loading="lazy" decoding="async">' for s, a in o['pics']) + '</div>'
+            media = f'<div class="pop-pics {"lead" if o.get("lead") else "n" + str(len(o["pics"]))}">' + ''.join(f'<img src="{s}" alt="{a}" loading="lazy" decoding="async">' for s, a in o['pics']) + '</div>'
         text = ''.join(f'<p>{t}</p>' for t in o.get('text', [line]))
-        go = f'<p><a class="ln" href="/hobbies/{slug}/">{o["go"]}</a></p>' if o.get('go') else ''
+        go = f'<p><a class="ln" href="{page_url}">{o["go"]}</a></p>' if o.get('go') else ''
         return (f'        <dialog class="hob-pop{"" if media else " short"}" id="pop-{slug}" aria-labelledby="pop-{slug}-h"><div class="pop-in">'
                 f'<header><h2 id="pop-{slug}-h">{name}</h2><button class="pop-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>'
                 f'{media}<div class="pop-text">{text}{go}</div></div></dialog>\n')

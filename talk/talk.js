@@ -193,7 +193,7 @@
       'tethos-platform': "i built this whole game solo. the title screen is live at play.tethos.ca, it's whatever time it is in london rn",
       hackthenorth: 'ooo this was my first hardware hackathon! it was really fun running around at night testing it with my teammates',
       'this-site': "that's me! well, the site i live on. ask me how i reply so fast",
-      tethotchi: 'a tiny tv keychain pet for tethos merch. the board and the case are all code, first five are getting built next',
+      tethotchi: 'a tiny tv keychain pet for tethos merch. the board and the case are all code. i stopped before any got built',
       biopilot: 'this was the first hackathon i won!',
       wren: "my startup! everything a small nonprofit runs on, in one place, and you just ask it in plain words. opens january 1",
       kunlun: "my clothing brand. i'm still working on the pieces for the first drop rn",

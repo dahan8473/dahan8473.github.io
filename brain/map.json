@@ -74,6 +74,28 @@
           ]
         },
         {
+          "t": "Wren (my startup)",
+          "id": "wren",
+          "c": [
+            {
+              "t": "For small nonprofits"
+            },
+            {
+              "t": "People, money, grants, website"
+            },
+            {
+              "t": "Ask in plain words",
+              "id": "wr-ask"
+            },
+            {
+              "t": "A person approves every change"
+            },
+            {
+              "t": "Opens January"
+            }
+          ]
+        },
+        {
           "t": "Among Us IRL",
           "id": "among-us-irl",
           "c": [
@@ -510,6 +532,21 @@
               ]
             }
           ]
+        },
+        {
+          "t": "NUS exchange",
+          "id": "nus",
+          "c": [
+            {
+              "t": "Singapore"
+            },
+            {
+              "t": "Computer science"
+            },
+            {
+              "t": "Jan to May 2027"
+            }
+          ]
         }
       ]
     },
@@ -868,8 +905,44 @@
           "id": "cursed-traveler"
         },
         {
-          "t": "Web Summit side door",
-          "id": "web-summit-side-door"
+          "t": "2,000 secrets",
+          "id": "2000-secrets"
+        },
+        {
+          "t": "A studio of one",
+          "id": "a-studio-of-one"
+        },
+        {
+          "t": "AI made me fast, not deep",
+          "id": "ai-made-me-fast-not-deep"
+        },
+        {
+          "t": "Earning the word engineer",
+          "id": "earning-the-word-engineer"
+        },
+        {
+          "t": "Free coins for anyone who looked",
+          "id": "free-coins-for-anyone-who-looked"
+        },
+        {
+          "t": "I cloned myself",
+          "id": "i-cloned-myself"
+        },
+        {
+          "t": "Notion since high school",
+          "id": "notion-since-high-school"
+        },
+        {
+          "t": "Sixteen months remote",
+          "id": "sixteen-months-remote"
+        },
+        {
+          "t": "The special character",
+          "id": "the-special-character"
+        },
+        {
+          "t": "Word vomit to Obsidian",
+          "id": "word-vomit-to-obsidian"
         }
       ]
     },
@@ -1378,6 +1451,66 @@
     [
       "ev-words",
       "site-head"
+    ],
+    [
+      "2000-secrets",
+      "jd-power"
+    ],
+    [
+      "sixteen-months-remote",
+      "jd-power"
+    ],
+    [
+      "a-studio-of-one",
+      "tethos-platform"
+    ],
+    [
+      "a-studio-of-one",
+      "tp-agents"
+    ],
+    [
+      "free-coins-for-anyone-who-looked",
+      "tp-economy"
+    ],
+    [
+      "the-special-character",
+      "rag-service"
+    ],
+    [
+      "i-cloned-myself",
+      "site-head"
+    ],
+    [
+      "earning-the-word-engineer",
+      "western-university"
+    ],
+    [
+      "word-vomit-to-obsidian",
+      "site-brain"
+    ],
+    [
+      "ai-made-me-fast-not-deep",
+      "sk-anthropic"
+    ],
+    [
+      "wren",
+      "tethos-association"
+    ],
+    [
+      "wren",
+      "sk-supabase"
+    ],
+    [
+      "wr-ask",
+      "sk-anthropic"
+    ],
+    [
+      "nus",
+      "western-university"
+    ],
+    [
+      "nus",
+      "tr-beijing"
     ]
   ]
 }

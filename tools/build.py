@@ -6,7 +6,7 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 88, 23, 53, 77
+V_CSS, V_TALKCSS, V_JS, V_TALK = 90, 23, 53, 77
 V_TRACK = 2
 V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
@@ -199,9 +199,22 @@ NOW_SEC = ('      <section class="hp-sec" id="now" data-t="current" aria-labelle
 _w0 = home.index('<section class="hp-sec" id="work"')
 _l0, _l1 = home.index('<ol class="hp-list">', _w0), home.index('</ol>', _w0)
 home = home[:_l0] + '<ol class="hp-list">\n' + hp_rows(WORK_ROWS) + '        ' + home[_l1:]
-home = home[:_w0] + NOW_SEC.lstrip() + '      ' + home[_w0:]
 _s0 = home.index('      <section class="hp-sec" id="soul"')
 home = home[:_s0] + home[home.index('</section>\n\n', _s0) + len('</section>\n\n'):]
+# Order: Experience (jobs), Projects, then Now.
+def _cut(h, sid):
+    i = h.index(f'      <section class="hp-sec" id="{sid}"')
+    j = h.index('</section>\n\n', i) + len('</section>\n\n')
+    return h[:i] + h[j:], h[i:j], i
+home, _work, _at = _cut(home, 'work')
+home, _exp, _ = _cut(home, 'experience')
+_work = _work.replace('<h2 id="work-h">Work</h2>', '<h2 id="work-h">Projects</h2>')
+_exp = _exp.replace('<p class="hp-more">Also top 5 at UofTHacks. <a', '<p class="hp-more"><a')
+_exp = _exp.replace('        </ol>', hp_rows([
+  (2024, 'Modern Engineering', 'Software and Robotics Engineering Intern. Programmed a UR5 robot arm in Python, with OpenCV for camera-guided stacking', '5 months', '/resume/', None),
+  (2023, 'Tsinghua University', 'AI Research Assistant. Lip-sync research on Wav2Lip', 'Summer 2023', '/resume/', None),
+]) + '        </ol>', 1)
+home = home[:_at] + _exp + _work + NOW_SEC + home[_at:]
 home = home.replace('<a class="hp-row" href="/tethos/">', '<a class="hp-row" href="/tethos/" data-peek="/media/work/peek/tethos.webp">')
 write('index.html', page('/', 'David Liu', 'Software engineering at Western. Founder of Tethos, a nonprofit where 100+ student developers have built free software for nonprofits. 16 months as a software engineering intern at J.D. Power.', home, 'home', cls='home', ld=True))
 

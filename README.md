@@ -35,8 +35,8 @@ It's supposed to feel like I'm there, not like a chatbot in the corner. So it do
 | Projects, with the stack and the code. | Recordings keep playing while you browse. |
 | ![The second brain map](docs/screens/brain.webp) | ![The note wall](docs/screens/notes.webp) |
 | The second brain, as a map. Drag it around, click to see what connects. | The note wall, with sample notes, each where someone stuck it. Click one to read it up close. |
-| ![The resume in dark mode](docs/screens/resume-dark.webp) | |
-| Dark mode. | |
+| ![The resume in light mode](docs/screens/resume-light.webp) | |
+| Light mode. | |
 
 <img src="docs/screens/phone.webp" width="300" alt="The site on a phone">
 

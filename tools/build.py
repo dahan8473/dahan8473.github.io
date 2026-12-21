@@ -182,6 +182,7 @@ def hp_rows(rows):
     return out
 WON = lambda k, t: f'<span class="hp-t tag-{k}">{t}</span>'
 NOW_ROWS = [
+  (2027, 'NUS', 'Exchange in Singapore, studying computer science', 'Winter term', None, None),
   (2026, 'Tethos Island', 'A multiplayer browser game for Tethos members, built solo', 'Game, server, art', '/projects/#tethos-platform', 'tethos-platform'),
   (2026, 'Wren', 'My startup: a small nonprofit, run from one place', 'Opens January', '/projects/#wren', 'wren'),
   (2026, 'Kunlun', 'My clothing brand, built on Chinese mythology', 'Pre-launch', '/projects/#kunlun', 'kunlun'),

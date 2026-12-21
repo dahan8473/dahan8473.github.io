@@ -337,15 +337,6 @@ export function mount(el) {
     }, { signal: ac.signal });
   }
 
-  // The index starts cut, fading out at the bottom, with Show all under it.
-  const ix = document.querySelector('.ix-list');
-  const ixMore = document.querySelector('.ix-more');
-  if (ix && ixMore) {
-    ix.classList.add('cut');
-    ixMore.hidden = false;
-    ixMore.addEventListener('click', () => { ix.classList.remove('cut'); ixMore.hidden = true; }, { signal: ac.signal });
-  }
-
   // Cards: keyboard reachable, and a quiet "Details" next to the links.
   const cards = [...document.querySelectorAll('.projs .proj')].filter((c) => data[c.id]);
   for (const c of cards) {

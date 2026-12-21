@@ -6,9 +6,9 @@
 import json, os, re, sys
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V_CSS, V_TALKCSS, V_JS, V_TALK = 91, 23, 53, 77
+V_CSS, V_TALKCSS, V_JS, V_TALK = 92, 23, 53, 78
 V_TRACK = 2
-V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
+V_PIECE = 70  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
 
 ICONS = {
@@ -83,6 +83,14 @@ def short(desc, n=160):
     return cut[:end + 1] if end > 60 else cut[:cut.rfind(' ')].rstrip(',;:') + '…'
 
 
+# The same footer on every page, the hand-written ones included.
+FOOT = '''    <footer class="foot">
+      <span>&copy; 2026 David Liu</span>
+      <a class="ln" href="/privacy/">Privacy</a>
+    </footer>
+'''
+
+
 def page(path, title, desc, body, on, cls='', wide=False, back=None, ld=False):
     desc = short(desc)
     full = 'David Liu' if title == 'David Liu' else f'{title} · David Liu'
@@ -133,11 +141,7 @@ def page(path, title, desc, body, on, cls='', wide=False, back=None, ld=False):
     <main id="main">
 {body}    </main>
 
-    <footer class="foot">
-      <span>&copy; 2026 David Liu</span>
-      <a class="ln" href="/privacy/">Privacy</a>
-    </footer>
-  </div>
+{FOOT}  </div>
 
   <script src="/site.js?v={V_JS}"></script>
   <script src="/talk/talk.js?v={V_TALK}"></script>
@@ -311,8 +315,8 @@ resume += sec('projects', 'Projects', [
         'Wrote the core world algorithms in <b>TypeScript</b>: <b>A*</b> with a binary heap and string pulling for 12 resident NPC schedules, a 47-tile autotiler with rotation canonicalization, an <b>O(n)</b> distance transform for shorelines, and a fixed-step 120 Hz character controller; merged terrain and cliff meshes to cut draw calls from 697 to 252',
         'Modeled the platform in <b>PostgreSQL</b> with 94 migrations and 131 tables behind 136 API routes; the server-authoritative economy runs through rate-limited RPCs and closed an item-duplication exploit, with 2,887 tests across 358 files',
         'Built 5 LLM NPCs with per-player memory: the server extracts structured facts from each chat, merges them into a memory set, and reloads them before the next conversation, with rate limits and a monthly interaction cap'],
-       note=[img('/media/work/tethos-island/village.webp', 'Tethos Island: the village at golden hour', 1440, 860),
-             '<p>The title screen is the real game running behind the menu, at whatever time it is in London right now.</p>',
+       note=[img('/media/work/tethos-island/plaza.webp', 'Tethos Island: the plaza and its fountain in the late afternoon', 1600, 900),
+             '<p>The title screen is a night scene staged on the real island, drawn live in the browser while the game loads.</p>',
              '<p class="go">' + ext('https://play.tethos.ca', 'Play it') + link('/dashboard/', 'How it works') + '</p>']),
   item('wren', [('<b>Wren</b>, multi-tenant nonprofit platform', '2026 – now'), ('TypeScript, Next.js, PostgreSQL, Supabase', '')],
        ['Built a multi-tenant SaaS on <b>Supabase Postgres</b>: row-level security on every table, isolation tests that prove cross-org reads fail, and a commit gate that blocks service-role use and unscoped views',
@@ -354,8 +358,7 @@ write('resume/index.html', page('/resume/', 'Resume', "David Liu's resume. Softw
 
 # Notable achievements, coloured by how far a project went (the idea from
 # Mat Burbano's portfolio: a colour per level, so the wins read at a glance).
-# The same colours are used on the cards, in Details, in the index and on /quick/.
-TIERS = [('won', 'Won'), ('placed', 'Placed'), ('demoed', 'Demoed'), ('live', 'Live')]
+# The same colours are used on the cards, in Details, in the list under them and on the home page.
 NOTABLE = {
   'hackthenorth': [('won', '1st, Hack the North'), ('demoed', 'Demoed at Socratica')],
   'biopilot': [('placed', '2nd, TELUS AI')],
@@ -371,10 +374,6 @@ def tag(kind, text):
 
 def tags(t):
     return ''.join(tag(k, x) for k, x in NOTABLE.get(t, []))
-
-
-def tier_key():
-    return '<p class="tier-key" aria-label="Colour key">' + ''.join(f'<span class="tk tag-{k}">{label}</span>' for k, label in TIERS) + '</p>'
 
 
 PROJ_BASE = {}
@@ -438,15 +437,15 @@ projects = '''      <header class="doc-head">
       <div class="projs" data-t="build">
 '''
 projects += proj('tethos-platform', 'Tethos Island', '2026, solo', 'A cozy multiplayer island game for Tethos members.',
-  "A 3D island in the browser where Tethos's student members fish, catch bugs, fill a museum, study in a café and hang out together, under the real sky and weather of London, Ontario. I designed and built it on my own: the game, the multiplayer server, the backend, the character rig, animation, models and shaders, with a team of Claude Code agents I run. The title screen is live; the island opens to members soon.",
+  "A 3D island in the browser where Tethos's student members fish, catch bugs, fill a museum, study in a café and hang out together, under the real sky and weather of London, Ontario. I designed and built it on my own: the game, the multiplayer server, the backend, the character rig, animation, models and shaders, with a team of Claude Code agents I run. It's live, and open to Tethos members.",
   'Next.js · React · TypeScript · Three.js · React Three Fiber · Colyseus · Supabase · Blender',
   [ext('https://play.tethos.ca', 'Play it'), link('/dashboard/', 'How it works'), ext('https://tethos.ca', 'tethos.ca')],
-  img('/media/work/tethos-island/village.webp', 'Tethos Island: the village main street at golden hour', 1440, 860), ' lead', status='building')
+  img('/media/work/tethos-island/plaza.webp', 'Tethos Island: the plaza and its fountain in the late afternoon', 1600, 900), ' lead', status='building')
 projects += proj('wren', 'Wren', '2026, my startup', 'Run your whole nonprofit from one place.',
-  "Software for small nonprofits with zero to five staff: their people, donations, grants and website in one place, and you ask Wren in plain words to do the tedious work. Nothing changes without someone approving it. Every organization's records are walled off from every other's in the database itself. I'm building it with a team of Claude Code agents I run. It opens January 1.",
-  'TypeScript · Next.js · PostgreSQL · Supabase · Vercel · Trigger.dev · Zeffy',
+  "Software for small nonprofits: their people, donations, grants and website in one place, and you ask Wren in plain words to do the tedious work. Nothing changes without someone approving it. Every organization's records are walled off from every other's in the database itself. I'm building it with a team of Claude Code agents I run. It opens January 1.",
+  'TypeScript · Next.js · PostgreSQL · Supabase · Vercel · Zeffy',
   [ext('https://withwren.ca', 'withwren.ca')],
-  img('/media/work/wren-plans.webp', 'Wren pricing at withwren.ca: Peep, Chirp, Song and Chorus, each with its own sound wave', 1440, 900), status='building')
+  img('/media/work/wren-home.webp', 'Wren open on a made-up community kitchen: money raised this month, and thank-you notes waiting for a yes', 1440, 900), status='building')
 projects += proj('this-site', 'davidliu.work', '2026, solo', 'This site, and the floating head that talks like me.',
   "An AI version of me floats on every page. It answers in under a second, flies over and points at what it's talking about, pulls from my second brain, and passes messages to my phone. Two models: Jev decides in about 100 ms, DeepSeek V4.1 Flash writes the reply. Everything else is plain HTML, CSS and JavaScript, plus the games and the 3D pieces. I built it solo, with Claude Code.",
   'JavaScript · HTML · CSS · Three.js · Vercel Functions · Supabase · OpenRouter · DeepSeek V4.1 Flash · Jev · Telegram',
@@ -462,7 +461,7 @@ projects += proj('tethotchi', 'Tethotchi', '2026, Tethos merch', 'A virtual pet 
   'Python · KiCad · build123d · Zephyr · nRF52832 · Web Bluetooth',
   [ext('https://github.com/dahan8473/tethos-port', 'GitHub')],
   img('/media/work/tethotchi/hero.webp', 'Render of the Tethotchi, a clear CRT TV keychain with a pixel smiley on its screen', 1024, 1024))
-projects += proj('biopilot', 'biopilot', '2nd, TELUS AI', 'Drone footage in, crop-health maps out.',
+projects += proj('biopilot', 'biopilot', '2026', 'Drone footage in, crop-health maps out.',
   'YOLOv8 wheat-head detection, per-cell health scores, and heatmaps you can compare run to run. Won $5,000 at TELUS AI at the Edge of Innovation.',
   'React · TypeScript · Vite · FastAPI · YOLOv8 · deck.gl · MapLibre',
   [ext('https://github.com/dahan8473/biopilot', 'GitHub')],
@@ -495,15 +494,18 @@ PROJ_MORE = {
                "The sky and weather of real London, Ontario, from Open-Meteo with a NOAA-computed fallback. Everyone sees the same rain.",
                'My own art, built by 128 Blender Python scripts: the character rig with hand-keyed animation and IK foot planting, 12 residents with daily routines, 21 hairstyles, the café and shop interiors, weapons and enemies, and 31 custom shaders for water, sky, grass and faces.',
                'Around it: about 2,400 commits and 2,887 tests, 136 API routes, five tiers of role-based access, and a recruiting dashboard that has processed 240+ applications.'],
-    'story': 'The title screen is the real game running behind the menu, at whatever time it is in London, Ontario right now.',
-    'shots': [['/media/work/tethos-island/title.webp', 'The title screen over the village at night', 1600, 900],
-              ['/media/work/tethos-island/village.webp', 'The village at golden hour', 1440, 860],
-              ['/media/work/tethos-island/campfire.webp', 'A campfire on the beach at night', 1440, 860],
-              ['/media/work/tethos-island/cafe.webp', 'The café interior with study tables', 1280, 700],
-              ['/media/work/tethos-island/multiplayer.webp', 'Players chatting on the island', 1280, 760],
-              ['/media/work/tethos-island/water.webp', 'The water shader at the shoreline', 1280, 720],
-              ['/media/work/tethos-island/residents.webp', 'The twelve residents on my rig', 1600, 746],
-              ['/media/work/tethos-island/hairstyles.webp', 'My 21 hairstyles in the character creator', 1600, 779]],
+    'story': 'The title screen is a night scene staged on the real island, drawn live in the browser while the game loads.',
+    'shots': [
+      {'src': '/media/work/tethos-island/title.webp', 'thumb': '/media/work/tethos-island/title-s.webp', 'w': 1600, 'h': 900, 'caption': 'The title screen, a night on the plaza'},
+      {'src': '/media/work/tethos-island/plaza.webp', 'thumb': '/media/work/tethos-island/plaza-s.webp', 'w': 1600, 'h': 900, 'caption': 'The plaza in the late afternoon'},
+      {'src': '/media/work/tethos-island/plaza-night.webp', 'thumb': '/media/work/tethos-island/plaza-night-s.webp', 'w': 1600, 'h': 900, 'caption': 'The plaza once the lamps come on'},
+      {'src': '/media/work/tethos-island/catch.webp', 'thumb': '/media/work/tethos-island/catch-s.webp', 'w': 1600, 'h': 900, 'caption': 'A mahi-mahi off the beach'},
+      {'src': '/media/work/tethos-island/campfire.webp', 'thumb': '/media/work/tethos-island/campfire-s.webp', 'w': 1600, 'h': 900, 'caption': 'A campfire on the beach at night'},
+      {'src': '/media/work/tethos-island/sushi-bar.webp', 'thumb': '/media/work/tethos-island/sushi-bar-s.webp', 'w': 1600, 'h': 900, 'caption': 'The sushi bar, out on the water'},
+      {'src': '/media/work/tethos-island/rain.webp', 'thumb': '/media/work/tethos-island/rain-s.webp', 'w': 1600, 'h': 900, 'caption': 'Rain on the beach'},
+      {'src': '/media/work/tethos-island/residents.webp', 'thumb': '/media/work/tethos-island/residents-s.webp', 'w': 1600, 'h': 746, 'caption': 'The twelve residents on my rig'},
+      {'src': '/media/work/tethos-island/hairstyles.webp', 'thumb': '/media/work/tethos-island/hairstyles-s.webp', 'w': 1600, 'h': 779, 'caption': 'My 21 hairstyles in the character creator'},
+    ],
   },
   'wren': {
     'points': ['One place for a small nonprofit: people, donations, sign-ups, grants and the website, each with lists you can sort, change in bulk and export.',
@@ -512,9 +514,9 @@ PROJ_MORE = {
                'Donations come in through Zeffy, so Wren takes no cut of them. Grant reminders, monthly board reports and spreadsheet imports that organize a messy donor list for you.'],
     'story': 'I run a nonprofit, and I kept seeing small ones pay too much for tools that each do one thing. So I started a company to give them all of it in one place.',
     'shots': [
+      {'src': '/media/work/wren-home.webp', 'thumb': '/media/work/wren-home-s.webp', 'w': 1440, 'h': 900, 'caption': 'Home for a made-up community kitchen: money raised, what is due, and notes waiting for a yes'},
+      {'src': '/media/work/wren-hero.webp', 'thumb': '/media/work/wren-hero-s.webp', 'w': 1440, 'h': 900, 'caption': 'The sales page at withwren.ca'},
       {'src': '/media/work/wren-plans.webp', 'thumb': '/media/work/wren-plans-s.webp', 'w': 1440, 'h': 900, 'caption': 'The plans, each with its own sound wave'},
-      {'src': '/media/work/wren-home.webp', 'thumb': '/media/work/wren-home-s.webp', 'w': 1400, 'h': 875, 'caption': 'Home for a made-up food bank: what needs you, money in, and Ask Wren'},
-      {'src': '/media/work/wren-hero.webp', 'thumb': '/media/work/wren-hero-s.webp', 'w': 1440, 'h': 860, 'caption': 'The sales page at withwren.ca'},
     ],
   },
   'this-site': {
@@ -553,8 +555,8 @@ PROJ_MORE = {
     'points': ['A 4-layer, 48.4 x 38.4 mm board and a 52 x 42 mm case, both generated from two Python files. Change the layout and the PCB, the case, the collision check and the JLCPCB factory files all follow.',
                'A u-blox ANNA-B112 (nRF52832) for Bluetooth, a 1.7 inch 128x64 screen, four side buttons, a buzzer, and a CR2477 coin cell behind a twist-lock cap, aiming for 6 to 12 months on one.',
                'Routed with Freerouting and DRC clean, with gerbers, BOM and placement files ready to order. About $19 to $23 a unit at 100.',
-               'Next: the firmware on Zephyr (the pet loop, visits between pets, sync and updates from a web page over Web Bluetooth). It is an early scaffold for now.'],
-    'story': 'Tethos merch you have to keep alive. The first run is five, with numbered backs, from 1/5 to 5/5.',
+               'The firmware on Zephyr got as far as an early scaffold: the pet loop, visits between pets, and updates from a web page over Web Bluetooth were still to come.'],
+    'story': 'Tethos merch you have to keep alive. The plan was a first run of five with numbered backs, from 1/5 to 5/5. I stopped before making them.',
     'shots': [
       {'src': '/media/work/tethotchi/hero.webp', 'thumb': '/media/work/tethotchi/hero-s.webp', 'w': 1024, 'h': 1024, 'caption': 'Render generated from the CAD (GPT Image 2). No real units were made.'},
       {'src': '/media/work/tethotchi/pcb-top.webp', 'thumb': '/media/work/tethotchi/pcb-top-s.webp', 'w': 1400, 'h': 1129, 'caption': 'The screen side of the board, with its art'},
@@ -584,23 +586,8 @@ PROJ_MORE = {
 }
 
 
-def more(t, name, line, stack, links, meta=''):
-    attrs = f' data-t="{t}"' if t else ''
-    return f'          <li class="row"{attrs}><span class="p">{name}</span><span class="s">{line}<span class="stack">{stack}</span></span><span class="m">{"".join(links)}</span></li>\n'
-
-
-# Everything I've built, newest first. Rows that went somewhere get their
-# colour; the rest stay quiet, and the list fades out so it reads as long.
+# The rest, newest first: everything without a card above.
 INDEX = [
-  (2026, 'wren', 'Wren', 'My startup: a small nonprofit, run from one place', '#wren'),
-  (2026, 'tethos-platform', 'Tethos Island', 'A multiplayer browser game for Tethos members', '#tethos-platform'),
-  (2026, 'hackthenorth', 'Among Us IRL', 'Real-life Among Us on Hack the North badges', '#hackthenorth'),
-  (2026, 'this-site', 'davidliu.work', 'This site, and the head that talks like me', '#this-site'),
-  (2026, 'biopilot', 'biopilot', 'Drone footage in, crop-health maps out', '#biopilot'),
-  (2026, 'tethotchi', 'Tethotchi', 'A virtual pet keychain, board and case as code', '#tethotchi'),
-  (2026, 'kunlun', 'Kunlun', 'A clothing brand built on Chinese mythology', '#kunlun'),
-  (2026, 'snake', 'snake-and-commits', 'Your contribution graph as a game of Snake', '#snake'),
-  (2026, 'dejaview', 'deja-view', 'The media you watch in, furniture in your room out', '#dejaview'),
   (2026, 'rag-card', 'RAG service', "Cited answers from Tethos's Drive and Notion", '/rag/'),
   (2026, None, 'clawdash', 'Terminal mission control for my always-on AI agent', 'https://github.com/dahan8473/clawdash'),
   (2026, None, 'Merger arbitrage predictor', 'Course project: will an announced takeover close?', 'https://github.com/dahan8473/CS3346-MergerArbitrageDealPredictor'),
@@ -616,107 +603,82 @@ INDEX = [
 
 
 def index_row(year, t, name, line, href):
-    kinds = [k for k, _ in NOTABLE.get(t, [])]
-    cls = 'ix' + (f' hot tier-{kinds[0]}' if kinds else '')
-    attrs = f' data-t="{t}"' if t else ''
-    nm = f'<a href="{href}"' + (' class="out"' if href and href.startswith('http') else '') + f'>{name}</a>' if href else name
-    chips = f'<span class="ix-tags">{tags(t)}</span>' if kinds else ''
-    return f'          <li class="{cls}"{attrs}><span class="ix-y">{year}</span><span class="ix-n">{nm}</span><span class="ix-l">{line}</span>{chips}</li>\n'
+    attrs = f' id="{t}" data-t="{t}"' if t else ''
+    out = ' class="out"' if href.startswith('http') else ''
+    chips = f'<span class="ix-tags">{tags(t)}</span>' if t in NOTABLE else ''
+    return f'          <li class="ix"{attrs}><span class="ix-y">{year}</span><span class="ix-n"><a href="{href}"{out}>{name}</a></span><span class="ix-l">{line}</span>{chips}</li>\n'
 
 
-projects += f'''      <section class="more-projs pindex" aria-labelledby="more-h">
-        <div class="pindex-head">
-          <h2 id="more-h">Everything I've built</h2>
-          {tier_key()}
-        </div>
-        <div class="ix-body">
-        <ol class="ix-list" data-n="{len(INDEX)}">
+projects += '''      <section class="more-projs pindex" aria-labelledby="more-h">
+        <h2 id="more-h">More projects</h2>
+        <ol class="ix-list">
 '''
 projects += ''.join(index_row(*r) for r in INDEX)
-projects += f'''        </ol>
-        <button type="button" class="ix-more" hidden>Show all {len(INDEX)}</button>
-        </div>
-      </section>
-'''
+projects += '        </ol>\n      </section>\n'
 proj_data = {t: {**PROJ_BASE[t], **PROJ_MORE.get(t, {}), **({'award': [{'k': k, 't': x} for k, x in NOTABLE[t]]} if t in NOTABLE else {})} for t in PROJ_BASE}
 projects += '      <script type="application/json" id="proj-data">' + json.dumps(proj_data, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
 projects += f'      <div data-play="projects" data-v="{V_PIECE}" hidden></div>\n'
 write('projects/index.html', page('/projects/', 'Projects', 'What David Liu has built, with the stack and the code: Tethos Island, davidliu.work and its AI head, Among Us IRL, Tethotchi and more.', projects, 'projects', cls='projects', ))
 
-# ---- Quick: the 30-second version, for recruiters -----------------------------
-# After Mat Burbano's portfolio: speak to the reader, give the busy one a
-# short path, number the stops so the eye walks down the page, and colour
-# what went somewhere.
+# ---- Volunteering -------------------------------------------------------------
 
-def qrow(a, b, c='', extra=''):
-    return f'          <li class="q-row"><span class="q-a">{a}</span><span class="q-b">{b}</span><span class="q-c">{c}</span>{extra}</li>\n'
+VOLUNTEERING = [
+  (2026, 'Hack Western', 'Mentor', ''),
+  (2025, 'Web Summit', 'Volunteer, two years running', '#certificates'),
+  (2025, 'Ignition Hacks', 'Judge', ''),
+  (2023, 'Western Founders Network', 'Vice President of Education, before that Director of Education', ''),
+  (2022, 'Western Engineering Satellite Team', 'Command and Data Handling Developer, cFS and C', ''),
+  (2020, 'Sunshine Band Club', 'Founder', ''),
+]
 
 
-def qstep(n, title, rows):
-    return f'''      <section class="q-step" aria-labelledby="q{n}">
-        <h2 id="q{n}">{title}</h2>
-        <ul class="q-rows">
-{''.join(rows)}        </ul>
+def vol_row(year, name, line, href):
+    tag_, attr = ('a', f' href="{href}"') if href else ('div', '')
+    return f'          <li><{tag_} class="hp-row"{attr}><span class="hp-y">{year}</span><span class="hp-w"><span class="hp-n">{name}</span><span class="hp-l">{line}</span></span></{tag_}></li>\n'
+
+
+def cert(year, dates):
+    src = f'/media/soul/websummit-{year}-certificate.webp'
+    return f'            <a class="soul-cert" href="{src}"><img src="{src}" alt="Web Summit Vancouver {year} certificate of appreciation for volunteering, presented to David Liu" width="849" height="1200" loading="lazy"><span class="hp-n">Web Summit Vancouver {year}</span><span class="hp-l">{dates}</span></a>\n'
+
+
+soul = f'''      <header class="doc-head" data-t="soul">
+        <div>
+          <h1>Volunteering</h1>
+          <p class="hint">Mentoring, judging, events, and a lot of sandwiches.</p>
+        </div>
+      </header>
+
+      <section class="hp-sec" id="commonground" aria-labelledby="cg-h">
+        <h2 id="cg-h">Common Ground</h2>
+        <div class="hp-body soul-body">
+          <p class="soul-say">In November 2026 a group of us from Tethos spent a Sunday morning making sandwiches in a kitchen, packing them into bins, and handing them out with Common Ground to people experiencing homelessness in London.</p>
+          <div class="soul-shots">
+            {img('/media/soul/commonground-sandwiches.webp', 'Bins full of wrapped sandwiches on a kitchen floor', 1600, 1067)}
+            {img('/media/soul/commonground-team.webp', 'A group of Tethos members in navy hoodies in a kitchen behind bins of sandwiches', 1600, 1067)}
+            {img('/media/soul/commonground-handing-out.webp', 'Tethos members beside a Common Ground volunteer handing sandwiches out of a bin in a parking lot', 1600, 1067)}
+          </div>
+          <p class="hp-more">{ext('https://www.instagram.com/p/DgBILT1yeDi/', 'Watch the reel')}</p>
+        </div>
+      </section>
+
+      <section class="hp-sec" id="volunteering" aria-labelledby="vol-h">
+        <h2 id="vol-h">Also</h2>
+        <div class="hp-body">
+        <ol class="hp-list">
+{''.join(vol_row(*v) for v in VOLUNTEERING)}        </ol>
+        </div>
+      </section>
+
+      <section class="hp-sec" id="certificates" aria-labelledby="cert-h">
+        <h2 id="cert-h">Certificates</h2>
+        <div class="hp-body soul-body">
+          <div class="soul-certs">
+{cert(2025, 'May 27 to 30')}{cert(2026, 'May 11 to 14')}          </div>
+        </div>
       </section>
 '''
-
-
-quick = '''      <header class="q-top">
-        <h1 class="q-say">I know you're busy, so here's me in thirty seconds.</h1>
-        <p class="q-if"><a class="ln" href="/">If you have more time, the whole site &#8594;</a></p>
-      </header>
-'''
-quick += qstep(1, 'Who I am', [
-  qrow('Now', 'Fourth-year Software Engineering at Western', 'Graduating April 2028'),
-  qrow('Looking for', '<b>A software engineering internship, Summer 2027</b>'),
-])
-quick += qstep(2, "Where I've worked", [
-  qrow('J.D. Power', 'Software engineering intern, 16 months', 'Java, Spring Boot and Go services behind Build &amp; Price for five Stellantis brands. Fixed 2,000+ security findings across 80+ repos.'),
-  qrow('Tethos', 'Founder and president', '100+ student developers and 150+ members across Western and UBC. 20+ free projects for nonprofits, $500,000+ saved.'),
-])
-quick += qstep(3, "What I've built", [
-  qrow('<a href="/projects/#tethos-platform">Tethos Island</a>', 'A multiplayer 3D island in the browser, built solo', 'Game, multiplayer server, backend, art and shaders'),
-  qrow('<a href="/projects/#wren">Wren</a>', 'My startup: software that runs a small nonprofit from one place', 'Opens January 1'),
-  qrow('<a href="/projects/#hackthenorth">Among Us IRL</a>', 'Real-life Among Us on conference badges, over a peer-to-peer mesh', '', f'<span class="q-tags">{tags("hackthenorth")}</span>'),
-])
-quick += qstep(4, 'What went somewhere', [
-  qrow(tag('won', '1st'), 'Hack the North 2026', 'Best Use of Solana and Badge Hack, $2,500'),
-  qrow(tag('placed', '2nd'), 'TELUS AI at the Edge of Innovation', 'For biopilot, $5,000'),
-  qrow(tag('placed', 'Top 5'), 'UofTHacks', 'Finalist'),
-  qrow(tag('placed', 'Finalist'), 'Western Engineering Competition', '2024'),
-  qrow(tag('demoed', 'Demoed'), "Socratica's F26 showcase", 'Among Us IRL'),
-])
-quick += qstep(5, 'Reach me', [
-  '          <li class="q-reach"><a class="ln" href="/resume-swe.pdf">Resume (PDF)</a><a class="ln" href="/messages/">Message me</a><a class="ln out" href="https://www.linkedin.com/in/davidmakesmoves">LinkedIn</a><a class="ln out" href="https://github.com/dahan8473">GitHub</a></li>\n',
-])
-SOUL_SEC = '      <section class="hp-sec" id="soul" data-t="soul" aria-labelledby="soul-h">\n        <h2 id="soul-h">Soul</h2>\n        <div class="hp-body">\n        <ol class="hp-list">\n          <li><div class="hp-row"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Hack Western</span><span class="hp-l">Mentor</span></span><span class="hp-r">Nov 2026</span></div></li>\n          <li><a class="hp-row" href="/soul/#commonground"><span class="hp-y">2026</span><span class="hp-w"><span class="hp-n">Common Ground</span><span class="hp-l">Made sandwiches for people experiencing homelessness, with Tethos</span></span><span class="hp-r">Nov 2026</span></a></li>\n          <li><a class="hp-row" href="/soul/#certificates"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Web Summit</span><span class="hp-l">Volunteer, two years running</span></span><span class="hp-r">2025, 2026</span></a></li>\n          <li><div class="hp-row"><span class="hp-y">2025</span><span class="hp-w"><span class="hp-n">Ignition Hacks</span><span class="hp-l">Judge</span></span><span class="hp-r">Aug 2025</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2023</span><span class="hp-w"><span class="hp-n">Western Founders Network</span><span class="hp-l">Vice President of Education, before that Director of Education</span></span><span class="hp-r">9 months</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2022</span><span class="hp-w"><span class="hp-n">Western Engineering Satellite Team</span><span class="hp-l">Command and Data Handling Developer, cFS and C</span></span><span class="hp-r">1 year</span></div></li>\n          <li><div class="hp-row"><span class="hp-y">2020</span><span class="hp-w"><span class="hp-n">Sunshine Band Club</span><span class="hp-l">Founder</span></span><span class="hp-r">3 years</span></div></li>\n        </ol>\n        <p class="hp-more"><a class="ln" href="/soul/">Photos from Common Ground &#8594;</a></p>\n        </div>\n      </section>\n\n'
-# ---- Soul: volunteering ------------------------------------------------------
-soul = ('      <h1 class="sr-only">Soul</h1>\n'
-        '      <section class="hp-sec" id="commonground" data-t="soul" aria-labelledby="cg-h">\n'
-        '        <h2 id="cg-h">Common Ground</h2>\n'
-        '        <div class="hp-body soul-body">\n'
-        '          <p class="soul-say">In November 2026 a group of us from Tethos spent a Sunday morning making sandwiches in a kitchen, packing them into bins, and handing them out with Common Ground to people experiencing homelessness in London.</p>\n'
-        '          <div class="soul-shots">\n'
-        '            <img src="/media/soul/commonground-sandwiches.webp" alt="Bins full of wrapped sandwiches on a kitchen floor" width="1600" height="1067" loading="lazy">\n'
-        '            <img src="/media/soul/commonground-team.webp" alt="About twenty Tethos members in navy hoodies in a kitchen behind bins of sandwiches" width="1600" height="1067" loading="lazy">\n'
-        '            <img src="/media/soul/commonground-handing-out.webp" alt="Tethos members beside a Common Ground volunteer handing sandwiches out of a bin in a parking lot" width="1600" height="1067" loading="lazy">\n'
-        '          </div>\n'
-        '          <p class="hp-more"><a class="ln out" href="https://www.instagram.com/p/DgBILT1yeDi/">Watch the reel</a></p>\n'
-        '        </div>\n'
-        '      </section>\n\n'
-        + SOUL_SEC.replace('id="soul"', 'id="volunteering"').replace('>Soul</h2>', '>Volunteering</h2>').replace('soul-h', 'vol-h').split('        <p class="hp-more">')[0] + '        </div>\n      </section>\n'
-        + '\n      <section class="hp-sec" id="certificates" data-t="soul" aria-labelledby="cert-h">\n'
-        '        <h2 id="cert-h">Certificates</h2>\n'
-        '        <div class="hp-body soul-body">\n'
-        '          <div class="soul-certs">\n'
-        '            <a class="soul-cert" href="/media/soul/websummit-2025-certificate.webp"><img src="/media/soul/websummit-2025-certificate.webp" alt="Web Summit Vancouver 2025 certificate of appreciation for volunteering, presented to David Liu" width="849" height="1200" loading="lazy"><span class="hp-n">Web Summit Vancouver 2025</span><span class="hp-l">May 27 to 30</span></a>\n'
-        '            <a class="soul-cert" href="/media/soul/websummit-2026-certificate.webp"><img src="/media/soul/websummit-2026-certificate.webp" alt="Web Summit Vancouver 2026 certificate of appreciation for volunteering, presented to David Liu" width="849" height="1200" loading="lazy"><span class="hp-n">Web Summit Vancouver 2026</span><span class="hp-l">May 11 to 14</span></a>\n'
-        '          </div>\n'
-        '        </div>\n'
-        '      </section>\n')
-write('soul/index.html', page('/soul/', 'Soul', 'Where David Liu volunteers: Common Ground sandwiches with Tethos, mentoring at Hack Western, Web Summit, judging Ignition Hacks, Western Founders Network and more.', soul, '', cls='home soul'))
-
-write('quick/index.html', page('/quick/', 'The 30-second version', 'David Liu in thirty seconds: fourth-year Software Engineering at Western, 16 months at J.D. Power, founder of Tethos, looking for a Summer 2027 SWE internship.', quick, '', cls='quick'))
+write('soul/index.html', page('/soul/', 'Volunteering', 'Where David Liu volunteers: Common Ground sandwiches with Tethos, mentoring at Hack Western, Web Summit, judging Ignition Hacks, Western Founders Network and more.', soul, 'hobbies', cls='soul', back=('/hobbies/', 'Hobbies')))
 
 
 # ---- Hobbies ------------------------------------------------------------------
@@ -767,7 +729,7 @@ POPS = {
   'cycling': {'pics': [('/media/cycling/me-and-the-bike.webp', 'David standing with his matte black track bike at night, outside Alumni Hall at Western')], 'text': CYCLING, 'go': 'See it in 3D'},
   'chess': {'pics': [('/media/chess/with-friends.webp', 'A friend thinking over a wooden chess board'), ('/media/chess/outside.webp', "An outdoor game on a green roll-up board, seen from David's side")], 'text': ['2nd at BC provincials in my youth group. I still play for fun with friends, and I\'m <a class="ln" href="https://www.chess.com/member/davidl8473" target="_blank" rel="noopener">1727 rapid on chess.com</a>.'], 'go': 'Play me'},
   'video': {'go': 'Watch the reels'},
-  'volunteering': {'pics': [('/media/soul/commonground-team.webp', 'About twenty Tethos members in navy hoodies in a kitchen behind bins of sandwiches'), ('/media/soul/commonground-sandwiches.webp', 'Bins full of wrapped sandwiches on a kitchen floor'), ('/media/soul/commonground-handing-out.webp', 'Tethos members beside a Common Ground volunteer handing sandwiches out of a bin in a parking lot')], 'lead': True,
+  'volunteering': {'pics': [('/media/soul/commonground-team.webp', 'A group of Tethos members in navy hoodies in a kitchen behind bins of sandwiches'), ('/media/soul/commonground-sandwiches.webp', 'Bins full of wrapped sandwiches on a kitchen floor'), ('/media/soul/commonground-handing-out.webp', 'Tethos members beside a Common Ground volunteer handing sandwiches out of a bin in a parking lot')], 'lead': True,
     'text': ['In November a group of us from Tethos made sandwiches and handed them out with Common Ground to people experiencing homelessness in London.', 'I also mentored at Hack Western, judged Ignition Hacks and volunteered at Web Summit two years running.'], 'go': 'See all of it'},
   'meowmeow': {'pics': CAT, 'text': ["My cat. She's always chudding around."]},
 }
@@ -1095,6 +1057,23 @@ open(os.path.join(REPO, 'admin/index.html'), 'w').write(f'''<!DOCTYPE html>
 ''')
 print('wrote admin/index.html')
 
+# /quick/ was a 30-second version of the site. The home page does that job now,
+# so old links to it land there.
+open(os.path.join(REPO, 'quick/index.html'), 'w').write('''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=/">
+  <link rel="canonical" href="https://davidliu.work/">
+  <title>David Liu</title>
+  <script>location.replace('/');</script>
+</head>
+<body></body>
+</html>
+''')
+print('wrote quick/index.html')
+
 
 # ---- Brain ----------------------------------------------------------------------
 
@@ -1119,6 +1098,7 @@ for rel in ['tethos/index.html', 'dashboard/index.html', 'rag/index.html', 'kunl
     html = open(path, encoding='utf-8').read()
     html = re.sub(r'(https://davidliu\.work/og\.png)(\?v=\d+)?"', lambda m: f'{m.group(1)}?v={V_OG}"', html)
     html = re.sub(r'  <nav class="rail" aria-label="Pages">[\s\S]*?</nav>\n', lambda m: rail(''), html, count=1)
+    html = re.sub(r'    <footer class="foot">[\s\S]*?</footer>\n', lambda m: FOOT, html, count=1)
     html = html.replace('<span>London <span id="clock">--:--</span></span>', '<span class="where">Toronto <span id="clock">--:--</span><span id="ahead"></span></span>')
     for asset, v in [('styles.css', V_CSS), ('talk/talk.css', V_TALKCSS), ('site.js', V_JS), ('talk/talk.js', V_TALK)]:
         html = re.sub(r'(/' + re.escape(asset) + r'\?v=)\d+', lambda m: m.group(1) + str(v), html)

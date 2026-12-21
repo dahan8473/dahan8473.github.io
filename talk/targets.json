@@ -14,6 +14,11 @@
     "sel": "a[aria-label='Email']",
     "about": "my email, on the home page and at the bottom of the messages page"
   },
+  "current": {
+    "page": "/",
+    "sel": "[data-t='current']",
+    "about": "home page Now section: the NUS exchange, Tethos Island, Wren and Kunlun"
+  },
   "now": {
     "page": "/",
     "sel": "[data-t='now']",

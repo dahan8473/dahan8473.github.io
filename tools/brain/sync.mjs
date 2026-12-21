@@ -96,10 +96,13 @@ async function condenseAll() {
   }
   const updated = new Date().toISOString().slice(0, 10);
   writeFileSync(join(ROOT, 'private/cortex.json'), JSON.stringify({ updated, notes: cortex }, null, 2) + '\n');
+  // The public map never shows private notes, even by title.
+  const shown = cortex.filter((n) => !isPrivate(n));
+  const ids = new Set(shown.map((n) => n.id));
   writeFileSync(join(ROOT, 'brain/graph.json'), JSON.stringify({
     updated,
-    nodes: cortex.map(({ id, title, cluster, blurb }) => ({ id, title, cluster, blurb })),
-    links: [...links].map((l) => l.split('|'))
+    nodes: shown.map(({ id, title, cluster, blurb }) => ({ id, title, cluster, blurb })),
+    links: [...links].map((l) => l.split('|')).filter(([x, y]) => ids.has(x) && ids.has(y))
   }, null, 2) + '\n');
   console.log(`${cortex.length} notes, ${links.size} links`);
 }

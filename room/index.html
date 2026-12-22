@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>David Liu</title>
+  <meta name="description" content="Walk around David Liu's bedroom and pick things up.">
+  <link rel="canonical" href="https://davidliu.work/room/">
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" href="/room/poster.webp?v=2">
+  <link rel="stylesheet" href="/room/room.css?v=2">
+</head>
+<body>
+  <div id="room"><img class="rm-poster" src="/room/poster.webp?v=2" alt="" width="1920" height="1080"></div>
+  <div class="rm-top">
+    <button type="button" class="rm-pill rm-sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <a class="rm-pill" href="/">Normal site</a>
+  </div>
+  <main class="rm-intro">
+    <h1>David Liu</h1>
+    <p>Fourth-year software engineering at Western, founder of Tethos. This is my bedroom. Walk around, touch things and help me pack.</p>
+    <div class="rm-go">
+      <button type="button" class="rm-pill rm-enter" disabled><span>Loading</span></button>
+      <a class="rm-pill" href="/resume/">Resume</a>
+      <a class="rm-pill" href="/projects/">Projects</a>
+    </div>
+  </main>
+  <noscript><style>.rm-enter, .rm-sound { display: none; }</style></noscript>
+  <script type="module">
+    const root = document.documentElement, el = document.getElementById('room'), go = document.querySelector('.rm-enter'), snd = document.querySelector('.rm-sound');
+    const fail = (why) => { go.hidden = true; snd.hidden = true; document.querySelector('.rm-intro > p').textContent = 'Fourth-year software engineering at Western, founder of Tethos. ' + why + ' The normal site has everything.'; };
+    try {
+      const m = await import('/3d/room.js?v=2');
+      const stop = m.mount(el, {
+        progress: (n) => go.style.setProperty('--load', n),
+        ready: () => { root.classList.add('drawn'); go.disabled = false; go.firstChild.textContent = 'Come in'; },
+        fail
+      });
+      if (!stop.api) throw 0; // no 3D here: fail() has already said so
+      window.dlRoom = stop.api;
+      const enter = () => { root.classList.add('in'); stop.enter(); };
+      go.addEventListener('click', enter);
+      const show = () => snd.setAttribute('aria-pressed', String(!stop.api.sound.muted)); show();
+      snd.addEventListener('click', () => { stop.api.sound.mute(!stop.api.sound.muted); show(); });
+    } catch (e) { if (e) console.error(e); if (e) fail('The room didn\u2019t load.'); }
+  </script>
+  <script type="module" src="/track.js?v=2"></script>
+</body>
+</html>

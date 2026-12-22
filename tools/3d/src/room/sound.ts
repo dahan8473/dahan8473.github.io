@@ -8,7 +8,7 @@ export class Sound {
     const b = (this.noise = c.createBuffer(1, c.sampleRate * 4, c.sampleRate)); const d = b.getChannelData(0); let l = 0;
     for (let i = 0; i < d.length; i++) { l = (l + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.5; }
     // room tone: air in the vent, a computer fan, the hum of a transformer
-    const s = c.createBufferSource(); s.buffer = b; s.loop = true; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 260; const g = c.createGain(); g.gain.value = 0.05; s.connect(f).connect(g).connect(this.out); s.start();
+    const s = c.createBufferSource(); s.buffer = b; s.loop = true; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 260; const g = c.createGain(); g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(0.05, c.currentTime + 2.5); s.connect(f).connect(g).connect(this.out); s.start();
     for (const [hz, v] of [[60, 0.006], [120, 0.0035], [181, 0.0012]]) { const o = c.createOscillator(); o.frequency.value = hz; const q = c.createGain(); q.gain.value = v; o.connect(q).connect(this.out); o.start(); }
   }
   mute(m: boolean) { this.muted = m; try { localStorage.setItem('dl-sound', m ? '0' : '1'); } catch { /* private mode */ } if (this.ctx && this.out) this.out.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05); }
@@ -25,6 +25,19 @@ export class Sound {
     o.connect(f).connect(g).connect(this.out); o.start(t); o.stop(t + 1.4);
   }
   latch() { this.hit(0.12, 0.9, 'lowpass', 420); this.hit(0.05, 0.5, 'bandpass', 1100, 1.5, 0.02); }
+  // something soft going into a suitcase, a key turning, a shutter, a thing swinging back to where it belongs
+  pack() { this.hit(0.05, 0.25, 'bandpass', 1300, 0.8); this.hit(0.22, 0.6, 'lowpass', 240, 0.8, 0.62); this.hit(0.14, 0.12, 'bandpass', 2200, 0.7, 0.64); }
+  unlock() { this.hit(0.03, 0.6, 'bandpass', 1900, 3); this.hit(0.05, 0.7, 'bandpass', 900, 2, 0.11); this.hit(0.1, 0.5, 'lowpass', 380, 0.8, 0.13); }
+  shutter() { this.hit(0.025, 0.7, 'highpass', 2400, 0.8); this.hit(0.04, 0.5, 'bandpass', 1200, 1.4, 0.02); this.hit(0.03, 0.55, 'highpass', 1900, 0.8, 0.085); }
+  swing() { this.hit(0.5, 0.22, 'bandpass', 420, 0.7); this.hit(0.12, 0.6, 'lowpass', 300, 0.8, 0.55); }
+  shrink(down: boolean) { const c = this.ctx; if (!c || !this.out) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(down ? 520 : 130, t); o.frequency.exponentialRampToValueAtTime(down ? 130 : 520, t + 0.9); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.1); g.gain.linearRampToValueAtTime(0, t + 1); o.connect(g).connect(this.out); o.start(t); o.stop(t + 1.1); }
+  // four small motors, a little out of tune with each other
+  private buzz?: { g: GainNode; p: StereoPannerNode; f: BiquadFilterNode; o: OscillatorNode[] };
+  drone(gain: number, pan = 0, rev = 1) {
+    const c = this.ctx; if (!c || !this.out) return; const t = c.currentTime;
+    if (!this.buzz) { if (gain <= 0) return; const g = c.createGain(), p = c.createStereoPanner(), f = c.createBiquadFilter(); g.gain.value = 0; f.type = 'lowpass'; f.frequency.value = 1500; const o = [184, 191, 197, 206].map((hz) => { const q = c.createOscillator(); q.type = 'sawtooth'; q.frequency.value = hz; q.connect(f); q.start(); return q; }); f.connect(g).connect(p).connect(this.out); this.buzz = { g, p, f, o }; }
+    const b = this.buzz; b.g.gain.setTargetAtTime(gain, t, 0.08); b.p.pan.setTargetAtTime(pan, t, 0.08); b.f.frequency.setTargetAtTime(600 + 9000 * gain, t, 0.1); b.o.forEach((o, i) => o.frequency.setTargetAtTime([184, 191, 197, 206][i] * rev, t, 0.12)); if (gain <= 0) { b.o.forEach((o) => o.stop(t + 0.6)); this.buzz = undefined; }
+  }
   play(src: string, done: () => void) {
     if (!this.ctx || !this.out) return; if (!this.music) { this.music = new Audio(); this.music.preload = 'none'; const n = this.ctx.createMediaElementSource(this.music); this.mg = this.ctx.createGain(); this.mg.gain.value = 0.5; this.pan = this.ctx.createStereoPanner(); n.connect(this.mg).connect(this.pan).connect(this.out); }
     this.music.onended = done; this.music.src = src; this.music.play().catch(done);

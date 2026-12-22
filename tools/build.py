@@ -1101,7 +1101,7 @@ print('wrote admin/index.html')
 # so no rail or footer. Not linked, not indexed and not in the sitemap until it's
 # meant to be found. Who he is and the ways out are plain HTML: they work without 3D.
 
-V_ROOM = 1
+V_ROOM = 2
 os.makedirs(os.path.join(REPO, 'room'), exist_ok=True)
 open(os.path.join(REPO, 'room/index.html'), 'w').write(f'''<!DOCTYPE html>
 <html lang="en">
@@ -1124,7 +1124,7 @@ open(os.path.join(REPO, 'room/index.html'), 'w').write(f'''<!DOCTYPE html>
   </div>
   <main class="rm-intro">
     <h1>David Liu</h1>
-    <p>Fourth-year software engineering at Western, founder of Tethos. This is my bedroom. Walk around and touch things.</p>
+    <p>Fourth-year software engineering at Western, founder of Tethos. This is my bedroom. Walk around, touch things and help me pack.</p>
     <div class="rm-go">
       <button type="button" class="rm-pill rm-enter" disabled><span>Loading</span></button>
       <a class="rm-pill" href="/resume/">Resume</a>

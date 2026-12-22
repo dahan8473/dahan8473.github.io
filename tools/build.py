@@ -8,7 +8,7 @@ import json, os, re, sys
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V_CSS, V_TALKCSS, V_JS, V_TALK = 91, 23, 53, 77
 V_TRACK = 2
-V_PIECE = 69  # bump when anything in /play/ or /3d/ changes
+V_PIECE = 70  # bump when anything in /play/ or /3d/ changes
 V_OG = 3  # bump when og.png is redone (tools/og.html), so link previews refetch it
 
 ICONS = {
@@ -1094,6 +1094,67 @@ open(os.path.join(REPO, 'admin/index.html'), 'w').write(f'''<!DOCTYPE html>
 </html>
 ''')
 print('wrote admin/index.html')
+
+
+# ---- The room -------------------------------------------------------------------
+# A walkable 3D copy of David's bedroom (tools/3d/src/entries/room.ts). Full screen,
+# so no rail or footer. Not linked, not indexed and not in the sitemap until it's
+# meant to be found. Who he is and the ways out are plain HTML: they work without 3D.
+
+V_ROOM = 1
+os.makedirs(os.path.join(REPO, 'room'), exist_ok=True)
+open(os.path.join(REPO, 'room/index.html'), 'w').write(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>David Liu</title>
+  <meta name="description" content="Walk around David Liu's bedroom and pick things up.">
+  <link rel="canonical" href="https://davidliu.work/room/">
+  <meta name="theme-color" content="#0b0907">
+{ICON_LINKS}  <link rel="preload" as="image" href="/room/poster.webp?v={V_ROOM}">
+  <link rel="stylesheet" href="/room/room.css?v={V_ROOM}">
+</head>
+<body>
+  <div id="room"><img class="rm-poster" src="/room/poster.webp?v={V_ROOM}" alt="" width="1920" height="1080"></div>
+  <div class="rm-top">
+    <button type="button" class="rm-pill rm-sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <a class="rm-pill" href="/">Normal site</a>
+  </div>
+  <main class="rm-intro">
+    <h1>David Liu</h1>
+    <p>Fourth-year software engineering at Western, founder of Tethos. This is my bedroom. Walk around and touch things.</p>
+    <div class="rm-go">
+      <button type="button" class="rm-pill rm-enter" disabled><span>Loading</span></button>
+      <a class="rm-pill" href="/resume/">Resume</a>
+      <a class="rm-pill" href="/projects/">Projects</a>
+    </div>
+  </main>
+  <noscript><style>.rm-enter, .rm-sound {{ display: none; }}</style></noscript>
+  <script type="module">
+    const root = document.documentElement, el = document.getElementById('room'), go = document.querySelector('.rm-enter'), snd = document.querySelector('.rm-sound');
+    const fail = (why) => {{ go.hidden = true; snd.hidden = true; document.querySelector('.rm-intro > p').textContent = 'Fourth-year software engineering at Western, founder of Tethos. ' + why + ' The normal site has everything.'; }};
+    try {{
+      const m = await import('/3d/room.js?v={V_ROOM}');
+      const stop = m.mount(el, {{
+        progress: (n) => go.style.setProperty('--load', n),
+        ready: () => {{ root.classList.add('drawn'); go.disabled = false; go.firstChild.textContent = 'Come in'; }},
+        fail
+      }});
+      if (!stop.api) throw 0; // no 3D here: fail() has already said so
+      window.dlRoom = stop.api;
+      const enter = () => {{ root.classList.add('in'); stop.enter(); }};
+      go.addEventListener('click', enter);
+      const show = () => snd.setAttribute('aria-pressed', String(!stop.api.sound.muted)); show();
+      snd.addEventListener('click', () => {{ stop.api.sound.mute(!stop.api.sound.muted); show(); }});
+    }} catch (e) {{ if (e) console.error(e); if (e) fail('The room didn\\u2019t load.'); }}
+  </script>
+  <script type="module" src="/track.js?v={V_TRACK}"></script>
+</body>
+</html>
+''')
+print('wrote room/index.html')
 
 
 # ---- Brain ----------------------------------------------------------------------

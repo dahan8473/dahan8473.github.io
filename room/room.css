@@ -1,0 +1,60 @@
+/* The room: one full-screen page. Type and colours follow styles.css (dark). */
+@font-face { font-family: 'Geist'; src: url('/fonts/Geist.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+:root { --t1: rgba(255, 255, 255, 0.92); --t2: rgba(255, 255, 255, 0.72); --t3: rgba(255, 255, 255, 0.56); --accent: #7cc4e0; --pad: max(20px, env(safe-area-inset-left)); --ease: cubic-bezier(0.2, 0.7, 0.2, 1); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #0b0907; overscroll-behavior: none; }
+body { font: 400 15px/1.5 Geist, system-ui, sans-serif; color: var(--t2); -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
+a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+#room { position: fixed; inset: 0; background: #0b0907; }
+.rm-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.9s var(--ease); }
+.drawn .rm-poster { opacity: 0; pointer-events: none; }
+.rm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; opacity: 0; transition: opacity 0.9s var(--ease); }
+.drawn .rm-canvas { opacity: 1; }
+
+/* Before you come in: who this is, and the way in. */
+.rm-intro { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) calc(max(28px, env(safe-area-inset-bottom)) + 12px); background: radial-gradient(120% 95% at 0% 100%, rgba(6, 4, 3, 0.9), rgba(6, 4, 3, 0.62) 34%, rgba(6, 4, 3, 0) 68%); transition: opacity 0.6s var(--ease), visibility 0s 0.6s; }
+.in .rm-intro { opacity: 0; visibility: hidden; pointer-events: none; }
+.rm-intro h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; font-weight: 500; letter-spacing: -0.035em; color: var(--t1); }
+.rm-intro > p { max-width: 46ch; margin-top: 12px; font-size: 17px; line-height: 1.45; color: var(--t2); text-wrap: pretty; }
+.rm-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.rm-pill { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px; background: rgba(255, 255, 255, 0.12); color: var(--t1); overflow: hidden; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: background 0.2s; }
+.rm-pill:hover { background: rgba(255, 255, 255, 0.2); }
+.rm-enter { background: rgba(255, 255, 255, 0.3); min-width: 136px; justify-content: center; font-weight: 500; }
+.rm-enter::before { content: ''; position: absolute; inset: 0; background: #f4efe8; transform: scaleX(var(--load, 0)); transform-origin: left; transition: transform 0.35s var(--ease); }
+.rm-enter span { position: relative; color: #fff; mix-blend-mode: normal; transition: color 0.3s; }
+.rm-enter:not(:disabled) span { color: #14100c; } .rm-enter:not(:disabled):hover::before { background: #fff; } .rm-enter:disabled { cursor: progress; }
+
+/* On screen the whole time. */
+.rm-top { position: fixed; z-index: 5; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: flex; gap: 8px; }
+.rm-top .rm-pill { min-height: 40px; padding: 0 16px; background: rgba(12, 9, 7, 0.5); font-size: 14px; }
+.rm-top .rm-pill:hover { background: rgba(12, 9, 7, 0.75); }
+.rm-sound { width: 40px; padding: 0 !important; justify-content: center; } .rm-sound svg { width: 18px; height: 18px; } .rm-sound .off { display: none; } .rm-sound[aria-pressed="false"] .on { display: none; } .rm-sound[aria-pressed="false"] .off { display: block; }
+
+.rm-ui { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s 0.2s; } .rm-ui.in { opacity: 1; }
+.rm-dot { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); transition: transform 0.18s var(--ease), background 0.18s; opacity: 0; } .locked .rm-dot { opacity: 1; } .rm-dot.on { transform: scale(2.6); background: rgba(255, 255, 255, 0.95); }
+.rm-hover { position: absolute; transform: translate(16px, 14px); padding: 4px 10px; border-radius: 10px; background: rgba(12, 9, 7, 0.72); color: var(--t1); font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity 0.14s; } .rm-hover.on { opacity: 1; }
+.rm-say { position: absolute; left: 50%; bottom: calc(max(24px, env(safe-area-inset-bottom)) + 8px); transform: translate(-50%, 6px); width: max-content; max-width: calc(100% - 40px); padding: 9px 16px; border-radius: 20px; background: rgba(12, 9, 7, 0.66); color: var(--t1); text-align: center; text-wrap: balance; opacity: 0; transition: opacity 0.35s, transform 0.35s var(--ease); } .rm-say.on { opacity: 1; transform: translate(-50%, 0); }
+.rm-card { position: absolute; left: var(--pad); bottom: calc(max(24px, env(safe-area-inset-bottom)) + 8px); width: min(340px, calc(100% - 2 * var(--pad))); padding: 16px 18px; border-radius: 18px; background: rgba(16, 12, 10, 0.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); pointer-events: auto; animation: rm-up 0.32s var(--ease); }
+.rm-card b { display: block; font-weight: 500; color: var(--t1); } .rm-card p { margin-top: 4px; text-wrap: pretty; } .rm-links { display: flex; gap: 8px; margin-top: 14px !important; } .rm-links > * { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.12); color: var(--t1); } .rm-links > *:hover { background: rgba(255, 255, 255, 0.22); }
+.rm-card:not([hidden]) ~ .rm-say, .rm-ui:has(.rm-card:not([hidden])) .rm-say { bottom: auto; top: 72px; }
+@keyframes rm-up { from { opacity: 0; transform: translateY(10px); } }
+
+/* Leaning in to the computer: a real, clickable screen laid exactly over the monitor. */
+.rm-screen { position: absolute; padding: clamp(10px, 2.2vw, 30px) clamp(14px, 2.6vw, 40px); color: #c6d6fb; pointer-events: auto; overflow: auto; display: flex; flex-direction: column; animation: rm-in 0.25s; }
+@keyframes rm-in { from { opacity: 0; } }
+.rm-prompt { font: 500 14px/1 ui-monospace, Menlo, monospace; color: #8be8ab; margin-bottom: clamp(6px, 1.4vh, 18px); }
+.rm-screen ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; flex: 1; align-content: center; }
+.rm-screen li a { display: block; padding: clamp(6px, 1.5vh, 16px) 14px; border-radius: 12px; transition: background 0.15s; } .rm-screen li a:hover, .rm-screen li a:focus-visible { background: rgba(255, 255, 255, 0.12); }
+.rm-screen b { display: block; font-weight: 500; font-size: clamp(16px, 1.7vw, 22px); color: #fff; } .rm-screen span { font-size: 14px; color: #b7c8f2; }
+.rm-back { align-self: flex-start; margin-top: 10px; min-height: 40px; padding: 0 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.14); color: #fff; } .rm-back:hover { background: rgba(255, 255, 255, 0.24); }
+@media (max-width: 640px) {
+  .rm-intro { background: linear-gradient(to top, rgba(6, 4, 3, 0.92), rgba(6, 4, 3, 0.74) 26%, rgba(6, 4, 3, 0) 58%); } .rm-intro > p { font-size: 16px; }
+  /* the monitor is smaller than a thumb here, so its screen comes to you */
+  .rm-screen { left: 10px !important; right: 10px; top: auto !important; bottom: max(10px, env(safe-area-inset-bottom)); width: auto !important; min-height: 0 !important; max-height: calc(100% - 84px); padding: 20px 16px 16px; border-radius: 22px; background: linear-gradient(#0a1a4a, #16377c); }
+  .rm-screen .rm-prompt { padding-left: 12px; } .rm-screen li a { padding: 10px 12px; } .rm-back { margin-left: 12px; }
+}
+@media (max-width: 640px) { .rm-screen ul { grid-template-columns: 1fr; gap: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition-duration: 0.01s !important; } }
